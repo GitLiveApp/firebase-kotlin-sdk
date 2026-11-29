@@ -4,12 +4,13 @@
 
 package com.google.firebase
 
-import dev.gitlive.firebase.FROM_RESOURCE_ANDROID_ONLY
+import android.content.Context
+import dev.gitlive.firebase.RECAPTCHA_SITE_KEY_DEPRECATED
 
 /**
  * Configurable Firebase options, mirroring `com.google.firebase.FirebaseOptions` from the Firebase Android SDK.
- * `fromResource` takes an Android `Context` and can only be called from Android code: from common code it fails to
- * compile with a message naming the replacement, [Firebase.fromResource].
+ * `fromResource` takes the [Context] stand-in: the platform's context on Android and the JVM, a placeholder that is
+ * ignored on the other platforms.
  */
 public expect class FirebaseOptions {
     /** API key used for authenticating requests from your app. */
@@ -46,12 +47,18 @@ public expect class FirebaseOptions {
         public fun setProjectId(projectId: String?): Builder
         public fun setStorageBucket(storageBucket: String?): Builder
         public fun setGaTrackingId(gaTrackingId: String?): Builder
+
+        @Deprecated(RECAPTCHA_SITE_KEY_DEPRECATED)
+        public fun setRecaptchaSiteKey(recaptchaSiteKey: String?): Builder
         public fun build(): FirebaseOptions
     }
 
     public companion object {
-        /** Android only: use [Firebase.fromResource] from common code. */
-        @Deprecated(FROM_RESOURCE_ANDROID_ONLY, ReplaceWith("Firebase.fromResource(context)", "com.google.firebase.Firebase", "com.google.firebase.fromResource"), DeprecationLevel.ERROR)
-        public fun fromResource(context: Any?): FirebaseOptions?
+        /**
+         * The options of the platform's default configuration: on Android the resources the Google Services Gradle
+         * plugin generates from `google-services.json`, on Apple platforms `GoogleService-Info.plist` (the [context] is
+         * ignored); null when there is none, as on JS and wasmJs, which have no default configuration.
+         */
+        public fun fromResource(context: Context): FirebaseOptions?
     }
 }

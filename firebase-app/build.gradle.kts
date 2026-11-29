@@ -18,6 +18,7 @@ val supportedPlatforms = (project.property("firebase-app.supportedTargets") as S
 plugins {
     id("com.android.library")
     kotlin("multiplatform")
+    kotlin("plugin.serialization")
     id("testOptionsConvention")
     alias(libs.plugins.publish)
 }
@@ -63,6 +64,8 @@ kotlin {
         optIn.add("kotlin.time.ExperimentalTime")
         freeCompilerArgs.add("-Xexpect-actual-classes")
         freeCompilerArgs.add("-Xconsistent-data-class-copy-visibility")
+        // The error-deprecated stand-ins for KClass.java and javaClass live in kotlin, the standard library's package.
+        freeCompilerArgs.add("-Xallow-kotlin-package")
     }
     targets.configureEach {
         compilations.configureEach {
@@ -72,6 +75,7 @@ kotlin {
                         jvmTarget = JvmTarget.JVM_17
                     }
                     freeCompilerArgs.add("-Xexpect-actual-classes")
+                    freeCompilerArgs.add("-Xallow-kotlin-package")
                 }
             }
         }
@@ -173,6 +177,7 @@ kotlin {
         getByName("commonMain") {
             dependencies {
                 implementation(project(":firebase-common"))
+                api(libs.kotlinx.serialization.core)
             }
         }
 
@@ -206,19 +211,22 @@ tasks.withType<JavaCompile>().configureEach {
     targetCompatibility = "17"
 }
 
-// The com.google.* and kotlinx.coroutines.tasks declarations are header stubs on Android and the JVM (see buildSrc
-// utils/HeaderStubs.kt): the real Firebase Android SDK / firebase-java-sdk / kotlinx-coroutines-play-services classes are
-// used at runtime.
+// The com.google.* and kotlinx.coroutines.tasks declarations and the android.* / java.* stand-ins are header stubs on
+// Android and the JVM (see buildSrc utils/HeaderStubs.kt): the real Firebase Android SDK / firebase-java-sdk /
+// kotlinx-coroutines-play-services classes and the platform's own types are used at runtime.
 stripHeaderStubs(
-    packageDirs = listOf("com/google/android/gms", "com/google/firebase", "kotlinx/coroutines/tasks"),
+    packageDirs = listOf("android/app", "android/content", "android/database", "android/net", "android/os", "java/io", "java/lang", "java/net", "java/nio", "java/time", "java/util", "kotlin", "org/json", "com/google/android/gms", "com/google/firebase", "kotlinx/coroutines/tasks"),
     androidReferenceJars = files({
-        configurations.findByName("releaseCompileClasspath")?.incoming?.artifactView {
+        val dependencies = configurations.findByName("releaseCompileClasspath")?.incoming?.artifactView {
             attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
         }?.files ?: files()
+        // android.jar, for the android.* and java.* stand-ins
+        dependencies + files(android.bootClasspath)
     }),
     jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
-    // Firebase.initialize(Any?, ...) is real code that overloads the SDK's Context versions from its own facade.
-    keepClasses = listOf("com/google/firebase/FirebaseInitializeKt.class", "com/google/firebase/FirebaseAppStatics.class", "com/google/firebase/TimestampInstantKt.class"),
+    keepClasses = listOf("com/google/firebase/TimestampInstantKt.class"),
+    // FirebaseFormat, the multiplatform counterpart of the Android SDK's (internal) class mappers.
+    keepPackageDirs = listOf("com/google/firebase/serialization"),
 )
 
 registerAndroidSourceCompat("firebase-common/api.txt")

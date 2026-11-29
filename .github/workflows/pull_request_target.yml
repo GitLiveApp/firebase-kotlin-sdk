@@ -28,6 +28,11 @@ jobs:
       - name: Format Kotlin
         run: ./gradlew formatKotlin
 
+      # The metadata compilations of the shared source sets (common, nonJvm, apple, ...) only run when publishing (and for
+      # the docs), so check them all here, on macOS like the publish, rather than at release time.
+      - name: Compile the shared source sets' metadata
+        run: ./gradlew allMetadataJar
+
       - name: Update API files for changed modules
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

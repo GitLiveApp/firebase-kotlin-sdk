@@ -25,7 +25,11 @@ import java.util.zip.ZipFile
  * and a BCV-style dump of the stubs is written to `build/header-stubs/<compilation>.api` for the source-compatibility report.
  * The exception is a member deprecated with `DeprecationLevel.ERROR` (or `HIDDEN`): it exists so that common code using
  * an Android-only member gets a compile error naming the replacement, cannot be called, and so need not match the real
- * class; the dump records its message so the report can count the member as provided.
+ * class; the dump records its message so the report can count the member as provided. A whole class so deprecated is
+ * likewise not verified: it stands in for a JVM-only type (`java.util.Date`) so that the SDK members taking it can be
+ * declared, deprecated, in common code, and nothing in the reference jars corresponds to it. A stand-in that is real
+ * code elsewhere (`android.content.Context`, `java.net.URL`) is verified like any stub, against `android.jar` on Android
+ * and firebase-java-sdk or the running JDK on the JVM.
  *
  * A declaration that is identical on every platform (listener interfaces, a trivial exception subclass) does not need
  * expect/actual at all: plain common code under these packages is compiled, verified and stripped on Android/JVM the
@@ -44,6 +48,8 @@ fun Project.stripHeaderStubs(
      * (`com/google/firebase/analytics/`), that are real code and are shipped.
      */
     keepClasses: List<String> = emptyList(),
+    /** Directories under [packageDirs] (e.g. `com/google/firebase/serialization`) whose classes are all real code and are shipped. */
+    keepPackageDirs: List<String> = emptyList(),
     /**
      * Members of the Android SDK that `firebase-java-sdk` (the JVM target's reference) does not have or keeps non-public,
      * as `internal/class/Name.member(descriptor)` (a field: `internal/class/Name.field`; a whole class: `internal/class/Name`).
@@ -64,6 +70,9 @@ fun Project.stripHeaderStubs(
      */
     jvmStubs: Boolean = true,
 ) {
+    /** Whether the class at [path] is real code to ship: on the JVM also the classes firebase-java-sdk lacks. */
+    fun isKept(path: String, jvm: Boolean) =
+        path in keepClasses || keepPackageDirs.any { path.startsWith("$it/") } || (jvm && jvmKeepClasses.covers(path))
     tasks.withType(KotlinCompile::class.java).configureEach {
         if (!name.startsWith("compile") || name.contains("Test")) return@configureEach
         val android = name.contains("Android")
@@ -78,8 +87,9 @@ fun Project.stripHeaderStubs(
             val destination = destinationDirectory.get().asFile
             val stubDirs = packageDirs.map { destination.resolve(it) }.filter { it.exists() }
             val stubs = stubDirs.flatMap { dir -> dir.walkTopDown().filter { it.isFile && it.extension == "class" }.toList() }
-                .filter { !kept.covers(it.relativeTo(destination).invariantSeparatorsPath) }
+                .filter { !isKept(it.relativeTo(destination).invariantSeparatorsPath, jvm = !android) }
             val classes = stubs.map { readMembers(it.readBytes()) }
+            for (holder in classes) holder.defaultImplsOf?.let { owner -> classes.firstOrNull { it.name == owner }?.applyPropertyDeprecations(holder.propertyDeprecations) }
             val tolerated = if (android) emptySet() else (jvmMissingMembers + jvmMissingMembersFile.entries()).toSet()
             verifyHeaderStubs(classes, references.files.filter { it.isFile }, tolerated)
             dump.get().asFile.also { it.parentFile.mkdirs() }.writeText(dumpStubs(classes))
@@ -90,8 +100,7 @@ fun Project.stripHeaderStubs(
     }
     tasks.withType(Jar::class.java).configureEach {
         if (!jvmStubs && name.startsWith("jvm")) return@configureEach
-        val kept = if (name.startsWith("jvm")) keepClasses + jvmKeepClasses else keepClasses
-        exclude { element -> !element.isDirectory && packageDirs.any { element.path.startsWith("$it/") } && !kept.covers(element.path) }
+        exclude { element -> !element.isDirectory && packageDirs.any { element.path.startsWith("$it/") } && !isKept(element.path, jvm = name.startsWith("jvm")) }
     }
 }
 
@@ -102,26 +111,27 @@ private fun File?.entries(): List<String> = this?.takeIf { it.exists() }?.readLi
 
 private class Member(val name: String, val descriptor: String, val access: Int) {
     val isStatic get() = access and Opcodes.ACC_STATIC != 0
+    val isSynthetic get() = access and Opcodes.ACC_SYNTHETIC != 0
     val signature get() = "$name$descriptor"
 
     /** The message of a `@kotlin.Deprecated` annotation with level `ERROR` or `HIDDEN`; such a member cannot be called. */
     var deprecation: String? = null
+}
 
-    /** Reads `@kotlin.Deprecated` and records the message when the level makes the member uncallable. */
-    fun annotationVisitor(descriptor: String): AnnotationVisitor? {
-        if (descriptor != "Lkotlin/Deprecated;") return null
-        return object : AnnotationVisitor(Opcodes.ASM9) {
-            var message = ""
-            var uncallable = false
-            override fun visit(name: String?, value: Any?) {
-                if (name == "message") message = value.toString()
-            }
-            override fun visitEnum(name: String?, descriptor: String?, value: String?) {
-                if (name == "level") uncallable = value == "ERROR" || value == "HIDDEN"
-            }
-            override fun visitEnd() {
-                if (uncallable) deprecation = message
-            }
+/** Reads a `@kotlin.Deprecated` annotation and passes its message to [onUncallable] when the level makes the declaration uncallable. */
+private fun deprecationVisitor(descriptor: String, onUncallable: (String) -> Unit): AnnotationVisitor? {
+    if (descriptor != "Lkotlin/Deprecated;") return null
+    return object : AnnotationVisitor(Opcodes.ASM9) {
+        var message = ""
+        var uncallable = false
+        override fun visit(name: String?, value: Any?) {
+            if (name == "message") message = value.toString()
+        }
+        override fun visitEnum(name: String?, descriptor: String?, value: String?) {
+            if (name == "level") uncallable = value == "ERROR" || value == "HIDDEN"
+        }
+        override fun visitEnd() {
+            if (uncallable) onUncallable(message)
         }
     }
 }
@@ -136,6 +146,8 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
 
     /** Public synthetic methods that are inline functions with reified type parameters (see [visitMethod]). */
     val reifiedInlineMethods = mutableListOf<Member>()
+    /** The message of a `@kotlin.Deprecated` annotation with level `ERROR` or `HIDDEN` on the class itself; such a class cannot be used. */
+    var deprecation: String? = null
 
     /** Names of the class's own non-public fields: they shadow an inherited public constant of the same name. */
     val hiddenFields = mutableSetOf<String>()
@@ -147,6 +159,12 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
      */
     var hasDefaultArgumentsConstructor = false
 
+    /**
+     * The uncallable deprecations of the class's properties, keyed by getter name: Kotlin keeps a property's annotations
+     * on a synthetic `getFoo${'$'}annotations` method (in the `${'$'}DefaultImpls` class for an interface), not on the accessors.
+     */
+    val propertyDeprecations = mutableMapOf<String, String>()
+
     override fun visit(version: Int, access: Int, name: String, signature: String?, superName: String?, interfaces: Array<out String>?) {
         this.name = name
         this.access = access
@@ -154,20 +172,30 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
         this.interfaces = interfaces?.toList().orEmpty()
     }
 
+    override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = deprecationVisitor(descriptor) { deprecation = it }
+
     override fun visitMethod(access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor? {
         if (access and (Opcodes.ACC_PUBLIC or Opcodes.ACC_PROTECTED) == 0 || name == "<clinit>") return null
         if (access and Opcodes.ACC_SYNTHETIC != 0) {
+            if (name.endsWith("\$annotations")) {
+                val getter = name.removeSuffix("\$annotations")
+                return object : MethodVisitor(Opcodes.ASM9) {
+                    override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = deprecationVisitor(descriptor) { propertyDeprecations[getter] = it }
+                }
+            }
             // An inline function with a reified type parameter is synthetic (Java cannot call it) but is real Kotlin API:
             // it is dumped for the source-compatibility report, and not verified as it is inlined into its callers.
             if (access and Opcodes.ACC_BRIDGE == 0 && !name.contains('$') && name != "<init>") reifiedInlineMethods += Member(name, descriptor, access)
             // A constructor with an inline value class parameter (kotlin.time.Duration) is synthetic too, with a trailing
-            // marker parameter (unlike the default-arguments constructor, whose marker follows the bit mask): real API.
+            // marker parameter (unlike the default-arguments constructor, whose marker follows the bit mask): real API,
+            // kept for verification and the dump. The accessor of a private constructor has the same shape; the verifier
+            // drops it when the real class has no such constructor (see [verifyHeaderStubs]).
             if (name == "<init>" && descriptor.isDefaultArgumentsConstructor) hasDefaultArgumentsConstructor = true
             if (name != "<init>" || !descriptor.isInlineClassConstructor) return null
         }
         val member = Member(name, descriptor, access).also { methods += it }
         return object : MethodVisitor(Opcodes.ASM9) {
-            override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = member.annotationVisitor(descriptor)
+            override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = deprecationVisitor(descriptor) { member.deprecation = it }
         }
     }
 
@@ -179,24 +207,47 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
         }
         val member = Member(name, descriptor, access).also { fields += it }
         return object : FieldVisitor(Opcodes.ASM9) {
-            override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = member.annotationVisitor(descriptor)
+            override fun visitAnnotation(descriptor: String, visible: Boolean): AnnotationVisitor? = deprecationVisitor(descriptor) { member.deprecation = it }
         }
     }
+
+    override fun visitEnd() = applyPropertyDeprecations(propertyDeprecations)
+
+    /** Marks the accessors of the properties in [deprecations] (getter name to message) as uncallable, as the property is. */
+    fun applyPropertyDeprecations(deprecations: Map<String, String>) {
+        for ((getter, message) in deprecations) {
+            val setter = "set" + getter.removePrefix("get").removePrefix("is")
+            for (method in methods) if ((method.name == getter || method.name == setter) && method.deprecation == null) method.deprecation = message
+        }
+    }
+
+    /** The interface whose annotated properties this `${'$'}DefaultImpls` class holds, or null. */
+    val defaultImplsOf: String? get() = name.removeSuffix("\$DefaultImpls").takeIf { it != name }
 
     /**
      * Kotlin-only classes and members that have no counterpart on the real (Java) class and are never reached at runtime,
      * including the non-public classes of plain common code (private implementations, lambdas), which only its own
-     * stripped code uses.
+     * stripped code uses, and the synthetic parts of a multifile facade (`Facade__PartKt`), whose members the facade
+     * itself declares.
      */
-    val isKotlinOnly get() = name.endsWith("\$Companion") || name.contains("\$WhenMappings") || name.contains("\$EntriesMappings") || access and Opcodes.ACC_PUBLIC == 0 || isAnonymous
+    val isKotlinOnly get() = name.endsWith("\$Companion") || name.contains("\$WhenMappings") || name.contains("\$EntriesMappings") || access and Opcodes.ACC_PUBLIC == 0 || access and Opcodes.ACC_SYNTHETIC != 0 || isAnonymous ||
+        (defaultImplsOf != null && methods.isEmpty() && fields.isEmpty()) // an interface's annotation holder, with no default implementations
 
     /** An anonymous object or lambda class (`Outer$fn$1`), an implementation detail of plain common code. */
     val isAnonymous get() = anonymousClass.containsMatchIn(name)
 }
 
+/**
+ * A JDK class (`java.net.URL`, `java.util.Date`), the real class behind a `java.*` stand-in on the JVM, where the JDK is not
+ * a jar on the compile classpath: read from the running JDK, which is what the JVM target compiles against.
+ */
+private fun jdkClass(name: String): ClassMembers? =
+    if (!name.startsWith("java/")) null else ClassLoader.getPlatformClassLoader().getResourceAsStream("$name.class")?.use { readMembers(it.readBytes()) }
+
 private fun readMembers(bytes: ByteArray): ClassMembers = ClassMembers().also { ClassReader(bytes).accept(it, ClassReader.SKIP_CODE or ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES) }
 
 private val kotlinOnlyMethods = setOf("getEntries")
+private val anonymousClass = Regex("""\$\d+(\$|$)""")
 
 /** The descriptor of a constructor with an inline value class parameter: it ends with a marker that no bit mask precedes. */
 private val String.isInlineClassConstructor: Boolean
@@ -207,7 +258,6 @@ private val String.isDefaultArgumentsConstructor: Boolean get() = endsWith("ILko
 
 /** Kotlin-generated names (`getX$module` of an internal member, `foo$default`, `access$bar`) that never exist on a Java class. */
 private val String.isKotlinMangled: Boolean get() = contains('$')
-private val anonymousClass = Regex("""\$\d+(\$|$)""")
 
 /**
  * A Kotlin `var` in a stub compiles to a `void` setter, while the SDK's builders return themselves from their setters.
@@ -225,6 +275,7 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
     val cache = mutableMapOf<String, ClassMembers?>()
     fun realClass(name: String): ClassMembers? = cache.getOrPut(name) {
         zips.firstNotNullOfOrNull { zip -> zip.getEntry("$name.class")?.let { zip.getInputStream(it).use { s -> readMembers(s.readBytes()) } } }
+            ?: jdkClass(name)
     }
 
     /** The public members of a real class including those inherited from its superclasses and interfaces (Java constants live on interfaces). */
@@ -239,7 +290,7 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
     }
     try {
         for (stub in stubs) {
-            if (stub.isKotlinOnly || stub.name in tolerated) continue
+            if (stub.isKotlinOnly || stub.deprecation != null || stub.name in tolerated) continue
             val real = realClass(stub.name)
             val reals = when {
                 real != null -> inherited(real)
@@ -250,6 +301,7 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
                 problems += "${stub.name}: no such class on the compile classpath"
                 continue
             }
+            val privateConstructorAccessors = mutableListOf<Member>()
             for (member in stub.methods) {
                 if (member.name in kotlinOnlyMethods || member.name.isKotlinMangled || member.deprecation != null || "${stub.name}.${member.signature}" in tolerated) continue
                 val match = reals.firstNotNullOfOrNull { candidate -> candidate.methods.firstOrNull { it.signature == member.signature } }
@@ -258,6 +310,11 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
                     // Since Kotlin 2.4 a class whose constructor parameters all have defaults gets a no-arg constructor for
                     // Java callers; an SDK compiled with an older Kotlin lacks it, and Kotlin callers never bind to it.
                     match == null && member.signature == "<init>()V" && stub.hasDefaultArgumentsConstructor -> Unit
+                    // A synthetic constructor with a trailing marker is either an inline value class constructor, which the
+                    // real class has too, or the accessor of a private constructor (`private constructor()` of a stand-in),
+                    // which only this class's own code calls: not an API member, so left out of the dump. A stale inline
+                    // class constructor is caught by the source-compatibility report, where its member goes missing.
+                    match == null && member.isSynthetic -> privateConstructorAccessors += member
                     match == null -> problems += "${stub.name}.${member.signature} does not exist on the real class"
                     match.isStatic != member.isStatic -> problems += "${stub.name}.${member.signature} is ${if (match.isStatic) "static" else "not static"} on the real class"
                 }
@@ -270,6 +327,7 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
                     field.name in reals.first().hiddenFields -> problems += "${stub.name}.${field.name} is shadowed by a non-public field of the real class"
                 }
             }
+            stub.methods -= privateConstructorAccessors
         }
     } finally {
         zips.forEach { it.close() }

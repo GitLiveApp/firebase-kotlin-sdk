@@ -4,18 +4,18 @@
 
 package dev.gitlive.firebase.analytics
 
+import android.content.Context
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.FirebaseOptions
 import dev.gitlive.firebase.apps
 import dev.gitlive.firebase.initialize
-import dev.gitlive.firebase.runBlockingTest
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
-expect val context: Any
+/** The platform context: Android's and firebase-java-sdk's on the JVM, the placeholder `Context()` elsewhere. */
+expect val context: Context
 expect annotation class IgnoreForAndroidUnitTest()
 
 @IgnoreForAndroidUnitTest
@@ -23,6 +23,8 @@ class FirebaseAnalyticsTest {
 
     lateinit var analytics: FirebaseAnalytics
 
+    // The app is initialised once and kept: on Android, analytics registers a Firebase Installation on a background thread,
+    // and deleting the app while that runs crashes the test process with "FirebaseApp was deleted".
     @BeforeTest
     fun initializeFirebase() {
         val app = Firebase.apps(context).firstOrNull() ?: Firebase.initialize(
@@ -40,13 +42,6 @@ class FirebaseAnalyticsTest {
         analytics = Firebase.analytics(app)
     }
 
-    @AfterTest
-    fun deinitializeFirebase() = runBlockingTest {
-        Firebase.apps(context).forEach {
-            it.delete()
-        }
-    }
-
     @Test
     fun testAnalyticsShouldNotCrash() {
         assertNotNull(analytics)
@@ -55,6 +50,14 @@ class FirebaseAnalyticsTest {
         analytics.logEvent("test") {
             param("key", "value")
         }
+        analytics.logEvent(
+            "purchase",
+            mapOf(
+                "currency" to "USD",
+                "value" to 12.5,
+                "items" to listOf(mapOf("item_id" to "SKU_1", "quantity" to 2L)),
+            ),
+        )
         analytics.setUserProperty("test_property", "value")
         analytics.setDefaultEventParameters(mapOf("default_key" to "default_value"))
         analytics.setConsent {

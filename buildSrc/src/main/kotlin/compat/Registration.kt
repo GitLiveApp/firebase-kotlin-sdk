@@ -51,16 +51,15 @@ fun Project.registerAndroidSourceCompat(vararg androidSdkApiFiles: String, gener
     val configure: AndroidSourceCompatTask.(Boolean) -> Unit = { checkMode ->
         group = "api"
         moduleName.set(project.name)
-        // binary-compatibility-validator writes a module with a single JVM-like target (android without jvm) to api/<module>.api.
-        val androidDump = layout.projectDirectory.file("api/android/${project.name}.api")
-        bcvDump.set(if (androidDump.asFile.parentFile.isDirectory) androidDump else layout.projectDirectory.file("api/${project.name}.api"))
+        // binary-compatibility-validator writes api/<target>/<module>.api with several JVM targets, api/<module>.api with one.
+        bcvDump.set(layout.projectDirectory.file(if (layout.projectDirectory.dir("api/android").asFile.isDirectory) "api/android/${project.name}.api" else "api/${project.name}.api"))
         this.androidSdkApiFiles.from(fileTree(sdkDir) { include("*.api.txt") })
         sdkDir.file("exclusions.txt").takeIf { it.asFile.exists() }?.let { exclusionsFile.set(it) }
         headerStubDumps.from(layout.buildDirectory.file("header-stubs/compileReleaseKotlinAndroid.api"))
         dependsOn(provider { tasks.findByName("compileReleaseKotlinAndroid") })
         check.set(checkMode)
         reportFile.set(layout.projectDirectory.file("api/android-sdk-compat.txt"))
-        mustRunAfter("androidApiDump")
+        mustRunAfter(tasks.matching { it.name == "androidApiDump" || it.name == "apiDump" })
         mustRunAfter(generateTasks)
     }
     tasks.register("androidSourceCompatDump", AndroidSourceCompatTask::class.java) {
