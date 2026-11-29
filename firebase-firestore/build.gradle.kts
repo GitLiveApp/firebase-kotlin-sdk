@@ -249,21 +249,6 @@ stripHeaderStubs(
         "com/google/firebase/firestore/Bundles_androidKt.class",
     ),
     keepPackageDirs = listOf("com/google/firebase/serialization"),
-    // firebase-java-sdk ports an older Android SDK without the cache-only listen source, the gRPC flow control window
-    // setting and the restricted FieldPath.fromDotSeparatedPath.
-    jvmMissingMembers = listOf(
-        "com/google/firebase/firestore/ListenSource",
-        "com/google/firebase/firestore/SnapshotListenOptions",
-        "com/google/firebase/firestore/SnapshotListenOptions\$Builder",
-        "com/google/firebase/firestore/Query.addSnapshotListener(Lcom/google/firebase/firestore/SnapshotListenOptions;Lcom/google/firebase/firestore/EventListener;)Lcom/google/firebase/firestore/ListenerRegistration;",
-        "com/google/firebase/firestore/DocumentReference.addSnapshotListener(Lcom/google/firebase/firestore/SnapshotListenOptions;Lcom/google/firebase/firestore/EventListener;)Lcom/google/firebase/firestore/ListenerRegistration;",
-        "com/google/firebase/firestore/FirebaseFirestoreSettings.getGrpcFlowControlWindow()I",
-        "com/google/firebase/firestore/FirebaseFirestoreSettings.DEFAULT_GRPC_FLOW_CONTROL_WINDOW",
-        "com/google/firebase/firestore/FirebaseFirestoreSettings\$Builder.getGrpcFlowControlWindow()I",
-        "com/google/firebase/firestore/FirebaseFirestoreSettings\$Builder.setGrpcFlowControlWindow(I)V",
-        "com/google/firebase/firestore/FirebaseFirestoreSettings\$Builder.setGrpcFlowControlWindow(I)Lcom/google/firebase/firestore/FirebaseFirestoreSettings\$Builder;",
-        "com/google/firebase/firestore/FieldPath.fromDotSeparatedPath(Ljava/lang/String;)Lcom/google/firebase/firestore/FieldPath;",
-    ),
 )
 
 registerAndroidSourceCompat("firebase-firestore/api.txt")
