@@ -77,6 +77,9 @@ jobs:
       - name: Publish Firebase Crashlytics
         if: ${{ !contains(format(' {0} ', inputs.skip), ' firebase-crashlytics ') }}
         run: ./gradlew :firebase-crashlytics:publish
+      - name: Publish Firebase Data Connect
+        if: ${{ !contains(format(' {0} ', inputs.skip), ' firebase-dataconnect ') }}
+        run: ./gradlew :firebase-dataconnect:publish
   documentation:
     runs-on: macos-latest
     steps:
