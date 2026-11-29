@@ -22,6 +22,7 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 ./gradlew apiDump         # update the .api files after public API changes: api/android/ and api/jvm/ (JVM ABI) and api/<module>.klib.api (the merged non-JVM ABI)
 ./gradlew apiCheck        # validate no breaking changes
 ./gradlew :<module>:androidSourceCompatDump   # modules with api/android-sdk/: regenerate api/android-sdk-compat.txt, checked by `check`
+./gradlew :<module>:commonSourceCompatCheck   # part of `check`: every member that report counts as available is in api/<module>.klib.api, so visible to common code
 
 # Tests by platform
 ./gradlew jvmTest
@@ -40,7 +41,8 @@ target in one file. On Linux only the JS and Wasm targets build (`kotlin.native.
 gradle.properties tells binary-compatibility-validator so), so `apiCheck` there validates those two against the committed dump,
 and `apiDump` leaves the klib dumps alone (the root build script disables `klibApiDump` off macOS, as the inferred dump is
 wrong): the "Lint and API Checks" workflow runs `klibApiDump` on macOS and commits the result, so a klib API change made on
-Linux gets its dump from that workflow, or from a Mac. A declaration restricted to some targets appears under its own `// Targets: [...]` line.
+Linux gets its dump from that workflow, or from a Mac. A declaration restricted to some targets appears under its own
+`// Targets: [...]` line, which is how `commonSourceCompatCheck` tells a `jsMain` external from a member common code can call.
 
 ## Key Versions (gradle/libs.versions.toml)
 
