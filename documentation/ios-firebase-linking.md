@@ -91,10 +91,10 @@ officially tested up to Xcode 26.4; full Xcode 27 support is planned for Kotlin 
   macOS 12 and later. Your app's deployment target must be **≥** these. The iOS and tvOS floors rose
   from 13 in firebase-ios-sdk 12.0.0 — if your app still targets iOS 13 or 14, stay on a release of
   this SDK that pins `firebase-ios-sdk` 11.x.
-- **"module.modulemap has been modified since the module file … was built" (Kotlin 2.4.20).**
+- **"module.modulemap has been modified since the module file … was built" (Kotlin 2.4.20 and 2.4.21).**
   After the resolved `firebase-ios-sdk` version changes, for example when you upgrade
-  `dev.gitlive:firebase-*`, Kotlin 2.4.20 can reuse stale Xcode build state and fail with this error
-  ([KT-88106](https://youtrack.jetbrains.com/issue/KT-88106), fix planned for Kotlin 2.5.0). Delete
+  `dev.gitlive:firebase-*`, Kotlin 2.4.20 and 2.4.21 can reuse stale Xcode build state and fail with this error
+  ([KT-88106](https://youtrack.jetbrains.com/issue/KT-88106), fixed in Kotlin 2.5.0). Delete
   `build/kotlin/swiftPMXcodeDumps` in your root project, or run `./gradlew clean`.
 - **Firestore package trait.** From firebase-ios-sdk 13, Firestore and its gRPC/Abseil
   dependencies are behind the package's `Firestore` trait, which is on by default. Keep the default
