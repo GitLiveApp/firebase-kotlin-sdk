@@ -1,0 +1,495 @@
+// Klib ABI Dump
+// Targets: [js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.gitlive:firebase-app>
+open annotation class com.google.firebase.serialization/DocumentId : kotlin/Annotation { // com.google.firebase.serialization/DocumentId|null[0]
+    constructor <init>() // com.google.firebase.serialization/DocumentId.<init>|<init>(){}[0]
+}
+
+open annotation class com.google.firebase.serialization/IgnoreExtraProperties : kotlin/Annotation { // com.google.firebase.serialization/IgnoreExtraProperties|null[0]
+    constructor <init>() // com.google.firebase.serialization/IgnoreExtraProperties.<init>|<init>(){}[0]
+}
+
+open annotation class com.google.firebase.serialization/ServerTimestamp : kotlin/Annotation { // com.google.firebase.serialization/ServerTimestamp|null[0]
+    constructor <init>() // com.google.firebase.serialization/ServerTimestamp.<init>|<init>(){}[0]
+}
+
+open annotation class com.google.firebase.serialization/ThrowOnExtraProperties : kotlin/Annotation { // com.google.firebase.serialization/ThrowOnExtraProperties|null[0]
+    constructor <init>() // com.google.firebase.serialization/ThrowOnExtraProperties.<init>|<init>(){}[0]
+}
+
+open annotation class dev.gitlive.firebase/UnsupportedOnJs : kotlin/Annotation { // dev.gitlive.firebase/UnsupportedOnJs|null[0]
+    constructor <init>() // dev.gitlive.firebase/UnsupportedOnJs.<init>|<init>(){}[0]
+}
+
+abstract fun interface <#A: in kotlin/Any?> com.google.android.gms.tasks/OnSuccessListener { // com.google.android.gms.tasks/OnSuccessListener|null[0]
+    abstract fun onSuccess(#A) // com.google.android.gms.tasks/OnSuccessListener.onSuccess|onSuccess(1:0){}[0]
+}
+
+abstract fun interface <#A: kotlin/Any?, #B: kotlin/Any?> com.google.android.gms.tasks/Continuation { // com.google.android.gms.tasks/Continuation|null[0]
+    abstract fun then(com.google.android.gms.tasks/Task<#A>): #B // com.google.android.gms.tasks/Continuation.then|then(com.google.android.gms.tasks.Task<1:0>){}[0]
+}
+
+abstract fun interface <#A: kotlin/Any?, #B: kotlin/Any?> com.google.android.gms.tasks/SuccessContinuation { // com.google.android.gms.tasks/SuccessContinuation|null[0]
+    abstract fun then(#A): com.google.android.gms.tasks/Task<#B> // com.google.android.gms.tasks/SuccessContinuation.then|then(1:0){}[0]
+}
+
+abstract fun interface <#A: kotlin/Any?> com.google.android.gms.tasks/OnCompleteListener { // com.google.android.gms.tasks/OnCompleteListener|null[0]
+    abstract fun onComplete(com.google.android.gms.tasks/Task<#A>) // com.google.android.gms.tasks/OnCompleteListener.onComplete|onComplete(com.google.android.gms.tasks.Task<1:0>){}[0]
+}
+
+abstract fun interface com.google.android.gms.tasks/OnCanceledListener { // com.google.android.gms.tasks/OnCanceledListener|null[0]
+    abstract fun onCanceled() // com.google.android.gms.tasks/OnCanceledListener.onCanceled|onCanceled(){}[0]
+}
+
+abstract fun interface com.google.android.gms.tasks/OnFailureListener { // com.google.android.gms.tasks/OnFailureListener|null[0]
+    abstract fun onFailure(kotlin/Exception) // com.google.android.gms.tasks/OnFailureListener.onFailure|onFailure(kotlin.Exception){}[0]
+}
+
+abstract interface android.database/Cursor // android.database/Cursor|null[0]
+
+abstract interface android.os/Parcelable { // android.os/Parcelable|null[0]
+    abstract interface <#A1: kotlin/Any?> Creator // android.os/Parcelable.Creator|null[0]
+}
+
+abstract interface java.util.concurrent/Executor // java.util.concurrent/Executor|null[0]
+
+abstract class <#A: kotlin/Any?> com.google.android.gms.tasks/Task { // com.google.android.gms.tasks/Task|null[0]
+    constructor <init>() // com.google.android.gms.tasks/Task.<init>|<init>(){}[0]
+
+    abstract val exception // com.google.android.gms.tasks/Task.exception|{}exception[0]
+        abstract fun <get-exception>(): kotlin/Exception? // com.google.android.gms.tasks/Task.exception.<get-exception>|<get-exception>(){}[0]
+    abstract val isCanceled // com.google.android.gms.tasks/Task.isCanceled|{}isCanceled[0]
+        abstract fun <get-isCanceled>(): kotlin/Boolean // com.google.android.gms.tasks/Task.isCanceled.<get-isCanceled>|<get-isCanceled>(){}[0]
+    abstract val isComplete // com.google.android.gms.tasks/Task.isComplete|{}isComplete[0]
+        abstract fun <get-isComplete>(): kotlin/Boolean // com.google.android.gms.tasks/Task.isComplete.<get-isComplete>|<get-isComplete>(){}[0]
+    abstract val isSuccessful // com.google.android.gms.tasks/Task.isSuccessful|{}isSuccessful[0]
+        abstract fun <get-isSuccessful>(): kotlin/Boolean // com.google.android.gms.tasks/Task.isSuccessful.<get-isSuccessful>|<get-isSuccessful>(){}[0]
+    abstract val result // com.google.android.gms.tasks/Task.result|{}result[0]
+        abstract fun <get-result>(): #A // com.google.android.gms.tasks/Task.result.<get-result>|<get-result>(){}[0]
+
+    abstract fun <#A1: kotlin/Any?> continueWith(com.google.android.gms.tasks/Continuation<#A, #A1>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.continueWith|continueWith(com.google.android.gms.tasks.Continuation<1:0,0:0>){0§<kotlin.Any?>}[0]
+    abstract fun <#A1: kotlin/Any?> continueWithTask(com.google.android.gms.tasks/Continuation<#A, com.google.android.gms.tasks/Task<#A1>>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.continueWithTask|continueWithTask(com.google.android.gms.tasks.Continuation<1:0,com.google.android.gms.tasks.Task<0:0>>){0§<kotlin.Any?>}[0]
+    abstract fun <#A1: kotlin/Any?> onSuccessTask(com.google.android.gms.tasks/SuccessContinuation<#A, #A1>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.onSuccessTask|onSuccessTask(com.google.android.gms.tasks.SuccessContinuation<1:0,0:0>){0§<kotlin.Any?>}[0]
+    abstract fun addOnCanceledListener(com.google.android.gms.tasks/OnCanceledListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCanceledListener|addOnCanceledListener(com.google.android.gms.tasks.OnCanceledListener){}[0]
+    abstract fun addOnCompleteListener(com.google.android.gms.tasks/OnCompleteListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCompleteListener|addOnCompleteListener(com.google.android.gms.tasks.OnCompleteListener<1:0>){}[0]
+    abstract fun addOnFailureListener(com.google.android.gms.tasks/OnFailureListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnFailureListener|addOnFailureListener(com.google.android.gms.tasks.OnFailureListener){}[0]
+    abstract fun addOnSuccessListener(com.google.android.gms.tasks/OnSuccessListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnSuccessListener|addOnSuccessListener(com.google.android.gms.tasks.OnSuccessListener<1:0>){}[0]
+    final fun <#A1: kotlin/Throwable> getResult(java.lang/Class<#A1>): #A // com.google.android.gms.tasks/Task.getResult|getResult(java.lang.Class<0:0>){0§<kotlin.Throwable>}[0]
+    open fun <#A1: kotlin/Any?> continueWith(java.util.concurrent/Executor, com.google.android.gms.tasks/Continuation<#A, #A1>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.continueWith|continueWith(java.util.concurrent.Executor;com.google.android.gms.tasks.Continuation<1:0,0:0>){0§<kotlin.Any?>}[0]
+    open fun <#A1: kotlin/Any?> continueWithTask(java.util.concurrent/Executor, com.google.android.gms.tasks/Continuation<#A, com.google.android.gms.tasks/Task<#A1>>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.continueWithTask|continueWithTask(java.util.concurrent.Executor;com.google.android.gms.tasks.Continuation<1:0,com.google.android.gms.tasks.Task<0:0>>){0§<kotlin.Any?>}[0]
+    open fun <#A1: kotlin/Any?> onSuccessTask(java.util.concurrent/Executor, com.google.android.gms.tasks/SuccessContinuation<#A, #A1>): com.google.android.gms.tasks/Task<#A1> // com.google.android.gms.tasks/Task.onSuccessTask|onSuccessTask(java.util.concurrent.Executor;com.google.android.gms.tasks.SuccessContinuation<1:0,0:0>){0§<kotlin.Any?>}[0]
+    open fun addOnCanceledListener(android.app/Activity, com.google.android.gms.tasks/OnCanceledListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCanceledListener|addOnCanceledListener(android.app.Activity;com.google.android.gms.tasks.OnCanceledListener){}[0]
+    open fun addOnCanceledListener(java.util.concurrent/Executor, com.google.android.gms.tasks/OnCanceledListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCanceledListener|addOnCanceledListener(java.util.concurrent.Executor;com.google.android.gms.tasks.OnCanceledListener){}[0]
+    open fun addOnCompleteListener(android.app/Activity, com.google.android.gms.tasks/OnCompleteListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCompleteListener|addOnCompleteListener(android.app.Activity;com.google.android.gms.tasks.OnCompleteListener<1:0>){}[0]
+    open fun addOnCompleteListener(java.util.concurrent/Executor, com.google.android.gms.tasks/OnCompleteListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnCompleteListener|addOnCompleteListener(java.util.concurrent.Executor;com.google.android.gms.tasks.OnCompleteListener<1:0>){}[0]
+    open fun addOnFailureListener(android.app/Activity, com.google.android.gms.tasks/OnFailureListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnFailureListener|addOnFailureListener(android.app.Activity;com.google.android.gms.tasks.OnFailureListener){}[0]
+    open fun addOnFailureListener(java.util.concurrent/Executor, com.google.android.gms.tasks/OnFailureListener): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnFailureListener|addOnFailureListener(java.util.concurrent.Executor;com.google.android.gms.tasks.OnFailureListener){}[0]
+    open fun addOnSuccessListener(android.app/Activity, com.google.android.gms.tasks/OnSuccessListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnSuccessListener|addOnSuccessListener(android.app.Activity;com.google.android.gms.tasks.OnSuccessListener<1:0>){}[0]
+    open fun addOnSuccessListener(java.util.concurrent/Executor, com.google.android.gms.tasks/OnSuccessListener<#A>): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/Task.addOnSuccessListener|addOnSuccessListener(java.util.concurrent.Executor;com.google.android.gms.tasks.OnSuccessListener<1:0>){}[0]
+}
+
+abstract class android.net/Uri { // android.net/Uri|null[0]
+    abstract fun toString(): kotlin/String // android.net/Uri.toString|toString(){}[0]
+
+    final object Companion { // android.net/Uri.Companion|null[0]
+        final fun parse(kotlin/String): android.net/Uri // android.net/Uri.Companion.parse|parse(kotlin.String){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> com.google.android.gms.tasks/TaskCompletionSource { // com.google.android.gms.tasks/TaskCompletionSource|null[0]
+    constructor <init>() // com.google.android.gms.tasks/TaskCompletionSource.<init>|<init>(){}[0]
+
+    final val task // com.google.android.gms.tasks/TaskCompletionSource.task|{}task[0]
+        final fun <get-task>(): com.google.android.gms.tasks/Task<#A> // com.google.android.gms.tasks/TaskCompletionSource.task.<get-task>|<get-task>(){}[0]
+
+    final fun setException(kotlin/Exception) // com.google.android.gms.tasks/TaskCompletionSource.setException|setException(kotlin.Exception){}[0]
+    final fun setResult(#A?) // com.google.android.gms.tasks/TaskCompletionSource.setResult|setResult(1:0?){}[0]
+    final fun trySetException(kotlin/Exception): kotlin/Boolean // com.google.android.gms.tasks/TaskCompletionSource.trySetException|trySetException(kotlin.Exception){}[0]
+    final fun trySetResult(#A?): kotlin/Boolean // com.google.android.gms.tasks/TaskCompletionSource.trySetResult|trySetResult(1:0?){}[0]
+}
+
+final class <#A: kotlin/Any?> java.lang/Class // java.lang/Class|null[0]
+
+final class android.app/Activity // android.app/Activity|null[0]
+
+final class android.content/ContentValues // android.content/ContentValues|null[0]
+
+final class android.os/Parcel // android.os/Parcel|null[0]
+
+final class com.google.android.gms.common.api/Status // com.google.android.gms.common.api/Status|null[0]
+
+final class com.google.android.gms.tasks/RuntimeExecutionException : kotlin/RuntimeException { // com.google.android.gms.tasks/RuntimeExecutionException|null[0]
+    constructor <init>(kotlin/Throwable) // com.google.android.gms.tasks/RuntimeExecutionException.<init>|<init>(kotlin.Throwable){}[0]
+}
+
+final class com.google.firebase.provider/FirebaseInitProvider { // com.google.firebase.provider/FirebaseInitProvider|null[0]
+    constructor <init>() // com.google.firebase.provider/FirebaseInitProvider.<init>|<init>(){}[0]
+
+    final fun delete(android.net/Uri, kotlin/String?, kotlin/Array<kotlin/String>?): kotlin/Int // com.google.firebase.provider/FirebaseInitProvider.delete|delete(android.net.Uri;kotlin.String?;kotlin.Array<kotlin.String>?){}[0]
+    final fun getType(android.net/Uri): kotlin/String? // com.google.firebase.provider/FirebaseInitProvider.getType|getType(android.net.Uri){}[0]
+    final fun insert(android.net/Uri, android.content/ContentValues?): android.net/Uri? // com.google.firebase.provider/FirebaseInitProvider.insert|insert(android.net.Uri;android.content.ContentValues?){}[0]
+    final fun onCreate(): kotlin/Boolean // com.google.firebase.provider/FirebaseInitProvider.onCreate|onCreate(){}[0]
+    final fun query(android.net/Uri, kotlin/Array<kotlin/String>?, kotlin/String?, kotlin/Array<kotlin/String>?, kotlin/String?): android.database/Cursor? // com.google.firebase.provider/FirebaseInitProvider.query|query(android.net.Uri;kotlin.Array<kotlin.String>?;kotlin.String?;kotlin.Array<kotlin.String>?;kotlin.String?){}[0]
+    final fun update(android.net/Uri, android.content/ContentValues?, kotlin/String?, kotlin/Array<kotlin/String>?): kotlin/Int // com.google.firebase.provider/FirebaseInitProvider.update|update(android.net.Uri;android.content.ContentValues?;kotlin.String?;kotlin.Array<kotlin.String>?){}[0]
+}
+
+final class com.google.firebase.serialization/PlainValue { // com.google.firebase.serialization/PlainValue|null[0]
+    constructor <init>(kotlin/Any?) // com.google.firebase.serialization/PlainValue.<init>|<init>(kotlin.Any?){}[0]
+
+    final val value // com.google.firebase.serialization/PlainValue.value|{}value[0]
+        final fun <get-value>(): kotlin/Any? // com.google.firebase.serialization/PlainValue.value.<get-value>|<get-value>(){}[0]
+}
+
+final class com.google.firebase/FirebaseApp { // com.google.firebase/FirebaseApp|null[0]
+    final val js // com.google.firebase/FirebaseApp.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.externals/FirebaseApp // com.google.firebase/FirebaseApp.js.<get-js>|<get-js>(){}[0]
+    final val name // com.google.firebase/FirebaseApp.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.google.firebase/FirebaseApp.name.<get-name>|<get-name>(){}[0]
+    final val options // com.google.firebase/FirebaseApp.options|{}options[0]
+        final fun <get-options>(): com.google.firebase/FirebaseOptions // com.google.firebase/FirebaseApp.options.<get-options>|<get-options>(){}[0]
+
+    final fun delete() // com.google.firebase/FirebaseApp.delete|delete(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase/FirebaseApp.equals|equals(kotlin.Any?){}[0]
+    final fun getApplicationContext(): android.content/Context // com.google.firebase/FirebaseApp.getApplicationContext|getApplicationContext(){}[0]
+    final fun hashCode(): kotlin/Int // com.google.firebase/FirebaseApp.hashCode|hashCode(){}[0]
+    final fun setAutomaticResourceManagementEnabled(kotlin/Boolean) // com.google.firebase/FirebaseApp.setAutomaticResourceManagementEnabled|setAutomaticResourceManagementEnabled(kotlin.Boolean){}[0]
+    final fun toString(): kotlin/String // com.google.firebase/FirebaseApp.toString|toString(){}[0]
+
+    final object Companion { // com.google.firebase/FirebaseApp.Companion|null[0]
+        final val DEFAULT_APP_NAME // com.google.firebase/FirebaseApp.Companion.DEFAULT_APP_NAME|{}DEFAULT_APP_NAME[0]
+            final fun <get-DEFAULT_APP_NAME>(): kotlin/String // com.google.firebase/FirebaseApp.Companion.DEFAULT_APP_NAME.<get-DEFAULT_APP_NAME>|<get-DEFAULT_APP_NAME>(){}[0]
+
+        final fun getApps(android.content/Context): kotlin.collections/List<com.google.firebase/FirebaseApp> // com.google.firebase/FirebaseApp.Companion.getApps|getApps(android.content.Context){}[0]
+        final fun getInstance(): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.getInstance|getInstance(){}[0]
+        final fun getInstance(kotlin/String): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.getInstance|getInstance(kotlin.String){}[0]
+        final fun initializeApp(android.content/Context): com.google.firebase/FirebaseApp? // com.google.firebase/FirebaseApp.Companion.initializeApp|initializeApp(android.content.Context){}[0]
+        final fun initializeApp(android.content/Context, com.google.firebase/FirebaseOptions): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.initializeApp|initializeApp(android.content.Context;com.google.firebase.FirebaseOptions){}[0]
+        final fun initializeApp(android.content/Context, com.google.firebase/FirebaseOptions, kotlin/String): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.initializeApp|initializeApp(android.content.Context;com.google.firebase.FirebaseOptions;kotlin.String){}[0]
+    }
+}
+
+final class com.google.firebase/FirebaseNetworkException : com.google.firebase/FirebaseException { // com.google.firebase/FirebaseNetworkException|null[0]
+    constructor <init>(kotlin/String) // com.google.firebase/FirebaseNetworkException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.google.firebase/FirebaseOptions { // com.google.firebase/FirebaseOptions|null[0]
+    final val apiKey // com.google.firebase/FirebaseOptions.apiKey|{}apiKey[0]
+        final fun <get-apiKey>(): kotlin/String // com.google.firebase/FirebaseOptions.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
+    final val applicationId // com.google.firebase/FirebaseOptions.applicationId|{}applicationId[0]
+        final fun <get-applicationId>(): kotlin/String // com.google.firebase/FirebaseOptions.applicationId.<get-applicationId>|<get-applicationId>(){}[0]
+    final val authDomain // com.google.firebase/FirebaseOptions.authDomain|{}authDomain[0]
+        final fun <get-authDomain>(): kotlin/String? // com.google.firebase/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
+    final val databaseUrl // com.google.firebase/FirebaseOptions.databaseUrl|{}databaseUrl[0]
+        final fun <get-databaseUrl>(): kotlin/String? // com.google.firebase/FirebaseOptions.databaseUrl.<get-databaseUrl>|<get-databaseUrl>(){}[0]
+    final val gaTrackingId // com.google.firebase/FirebaseOptions.gaTrackingId|{}gaTrackingId[0]
+        final fun <get-gaTrackingId>(): kotlin/String? // com.google.firebase/FirebaseOptions.gaTrackingId.<get-gaTrackingId>|<get-gaTrackingId>(){}[0]
+    final val gcmSenderId // com.google.firebase/FirebaseOptions.gcmSenderId|{}gcmSenderId[0]
+        final fun <get-gcmSenderId>(): kotlin/String? // com.google.firebase/FirebaseOptions.gcmSenderId.<get-gcmSenderId>|<get-gcmSenderId>(){}[0]
+    final val projectId // com.google.firebase/FirebaseOptions.projectId|{}projectId[0]
+        final fun <get-projectId>(): kotlin/String? // com.google.firebase/FirebaseOptions.projectId.<get-projectId>|<get-projectId>(){}[0]
+    final val storageBucket // com.google.firebase/FirebaseOptions.storageBucket|{}storageBucket[0]
+        final fun <get-storageBucket>(): kotlin/String? // com.google.firebase/FirebaseOptions.storageBucket.<get-storageBucket>|<get-storageBucket>(){}[0]
+
+    final fun toString(): kotlin/String // com.google.firebase/FirebaseOptions.toString|toString(){}[0]
+
+    final class Builder { // com.google.firebase/FirebaseOptions.Builder|null[0]
+        constructor <init>() // com.google.firebase/FirebaseOptions.Builder.<init>|<init>(){}[0]
+        constructor <init>(com.google.firebase/FirebaseOptions) // com.google.firebase/FirebaseOptions.Builder.<init>|<init>(com.google.firebase.FirebaseOptions){}[0]
+
+        final fun build(): com.google.firebase/FirebaseOptions // com.google.firebase/FirebaseOptions.Builder.build|build(){}[0]
+        final fun setApiKey(kotlin/String): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setApiKey|setApiKey(kotlin.String){}[0]
+        final fun setApplicationId(kotlin/String): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setApplicationId|setApplicationId(kotlin.String){}[0]
+        final fun setAuthDomain(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setAuthDomain|setAuthDomain(kotlin.String?){}[0]
+        final fun setDatabaseUrl(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setDatabaseUrl|setDatabaseUrl(kotlin.String?){}[0]
+        final fun setGaTrackingId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setGaTrackingId|setGaTrackingId(kotlin.String?){}[0]
+        final fun setGcmSenderId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setGcmSenderId|setGcmSenderId(kotlin.String?){}[0]
+        final fun setProjectId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setProjectId|setProjectId(kotlin.String?){}[0]
+        final fun setRecaptchaSiteKey(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setRecaptchaSiteKey|setRecaptchaSiteKey(kotlin.String?){}[0]
+        final fun setStorageBucket(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setStorageBucket|setStorageBucket(kotlin.String?){}[0]
+    }
+
+    final object Companion { // com.google.firebase/FirebaseOptions.Companion|null[0]
+        final fun fromResource(android.content/Context): com.google.firebase/FirebaseOptions? // com.google.firebase/FirebaseOptions.Companion.fromResource|fromResource(android.content.Context){}[0]
+    }
+}
+
+final class com.google.firebase/Timestamp : kotlin/Comparable<com.google.firebase/Timestamp> { // com.google.firebase/Timestamp|null[0]
+    constructor <init>(java.time/Instant) // com.google.firebase/Timestamp.<init>|<init>(java.time.Instant){}[0]
+    constructor <init>(java.util/Date) // com.google.firebase/Timestamp.<init>|<init>(java.util.Date){}[0]
+    constructor <init>(kotlin/Long, kotlin/Int) // com.google.firebase/Timestamp.<init>|<init>(kotlin.Long;kotlin.Int){}[0]
+
+    final val nanoseconds // com.google.firebase/Timestamp.nanoseconds|{}nanoseconds[0]
+        final fun <get-nanoseconds>(): kotlin/Int // com.google.firebase/Timestamp.nanoseconds.<get-nanoseconds>|<get-nanoseconds>(){}[0]
+    final val seconds // com.google.firebase/Timestamp.seconds|{}seconds[0]
+        final fun <get-seconds>(): kotlin/Long // com.google.firebase/Timestamp.seconds.<get-seconds>|<get-seconds>(){}[0]
+
+    final fun compareTo(com.google.firebase/Timestamp): kotlin/Int // com.google.firebase/Timestamp.compareTo|compareTo(com.google.firebase.Timestamp){}[0]
+    final fun describeContents(): kotlin/Int // com.google.firebase/Timestamp.describeContents|describeContents(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase/Timestamp.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.google.firebase/Timestamp.hashCode|hashCode(){}[0]
+    final fun toDate(): java.util/Date // com.google.firebase/Timestamp.toDate|toDate(){}[0]
+    final fun toInstant(): java.time/Instant // com.google.firebase/Timestamp.toInstant|toInstant(){}[0]
+    final fun toString(): kotlin/String // com.google.firebase/Timestamp.toString|toString(){}[0]
+    final fun writeToParcel(android.os/Parcel, kotlin/Int) // com.google.firebase/Timestamp.writeToParcel|writeToParcel(android.os.Parcel;kotlin.Int){}[0]
+
+    final object Companion { // com.google.firebase/Timestamp.Companion|null[0]
+        final val CREATOR // com.google.firebase/Timestamp.Companion.CREATOR|{}CREATOR[0]
+            final fun <get-CREATOR>(): android.os/Parcelable.Creator<com.google.firebase/Timestamp> // com.google.firebase/Timestamp.Companion.CREATOR.<get-CREATOR>|<get-CREATOR>(){}[0]
+
+        final fun now(): com.google.firebase/Timestamp // com.google.firebase/Timestamp.Companion.now|now(){}[0]
+    }
+}
+
+final class dev.gitlive.firebase/FirebaseApp { // dev.gitlive.firebase/FirebaseApp|null[0]
+    final val compat // dev.gitlive.firebase/FirebaseApp.compat|{}compat[0]
+        final fun <get-compat>(): com.google.firebase/FirebaseApp // dev.gitlive.firebase/FirebaseApp.compat.<get-compat>|<get-compat>(){}[0]
+    final val name // dev.gitlive.firebase/FirebaseApp.name|{}name[0]
+        final fun <get-name>(): kotlin/String // dev.gitlive.firebase/FirebaseApp.name.<get-name>|<get-name>(){}[0]
+    final val options // dev.gitlive.firebase/FirebaseApp.options|{}options[0]
+        final fun <get-options>(): dev.gitlive.firebase/FirebaseOptions // dev.gitlive.firebase/FirebaseApp.options.<get-options>|<get-options>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase/FirebaseApp.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.gitlive.firebase/FirebaseApp.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.gitlive.firebase/FirebaseApp.toString|toString(){}[0]
+    final suspend fun delete() // dev.gitlive.firebase/FirebaseApp.delete|delete(){}[0]
+}
+
+final class dev.gitlive.firebase/FirebaseOptions { // dev.gitlive.firebase/FirebaseOptions|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...) // dev.gitlive.firebase/FirebaseOptions.<init>|<init>(kotlin.String;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+
+    final val apiKey // dev.gitlive.firebase/FirebaseOptions.apiKey|{}apiKey[0]
+        final fun <get-apiKey>(): kotlin/String // dev.gitlive.firebase/FirebaseOptions.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
+    final val applicationId // dev.gitlive.firebase/FirebaseOptions.applicationId|{}applicationId[0]
+        final fun <get-applicationId>(): kotlin/String // dev.gitlive.firebase/FirebaseOptions.applicationId.<get-applicationId>|<get-applicationId>(){}[0]
+    final val authDomain // dev.gitlive.firebase/FirebaseOptions.authDomain|{}authDomain[0]
+        final fun <get-authDomain>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
+    final val databaseUrl // dev.gitlive.firebase/FirebaseOptions.databaseUrl|{}databaseUrl[0]
+        final fun <get-databaseUrl>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.databaseUrl.<get-databaseUrl>|<get-databaseUrl>(){}[0]
+    final val gaTrackingId // dev.gitlive.firebase/FirebaseOptions.gaTrackingId|{}gaTrackingId[0]
+        final fun <get-gaTrackingId>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.gaTrackingId.<get-gaTrackingId>|<get-gaTrackingId>(){}[0]
+    final val gcmSenderId // dev.gitlive.firebase/FirebaseOptions.gcmSenderId|{}gcmSenderId[0]
+        final fun <get-gcmSenderId>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.gcmSenderId.<get-gcmSenderId>|<get-gcmSenderId>(){}[0]
+    final val projectId // dev.gitlive.firebase/FirebaseOptions.projectId|{}projectId[0]
+        final fun <get-projectId>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.projectId.<get-projectId>|<get-projectId>(){}[0]
+    final val storageBucket // dev.gitlive.firebase/FirebaseOptions.storageBucket|{}storageBucket[0]
+        final fun <get-storageBucket>(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.storageBucket.<get-storageBucket>|<get-storageBucket>(){}[0]
+
+    final fun component1(): kotlin/String // dev.gitlive.firebase/FirebaseOptions.component1|component1(){}[0]
+    final fun component2(): kotlin/String // dev.gitlive.firebase/FirebaseOptions.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // dev.gitlive.firebase/FirebaseOptions.component8|component8(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): dev.gitlive.firebase/FirebaseOptions // dev.gitlive.firebase/FirebaseOptions.copy|copy(kotlin.String;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase/FirebaseOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.gitlive.firebase/FirebaseOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.gitlive.firebase/FirebaseOptions.toString|toString(){}[0]
+}
+
+final class java.io/File // java.io/File|null[0]
+
+final class java.io/InputStream // java.io/InputStream|null[0]
+
+final class java.net/URL { // java.net/URL|null[0]
+    constructor <init>(kotlin/String) // java.net/URL.<init>|<init>(kotlin.String){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // java.net/URL.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // java.net/URL.hashCode|hashCode(){}[0]
+    final fun toExternalForm(): kotlin/String // java.net/URL.toExternalForm|toExternalForm(){}[0]
+    final fun toString(): kotlin/String // java.net/URL.toString|toString(){}[0]
+}
+
+final class java.nio/ByteBuffer // java.nio/ByteBuffer|null[0]
+
+final class java.time.temporal/ChronoUnit // java.time.temporal/ChronoUnit|null[0]
+
+final class java.time/Instant // java.time/Instant|null[0]
+
+final class java.util.concurrent/TimeUnit // java.util.concurrent/TimeUnit|null[0]
+
+final class java.util/Date // java.util/Date|null[0]
+
+final class org.json/JSONObject // org.json/JSONObject|null[0]
+
+open class android.content/Context { // android.content/Context|null[0]
+    constructor <init>() // android.content/Context.<init>|<init>(){}[0]
+}
+
+open class com.google.firebase/FirebaseApiNotAvailableException : com.google.firebase/FirebaseException { // com.google.firebase/FirebaseApiNotAvailableException|null[0]
+    constructor <init>(kotlin/String) // com.google.firebase/FirebaseApiNotAvailableException.<init>|<init>(kotlin.String){}[0]
+}
+
+open class com.google.firebase/FirebaseException : kotlin/Exception { // com.google.firebase/FirebaseException|null[0]
+    constructor <init>(kotlin/String) // com.google.firebase/FirebaseException.<init>|<init>(kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/Throwable?) // com.google.firebase/FirebaseException.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+}
+
+open class com.google.firebase/FirebaseTooManyRequestsException : com.google.firebase/FirebaseException { // com.google.firebase/FirebaseTooManyRequestsException|null[0]
+    constructor <init>(kotlin/String) // com.google.firebase/FirebaseTooManyRequestsException.<init>|<init>(kotlin.String){}[0]
+}
+
+sealed class com.google.firebase.serialization/FirebaseFormat : kotlinx.serialization/SerialFormat { // com.google.firebase.serialization/FirebaseFormat|null[0]
+    open val serializersModule // com.google.firebase.serialization/FirebaseFormat.serializersModule|{}serializersModule[0]
+        open fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // com.google.firebase.serialization/FirebaseFormat.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final fun <#A1: kotlin/Any> convertToCustomClass(kotlin/Any?, kotlin.reflect/KClass<#A1>, kotlin/Any? = ...): #A1? // com.google.firebase.serialization/FirebaseFormat.convertToCustomClass|convertToCustomClass(kotlin.Any?;kotlin.reflect.KClass<0:0>;kotlin.Any?){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any?> decodeFromPlainValue(kotlinx.serialization/DeserializationStrategy<#A1>, kotlin/Any?, kotlin/Any? = ...): #A1 // com.google.firebase.serialization/FirebaseFormat.decodeFromPlainValue|decodeFromPlainValue(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Any?;kotlin.Any?){0§<kotlin.Any?>}[0]
+    final fun <#A1: kotlin/Any?> encodeToPlainValue(kotlinx.serialization/SerializationStrategy<#A1>, #A1): kotlin/Any? // com.google.firebase.serialization/FirebaseFormat.encodeToPlainValue|encodeToPlainValue(kotlinx.serialization.SerializationStrategy<0:0>;0:0){0§<kotlin.Any?>}[0]
+    final fun convertToPlainValue(kotlin/Any?): kotlin/Any? // com.google.firebase.serialization/FirebaseFormat.convertToPlainValue|convertToPlainValue(kotlin.Any?){}[0]
+    final fun serializerFor(kotlin.reflect/KType): kotlinx.serialization/KSerializer<kotlin/Any?> // com.google.firebase.serialization/FirebaseFormat.serializerFor|serializerFor(kotlin.reflect.KType){}[0]
+
+    final class Database : com.google.firebase.serialization/FirebaseFormat { // com.google.firebase.serialization/FirebaseFormat.Database|null[0]
+        constructor <init>(kotlin/Function1<kotlin/String, kotlin/RuntimeException>, kotlinx.serialization.modules/SerializersModule = ...) // com.google.firebase.serialization/FirebaseFormat.Database.<init>|<init>(kotlin.Function1<kotlin.String,kotlin.RuntimeException>;kotlinx.serialization.modules.SerializersModule){}[0]
+
+        final val exception // com.google.firebase.serialization/FirebaseFormat.Database.exception|{}exception[0]
+            final fun <get-exception>(): kotlin/Function1<kotlin/String, kotlin/RuntimeException> // com.google.firebase.serialization/FirebaseFormat.Database.exception.<get-exception>|<get-exception>(){}[0]
+    }
+
+    final class Firestore : com.google.firebase.serialization/FirebaseFormat { // com.google.firebase.serialization/FirebaseFormat.Firestore|null[0]
+        constructor <init>(com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings, kotlinx.serialization.modules/SerializersModule = ...) // com.google.firebase.serialization/FirebaseFormat.Firestore.<init>|<init>(com.google.firebase.serialization.FirebaseFormat.Firestore.Bindings;kotlinx.serialization.modules.SerializersModule){}[0]
+
+        final val bindings // com.google.firebase.serialization/FirebaseFormat.Firestore.bindings|{}bindings[0]
+            final fun <get-bindings>(): com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings // com.google.firebase.serialization/FirebaseFormat.Firestore.bindings.<get-bindings>|<get-bindings>(){}[0]
+
+        abstract interface Bindings { // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings|null[0]
+            abstract val documentReferenceType // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.documentReferenceType|{}documentReferenceType[0]
+                abstract fun <get-documentReferenceType>(): kotlin.reflect/KClass<*> // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.documentReferenceType.<get-documentReferenceType>|<get-documentReferenceType>(){}[0]
+            abstract val nativeTypes // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.nativeTypes|{}nativeTypes[0]
+                abstract fun <get-nativeTypes>(): kotlin.collections/List<kotlin.reflect/KClass<*>> // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.nativeTypes.<get-nativeTypes>|<get-nativeTypes>(){}[0]
+
+            abstract fun documentId(kotlin/Any): kotlin/String // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.documentId|documentId(kotlin.Any){}[0]
+            abstract fun documentPath(kotlin/Any): kotlin/String // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.documentPath|documentPath(kotlin.Any){}[0]
+            abstract fun serverTimestamp(): kotlin/Any // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.serverTimestamp|serverTimestamp(){}[0]
+            open fun fromSdkValue(kotlin/Any): kotlin/Any // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.fromSdkValue|fromSdkValue(kotlin.Any){}[0]
+            open fun toSdkValue(kotlin/Any): kotlin/Any // com.google.firebase.serialization/FirebaseFormat.Firestore.Bindings.toSdkValue|toSdkValue(kotlin.Any){}[0]
+        }
+    }
+
+    final class Functions : com.google.firebase.serialization/FirebaseFormat { // com.google.firebase.serialization/FirebaseFormat.Functions|null[0]
+        constructor <init>(kotlinx.serialization.modules/SerializersModule = ...) // com.google.firebase.serialization/FirebaseFormat.Functions.<init>|<init>(kotlinx.serialization.modules.SerializersModule){}[0]
+    }
+}
+
+final object com.google.firebase/Firebase // com.google.firebase/Firebase|null[0]
+
+final object dev.gitlive.firebase/Firebase // dev.gitlive.firebase/Firebase|null[0]
+
+final val com.google.firebase/app // com.google.firebase/app|@com.google.firebase.Firebase{}app[0]
+    final fun (com.google.firebase/Firebase).<get-app>(): com.google.firebase/FirebaseApp // com.google.firebase/app.<get-app>|<get-app>@com.google.firebase.Firebase(){}[0]
+final val com.google.firebase/options // com.google.firebase/options|@com.google.firebase.Firebase{}options[0]
+    final fun (com.google.firebase/Firebase).<get-options>(): com.google.firebase/FirebaseOptions // com.google.firebase/options.<get-options>|<get-options>@com.google.firebase.Firebase(){}[0]
+final val dev.gitlive.firebase/app // dev.gitlive.firebase/app|@dev.gitlive.firebase.Firebase{}app[0]
+    final fun (dev.gitlive.firebase/Firebase).<get-app>(): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/app.<get-app>|<get-app>@dev.gitlive.firebase.Firebase(){}[0]
+final val dev.gitlive.firebase/js // dev.gitlive.firebase/js|@dev.gitlive.firebase.FirebaseApp{}js[0]
+    final fun (dev.gitlive.firebase/FirebaseApp).<get-js>(): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase/js.<get-js>|<get-js>@dev.gitlive.firebase.FirebaseApp(){}[0]
+final val dev.gitlive.firebase/options // dev.gitlive.firebase/options|@dev.gitlive.firebase.Firebase{}options[0]
+    final fun (dev.gitlive.firebase/Firebase).<get-options>(): dev.gitlive.firebase/FirebaseOptions // dev.gitlive.firebase/options.<get-options>|<get-options>@dev.gitlive.firebase.Firebase(){}[0]
+final val kotlin/java // kotlin/java|@kotlin.reflect.KClass<0:0>{0§<kotlin.Any>}java[0]
+    final fun <#A1: kotlin/Any> (kotlin.reflect/KClass<#A1>).<get-java>(): java.lang/Class<#A1> // kotlin/java.<get-java>|<get-java>@kotlin.reflect.KClass<0:0>(){0§<kotlin.Any>}[0]
+final val kotlin/javaClass // kotlin/javaClass|@0:0{0§<kotlin.Any>}javaClass[0]
+    final fun <#A1: kotlin/Any> (#A1).<get-javaClass>(): java.lang/Class<#A1> // kotlin/javaClass.<get-javaClass>|<get-javaClass>@0:0(){0§<kotlin.Any>}[0]
+
+final fun (com.google.firebase/Firebase).com.google.firebase/app(kotlin/String): com.google.firebase/FirebaseApp // com.google.firebase/app|app@com.google.firebase.Firebase(kotlin.String){}[0]
+final fun (com.google.firebase/Firebase).com.google.firebase/initialize(android.content/Context): com.google.firebase/FirebaseApp? // com.google.firebase/initialize|initialize@com.google.firebase.Firebase(android.content.Context){}[0]
+final fun (com.google.firebase/Firebase).com.google.firebase/initialize(android.content/Context, com.google.firebase/FirebaseOptions): com.google.firebase/FirebaseApp // com.google.firebase/initialize|initialize@com.google.firebase.Firebase(android.content.Context;com.google.firebase.FirebaseOptions){}[0]
+final fun (com.google.firebase/Firebase).com.google.firebase/initialize(android.content/Context, com.google.firebase/FirebaseOptions, kotlin/String): com.google.firebase/FirebaseApp // com.google.firebase/initialize|initialize@com.google.firebase.Firebase(android.content.Context;com.google.firebase.FirebaseOptions;kotlin.String){}[0]
+final fun (com.google.firebase/Timestamp).com.google.firebase/toKotlinInstant(): kotlin.time/Instant // com.google.firebase/toKotlinInstant|toKotlinInstant@com.google.firebase.Timestamp(){}[0]
+final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/app(kotlin/String): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/app|app@dev.gitlive.firebase.Firebase(kotlin.String){}[0]
+final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/apps(kotlin/Any? = ...): kotlin.collections/List<dev.gitlive.firebase/FirebaseApp> // dev.gitlive.firebase/apps|apps@dev.gitlive.firebase.Firebase(kotlin.Any?){}[0]
+final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin/Any? = ...): dev.gitlive.firebase/FirebaseApp? // dev.gitlive.firebase/initialize|initialize@dev.gitlive.firebase.Firebase(kotlin.Any?){}[0]
+final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin/Any? = ..., dev.gitlive.firebase/FirebaseOptions): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/initialize|initialize@dev.gitlive.firebase.Firebase(kotlin.Any?;dev.gitlive.firebase.FirebaseOptions){}[0]
+final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin/Any? = ..., dev.gitlive.firebase/FirebaseOptions, kotlin/String): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/initialize|initialize@dev.gitlive.firebase.Firebase(kotlin.Any?;dev.gitlive.firebase.FirebaseOptions;kotlin.String){}[0]
+final fun com.google.firebase/Timestamp(kotlin.time/Instant): com.google.firebase/Timestamp // com.google.firebase/Timestamp|Timestamp(kotlin.time.Instant){}[0]
+final fun dev.gitlive.firebase.externals/getApp(kotlin/String = ...): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.externals/getApp|getApp(kotlin.String){}[0]
+final inline fun <#A: reified kotlin/Any?> (com.google.firebase.serialization/FirebaseFormat).com.google.firebase.serialization/decodeFromPlainValue(kotlin/Any?, kotlin/Any? = ...): #A // com.google.firebase.serialization/decodeFromPlainValue|decodeFromPlainValue@com.google.firebase.serialization.FirebaseFormat(kotlin.Any?;kotlin.Any?){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (com.google.firebase.serialization/FirebaseFormat).com.google.firebase.serialization/encodeToPlainValue(#A): kotlin/Any? // com.google.firebase.serialization/encodeToPlainValue|encodeToPlainValue@com.google.firebase.serialization.FirebaseFormat(0:0){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> (com.google.android.gms.tasks/Task<#A>).kotlinx.coroutines.tasks/await(): #A // kotlinx.coroutines.tasks/await|await@com.google.android.gms.tasks.Task<0:0>(){0§<kotlin.Any?>}[0]
+
+// Targets: [js]
+abstract interface dev.gitlive.firebase.externals/FirebaseApp { // dev.gitlive.firebase.externals/FirebaseApp|null[0]
+    abstract val automaticDataCollectionEnabled // dev.gitlive.firebase.externals/FirebaseApp.automaticDataCollectionEnabled|{}automaticDataCollectionEnabled[0]
+        abstract fun <get-automaticDataCollectionEnabled>(): kotlin/Boolean // dev.gitlive.firebase.externals/FirebaseApp.automaticDataCollectionEnabled.<get-automaticDataCollectionEnabled>|<get-automaticDataCollectionEnabled>(){}[0]
+    abstract val name // dev.gitlive.firebase.externals/FirebaseApp.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseApp.name.<get-name>|<get-name>(){}[0]
+    abstract val options // dev.gitlive.firebase.externals/FirebaseApp.options|{}options[0]
+        abstract fun <get-options>(): dev.gitlive.firebase.externals/FirebaseOptions // dev.gitlive.firebase.externals/FirebaseApp.options.<get-options>|<get-options>(){}[0]
+}
+
+// Targets: [js]
+abstract interface dev.gitlive.firebase.externals/FirebaseOptions { // dev.gitlive.firebase.externals/FirebaseOptions|null[0]
+    abstract val apiKey // dev.gitlive.firebase.externals/FirebaseOptions.apiKey|{}apiKey[0]
+        abstract fun <get-apiKey>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseOptions.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
+    abstract val appId // dev.gitlive.firebase.externals/FirebaseOptions.appId|{}appId[0]
+        abstract fun <get-appId>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseOptions.appId.<get-appId>|<get-appId>(){}[0]
+    abstract val authDomain // dev.gitlive.firebase.externals/FirebaseOptions.authDomain|{}authDomain[0]
+        abstract fun <get-authDomain>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
+    abstract val databaseURL // dev.gitlive.firebase.externals/FirebaseOptions.databaseURL|{}databaseURL[0]
+        abstract fun <get-databaseURL>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.databaseURL.<get-databaseURL>|<get-databaseURL>(){}[0]
+    abstract val gaTrackingId // dev.gitlive.firebase.externals/FirebaseOptions.gaTrackingId|{}gaTrackingId[0]
+        abstract fun <get-gaTrackingId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.gaTrackingId.<get-gaTrackingId>|<get-gaTrackingId>(){}[0]
+    abstract val measurementId // dev.gitlive.firebase.externals/FirebaseOptions.measurementId|{}measurementId[0]
+        abstract fun <get-measurementId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.measurementId.<get-measurementId>|<get-measurementId>(){}[0]
+    abstract val messagingSenderId // dev.gitlive.firebase.externals/FirebaseOptions.messagingSenderId|{}messagingSenderId[0]
+        abstract fun <get-messagingSenderId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.messagingSenderId.<get-messagingSenderId>|<get-messagingSenderId>(){}[0]
+    abstract val projectId // dev.gitlive.firebase.externals/FirebaseOptions.projectId|{}projectId[0]
+        abstract fun <get-projectId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.projectId.<get-projectId>|<get-projectId>(){}[0]
+    abstract val storageBucket // dev.gitlive.firebase.externals/FirebaseOptions.storageBucket|{}storageBucket[0]
+        abstract fun <get-storageBucket>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.storageBucket.<get-storageBucket>|<get-storageBucket>(){}[0]
+}
+
+// Targets: [js]
+final fun dev.gitlive.firebase.externals/deleteApp(dev.gitlive.firebase.externals/FirebaseApp): kotlin.js/Promise<kotlin/Unit> // dev.gitlive.firebase.externals/deleteApp|deleteApp(dev.gitlive.firebase.externals.FirebaseApp){}[0]
+
+// Targets: [js]
+final fun dev.gitlive.firebase.externals/getApps(): kotlin/Array<dev.gitlive.firebase.externals/FirebaseApp> // dev.gitlive.firebase.externals/getApps|getApps(){}[0]
+
+// Targets: [js]
+final fun dev.gitlive.firebase.externals/initializeApp(kotlin/Any, kotlin/String = ...): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.externals/initializeApp|initializeApp(kotlin.Any;kotlin.String){}[0]
+
+// Targets: [wasmJs]
+abstract interface dev.gitlive.firebase.externals/FirebaseApp : kotlin.js/JsAny { // dev.gitlive.firebase.externals/FirebaseApp|null[0]
+    abstract val automaticDataCollectionEnabled // dev.gitlive.firebase.externals/FirebaseApp.automaticDataCollectionEnabled|{}automaticDataCollectionEnabled[0]
+        abstract fun <get-automaticDataCollectionEnabled>(): kotlin/Boolean // dev.gitlive.firebase.externals/FirebaseApp.automaticDataCollectionEnabled.<get-automaticDataCollectionEnabled>|<get-automaticDataCollectionEnabled>(){}[0]
+    abstract val name // dev.gitlive.firebase.externals/FirebaseApp.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseApp.name.<get-name>|<get-name>(){}[0]
+    abstract val options // dev.gitlive.firebase.externals/FirebaseApp.options|{}options[0]
+        abstract fun <get-options>(): dev.gitlive.firebase.externals/FirebaseOptions // dev.gitlive.firebase.externals/FirebaseApp.options.<get-options>|<get-options>(){}[0]
+}
+
+// Targets: [wasmJs]
+abstract interface dev.gitlive.firebase.externals/FirebaseOptions : kotlin.js/JsAny { // dev.gitlive.firebase.externals/FirebaseOptions|null[0]
+    abstract val apiKey // dev.gitlive.firebase.externals/FirebaseOptions.apiKey|{}apiKey[0]
+        abstract fun <get-apiKey>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseOptions.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
+    abstract val appId // dev.gitlive.firebase.externals/FirebaseOptions.appId|{}appId[0]
+        abstract fun <get-appId>(): kotlin/String // dev.gitlive.firebase.externals/FirebaseOptions.appId.<get-appId>|<get-appId>(){}[0]
+    abstract val authDomain // dev.gitlive.firebase.externals/FirebaseOptions.authDomain|{}authDomain[0]
+        abstract fun <get-authDomain>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
+    abstract val databaseURL // dev.gitlive.firebase.externals/FirebaseOptions.databaseURL|{}databaseURL[0]
+        abstract fun <get-databaseURL>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.databaseURL.<get-databaseURL>|<get-databaseURL>(){}[0]
+    abstract val gaTrackingId // dev.gitlive.firebase.externals/FirebaseOptions.gaTrackingId|{}gaTrackingId[0]
+        abstract fun <get-gaTrackingId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.gaTrackingId.<get-gaTrackingId>|<get-gaTrackingId>(){}[0]
+    abstract val measurementId // dev.gitlive.firebase.externals/FirebaseOptions.measurementId|{}measurementId[0]
+        abstract fun <get-measurementId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.measurementId.<get-measurementId>|<get-measurementId>(){}[0]
+    abstract val messagingSenderId // dev.gitlive.firebase.externals/FirebaseOptions.messagingSenderId|{}messagingSenderId[0]
+        abstract fun <get-messagingSenderId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.messagingSenderId.<get-messagingSenderId>|<get-messagingSenderId>(){}[0]
+    abstract val projectId // dev.gitlive.firebase.externals/FirebaseOptions.projectId|{}projectId[0]
+        abstract fun <get-projectId>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.projectId.<get-projectId>|<get-projectId>(){}[0]
+    abstract val storageBucket // dev.gitlive.firebase.externals/FirebaseOptions.storageBucket|{}storageBucket[0]
+        abstract fun <get-storageBucket>(): kotlin/String? // dev.gitlive.firebase.externals/FirebaseOptions.storageBucket.<get-storageBucket>|<get-storageBucket>(){}[0]
+}
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/deleteApp(dev.gitlive.firebase.externals/FirebaseApp): kotlin.js/Promise<kotlin.js/JsAny?> // dev.gitlive.firebase.externals/deleteApp|deleteApp(dev.gitlive.firebase.externals.FirebaseApp){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/getApps(): kotlin.js/JsArray<dev.gitlive.firebase.externals/FirebaseApp> // dev.gitlive.firebase.externals/getApps|getApps(){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/initializeApp(kotlin.js/JsAny, kotlin/String = ...): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.externals/initializeApp|initializeApp(kotlin.js.JsAny;kotlin.String){}[0]
