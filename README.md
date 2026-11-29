@@ -139,8 +139,8 @@ through an error-deprecated stand-in for the type, so that nothing public in the
 apps (`@hide`). `firebase-analytics` also provides the subset of `android.os.Bundle` that events are built
 from (`putString`, `putLong`, `putDouble`, nested bundles and the `items` array), so
 `logEvent(FirebaseAnalytics.Event.PURCHASE) { param(FirebaseAnalytics.Param.VALUE, 9.99) }` and
-`logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as the
-[Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk) has no analytics; on JS and wasmJs the session timeout,
+`logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as Google Analytics has no
+client for the JVM and the [Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk)'s implementation drops what it receives; on JS and wasmJs the session timeout,
 session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
 into a shared module, including the compiler-guided replacement of the Android-only members, see
 [Migrating from the Firebase Android SDK](documentation/migrate-from-android.md). Custom classes are mapped by

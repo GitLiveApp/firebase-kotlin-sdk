@@ -185,8 +185,16 @@ kotlin {
             }
         }
 
-        // The JVM target does not share the Android sources: firebase-java-sdk has no Performance Monitoring, so the
-        // JVM actuals of the com.google.firebase.perf layer are real (in-memory) implementations in jvmMain.
+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets, as firebase-java-sdk
+        // ports the Android performance API (in memory), except the wrapper's performance sessions, which only the Android
+        // SDK keeps (the Trace stub's updateSession is listed in jvmMissingMembers below).
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmMain") {
+                kotlin.srcDir("src/androidMain/kotlin")
+                kotlin.exclude("dev/gitlive/firebase/perf/session/**", "dev/gitlive/firebase/perf/metrics/TraceSession.android.kt")
+            }
+            project.extensions.getByType<SourceSetContainer>().getByName("jvmMain").java.srcDir("src/androidMain/java")
+        }
     }
 }
 
@@ -202,12 +210,16 @@ stripHeaderStubs(
             attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
         }?.files ?: files()
     }),
-    jvmReferenceJars = files(),
-    jvmStubs = false,
+    jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
     // Shipped: the per-app instance lookup and its Java bridge to the SDK's statics.
     keepClasses = listOf(
         "com/google/firebase/perf/PerformanceInstanceKt.class",
         "com/google/firebase/perf/PerformanceStatics.class",
+    ),
+    // firebase-java-sdk keeps no performance sessions: Trace.updateSession and the (hidden) PerfSession it takes are Android-only.
+    jvmMissingMembers = listOf(
+        "com/google/firebase/perf/session/PerfSession",
+        "com/google/firebase/perf/metrics/Trace.updateSession(Lcom/google/firebase/perf/session/PerfSession;)V",
     ),
 )
 

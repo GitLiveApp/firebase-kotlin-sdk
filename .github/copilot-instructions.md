@@ -173,8 +173,8 @@ The SDK has two public API layers per module:
    builders). New modules are migrated to this structure one at a time; `firebase-app`, `firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database` and `firebase-firestore` are the reference.
    `firebase-analytics` shows a closed-source Android module (its `api/android-sdk/*.api.txt` is generated from the published
    classes by `generateAndroidSdkApi*`), an `expect` class whose platform actuals share an internal `NativeAnalytics` expect
-   (so the JS and wasmJs actuals can carry `@UnsupportedOnJs` on the session members the JS SDK lacks), a header stub for a platform class (`android.os.Bundle`) and a
-   module the JVM SDK lacks entirely (`jvmKeepClasses` ships the module's own no-op implementation).
+   (so the JS and wasmJs actuals can carry `@UnsupportedOnJs` on the session members the JS SDK lacks) and a header stub for a platform class (`android.os.Bundle`),
+   verified against `android.jar` on Android and firebase-java-sdk on the JVM.
    `firebase-auth` shows a closed-source Android module (its `api/android-sdk/*.api.txt` is generated from the published classes by
    `generateAndroidSdkApi*`) and a JVM SDK without the Kotlin facade (`jvmKeepClasses` in `stripHeaderStubs` ships this module's `AuthKt`).
    `firebase-database` shows custom-class mapping through `com.google.firebase.serialization.FirebaseFormat` (in firebase-app) as

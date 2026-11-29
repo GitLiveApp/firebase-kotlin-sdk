@@ -14,9 +14,10 @@ import dev.gitlive.firebase.analytics.internal.NativeAnalytics
  * The entry point of Firebase Analytics, mirroring `com.google.firebase.analytics.FirebaseAnalytics`; obtained with
  * [com.google.firebase.Firebase.analytics][analytics].
  *
- * On Android this class is a header stub for the real one (its bytecode is deleted after compilation); on the other
- * platforms it is real code over the platform SDK through an internal [NativeAnalytics]. On the JVM it is a no-op, as
- * firebase-java-sdk has no analytics. The JS SDK has no session timeout, session ID or analytics data reset (sessions are
+ * On Android and the JVM this class is a header stub for the real one (its bytecode is deleted after compilation):
+ * Android's SDK, or firebase-java-sdk's, which is a no-op as Google Analytics has no client for the JVM. On the other
+ * platforms it is real code over the platform SDK through an internal [NativeAnalytics]. The JS SDK has no session
+ * timeout, session ID or analytics data reset (sessions are
  * managed by gtag): on JS and wasmJs [setSessionTimeoutDuration] and [resetAnalyticsData] do nothing, [getSessionId]
  * completes with null, and the three carry `@dev.gitlive.firebase.UnsupportedOnJs`, so code compiled for JS gets a
  * warning until it opts in.
