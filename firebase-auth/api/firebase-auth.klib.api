@@ -1,5 +1,8 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, tvosArm64, tvosSimulatorArm64]
+// Alias: ios => [iosArm64, iosSimulatorArm64, iosX64]
+// Alias: tvos => [tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -120,63 +123,19 @@ abstract interface com.google.firebase.auth/UserInfo { // com.google.firebase.au
         abstract fun <get-uid>(): kotlin/String // com.google.firebase.auth/UserInfo.uid.<get-uid>|<get-uid>(){}[0]
 }
 
-abstract interface dev.gitlive.firebase.auth.externals/OAuthCredential : dev.gitlive.firebase.auth.externals/AuthCredential { // dev.gitlive.firebase.auth.externals/OAuthCredential|null[0]
-    abstract val accessToken // dev.gitlive.firebase.auth.externals/OAuthCredential.accessToken|{}accessToken[0]
-        abstract fun <get-accessToken>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.accessToken.<get-accessToken>|<get-accessToken>(){}[0]
-    abstract val idToken // dev.gitlive.firebase.auth.externals/OAuthCredential.idToken|{}idToken[0]
-        abstract fun <get-idToken>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.idToken.<get-idToken>|<get-idToken>(){}[0]
-    abstract val secret // dev.gitlive.firebase.auth.externals/OAuthCredential.secret|{}secret[0]
-        abstract fun <get-secret>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.secret.<get-secret>|<get-secret>(){}[0]
-}
-
-abstract interface dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo : dev.gitlive.firebase.auth.externals/MultiFactorInfo { // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo|null[0]
-    abstract val phoneNumber // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo.phoneNumber|{}phoneNumber[0]
-        abstract fun <get-phoneNumber>(): kotlin/String // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo.phoneNumber.<get-phoneNumber>|<get-phoneNumber>(){}[0]
-}
-
-abstract interface dev.gitlive.firebase.auth.externals/User : dev.gitlive.firebase.auth.externals/UserInfo { // dev.gitlive.firebase.auth.externals/User|null[0]
-    abstract val emailVerified // dev.gitlive.firebase.auth.externals/User.emailVerified|{}emailVerified[0]
-        abstract fun <get-emailVerified>(): kotlin/Boolean // dev.gitlive.firebase.auth.externals/User.emailVerified.<get-emailVerified>|<get-emailVerified>(){}[0]
-    abstract val isAnonymous // dev.gitlive.firebase.auth.externals/User.isAnonymous|{}isAnonymous[0]
-        abstract fun <get-isAnonymous>(): kotlin/Boolean // dev.gitlive.firebase.auth.externals/User.isAnonymous.<get-isAnonymous>|<get-isAnonymous>(){}[0]
-    abstract val metadata // dev.gitlive.firebase.auth.externals/User.metadata|{}metadata[0]
-        abstract fun <get-metadata>(): dev.gitlive.firebase.auth.externals/UserMetadata // dev.gitlive.firebase.auth.externals/User.metadata.<get-metadata>|<get-metadata>(){}[0]
-    abstract val providerData // dev.gitlive.firebase.auth.externals/User.providerData|{}providerData[0]
-        // Targets: [js]
-        abstract fun <get-providerData>(): kotlin/Array<dev.gitlive.firebase.auth.externals/UserInfo> // dev.gitlive.firebase.auth.externals/User.providerData.<get-providerData>|<get-providerData>(){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <get-providerData>(): kotlin.js/JsArray<dev.gitlive.firebase.auth.externals/UserInfo> // dev.gitlive.firebase.auth.externals/User.providerData.<get-providerData>|<get-providerData>(){}[0]
-    abstract val refreshToken // dev.gitlive.firebase.auth.externals/User.refreshToken|{}refreshToken[0]
-        abstract fun <get-refreshToken>(): kotlin/String // dev.gitlive.firebase.auth.externals/User.refreshToken.<get-refreshToken>|<get-refreshToken>(){}[0]
-    abstract val tenantId // dev.gitlive.firebase.auth.externals/User.tenantId|{}tenantId[0]
-        abstract fun <get-tenantId>(): kotlin/String? // dev.gitlive.firebase.auth.externals/User.tenantId.<get-tenantId>|<get-tenantId>(){}[0]
-
-    abstract fun getIdTokenResult(kotlin/Boolean?): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/IdTokenResult> // dev.gitlive.firebase.auth.externals/User.getIdTokenResult|getIdTokenResult(kotlin.Boolean?){}[0]
-
-    // Targets: [js]
-    abstract fun delete(): kotlin.js/Promise<kotlin/Unit> // dev.gitlive.firebase.auth.externals/User.delete|delete(){}[0]
-
-    // Targets: [js]
-    abstract fun getIdToken(kotlin/Boolean?): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/User.getIdToken|getIdToken(kotlin.Boolean?){}[0]
-
-    // Targets: [js]
-    abstract fun reload(): kotlin.js/Promise<kotlin/Unit> // dev.gitlive.firebase.auth.externals/User.reload|reload(){}[0]
-
-    // Targets: [wasmJs]
-    abstract fun delete(): kotlin.js/Promise<kotlin.js/JsAny?> // dev.gitlive.firebase.auth.externals/User.delete|delete(){}[0]
-
-    // Targets: [wasmJs]
-    abstract fun getIdToken(kotlin/Boolean?): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/User.getIdToken|getIdToken(kotlin.Boolean?){}[0]
-
-    // Targets: [wasmJs]
-    abstract fun reload(): kotlin.js/Promise<kotlin.js/JsAny?> // dev.gitlive.firebase.auth.externals/User.reload|reload(){}[0]
-}
-
 abstract interface dev.gitlive.firebase.auth/PhoneVerificationProvider { // dev.gitlive.firebase.auth/PhoneVerificationProvider|null[0]
+    // Targets: [apple]
+    abstract val delegate // dev.gitlive.firebase.auth/PhoneVerificationProvider.delegate|{}delegate[0]
+        abstract fun <get-delegate>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuthUIDelegateProtocol? // dev.gitlive.firebase.auth/PhoneVerificationProvider.delegate.<get-delegate>|<get-delegate>(){}[0]
+
+    // Targets: [apple]
+    abstract suspend fun getVerificationCode(): kotlin/String // dev.gitlive.firebase.auth/PhoneVerificationProvider.getVerificationCode|getVerificationCode(){}[0]
+
+    // Targets: [js, wasmJs]
     abstract val verifier // dev.gitlive.firebase.auth/PhoneVerificationProvider.verifier|{}verifier[0]
         abstract fun <get-verifier>(): dev.gitlive.firebase.auth.externals/ApplicationVerifier // dev.gitlive.firebase.auth/PhoneVerificationProvider.verifier.<get-verifier>|<get-verifier>(){}[0]
 
+    // Targets: [js, wasmJs]
     abstract suspend fun getVerificationCode(kotlin/String): kotlin/String // dev.gitlive.firebase.auth/PhoneVerificationProvider.getVerificationCode|getVerificationCode(kotlin.String){}[0]
 }
 
@@ -218,8 +177,6 @@ abstract class com.google.firebase.auth/FirebaseUser : com.google.firebase.auth/
 
     abstract val isAnonymous // com.google.firebase.auth/FirebaseUser.isAnonymous|{}isAnonymous[0]
         abstract fun <get-isAnonymous>(): kotlin/Boolean // com.google.firebase.auth/FirebaseUser.isAnonymous.<get-isAnonymous>|<get-isAnonymous>(){}[0]
-    abstract val js // com.google.firebase.auth/FirebaseUser.js|{}js[0]
-        abstract fun <get-js>(): dev.gitlive.firebase.auth.externals/User // com.google.firebase.auth/FirebaseUser.js.<get-js>|<get-js>(){}[0]
     abstract val metadata // com.google.firebase.auth/FirebaseUser.metadata|{}metadata[0]
         abstract fun <get-metadata>(): com.google.firebase.auth/FirebaseUserMetadata? // com.google.firebase.auth/FirebaseUser.metadata.<get-metadata>|<get-metadata>(){}[0]
     abstract val multiFactor // com.google.firebase.auth/FirebaseUser.multiFactor|{}multiFactor[0]
@@ -249,6 +206,14 @@ abstract class com.google.firebase.auth/FirebaseUser : com.google.firebase.auth/
     open fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.auth/FirebaseUser.equals|equals(kotlin.Any?){}[0]
     open fun hashCode(): kotlin/Int // com.google.firebase.auth/FirebaseUser.hashCode|hashCode(){}[0]
     open fun toString(): kotlin/String // com.google.firebase.auth/FirebaseUser.toString|toString(){}[0]
+
+    // Targets: [apple]
+    abstract val ios // com.google.firebase.auth/FirebaseUser.ios|{}ios[0]
+        abstract fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRUser // com.google.firebase.auth/FirebaseUser.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    abstract val js // com.google.firebase.auth/FirebaseUser.js|{}js[0]
+        abstract fun <get-js>(): dev.gitlive.firebase.auth.externals/User // com.google.firebase.auth/FirebaseUser.js.<get-js>|<get-js>(){}[0]
 }
 
 abstract class com.google.firebase.auth/MultiFactor { // com.google.firebase.auth/MultiFactor|null[0]
@@ -425,8 +390,6 @@ final class com.google.firebase.auth/FirebaseAuth { // com.google.firebase.auth/
         final fun <get-customAuthDomain>(): kotlin/String? // com.google.firebase.auth/FirebaseAuth.customAuthDomain.<get-customAuthDomain>|<get-customAuthDomain>(){}[0]
     final val firebaseAuthSettings // com.google.firebase.auth/FirebaseAuth.firebaseAuthSettings|{}firebaseAuthSettings[0]
         final fun <get-firebaseAuthSettings>(): com.google.firebase.auth/FirebaseAuthSettings // com.google.firebase.auth/FirebaseAuth.firebaseAuthSettings.<get-firebaseAuthSettings>|<get-firebaseAuthSettings>(){}[0]
-    final val js // com.google.firebase.auth/FirebaseAuth.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.auth.externals/Auth // com.google.firebase.auth/FirebaseAuth.js.<get-js>|<get-js>(){}[0]
     final val languageCode // com.google.firebase.auth/FirebaseAuth.languageCode|{}languageCode[0]
         final fun <get-languageCode>(): kotlin/String? // com.google.firebase.auth/FirebaseAuth.languageCode.<get-languageCode>|<get-languageCode>(){}[0]
     final val pendingAuthResult // com.google.firebase.auth/FirebaseAuth.pendingAuthResult|{}pendingAuthResult[0]
@@ -479,6 +442,14 @@ final class com.google.firebase.auth/FirebaseAuth { // com.google.firebase.auth/
         final fun getInstance(): com.google.firebase.auth/FirebaseAuth // com.google.firebase.auth/FirebaseAuth.Companion.getInstance|getInstance(){}[0]
         final fun getInstance(com.google.firebase/FirebaseApp): com.google.firebase.auth/FirebaseAuth // com.google.firebase.auth/FirebaseAuth.Companion.getInstance|getInstance(com.google.firebase.FirebaseApp){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.auth/FirebaseAuth.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuth // com.google.firebase.auth/FirebaseAuth.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.auth/FirebaseAuth.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.auth.externals/Auth // com.google.firebase.auth/FirebaseAuth.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.auth/FirebaseAuthActionCodeException : com.google.firebase.auth/FirebaseAuthException { // com.google.firebase.auth/FirebaseAuthActionCodeException|null[0]
@@ -728,64 +699,6 @@ final class com.google.firebase.auth/UserProfileChangeRequest { // com.google.fi
     }
 }
 
-final class dev.gitlive.firebase.auth.externals/GoogleAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/GoogleAuthProvider|null[0]
-    constructor <init>() // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.<init>|<init>(){}[0]
-
-    final fun addScope(kotlin/String) // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.addScope|addScope(kotlin.String){}[0]
-
-    final object Companion { // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion|null[0]
-        final fun credential(kotlin/String?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credential|credential(kotlin.String?;kotlin.String?){}[0]
-        final fun credentialFromError(dev.gitlive.firebase.auth.externals/AuthError): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credentialFromError|credentialFromError(dev.gitlive.firebase.auth.externals.AuthError){}[0]
-        final fun credentialFromResult(dev.gitlive.firebase.auth.externals/UserCredential): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credentialFromResult|credentialFromResult(dev.gitlive.firebase.auth.externals.UserCredential){}[0]
-    }
-}
-
-final class dev.gitlive.firebase.auth.externals/OAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/OAuthProvider|null[0]
-    constructor <init>(kotlin/String) // dev.gitlive.firebase.auth.externals/OAuthProvider.<init>|<init>(kotlin.String){}[0]
-
-    final val providerId // dev.gitlive.firebase.auth.externals/OAuthProvider.providerId|{}providerId[0]
-        final fun <get-providerId>(): kotlin/String // dev.gitlive.firebase.auth.externals/OAuthProvider.providerId.<get-providerId>|<get-providerId>(){}[0]
-
-    final fun addScope(kotlin/String) // dev.gitlive.firebase.auth.externals/OAuthProvider.addScope|addScope(kotlin.String){}[0]
-
-    final object Companion { // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion|null[0]
-        final fun credentialFromError(dev.gitlive.firebase.auth.externals/AuthError): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion.credentialFromError|credentialFromError(dev.gitlive.firebase.auth.externals.AuthError){}[0]
-        final fun credentialFromResult(dev.gitlive.firebase.auth.externals/UserCredential): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion.credentialFromResult|credentialFromResult(dev.gitlive.firebase.auth.externals.UserCredential){}[0]
-    }
-
-    // Targets: [js]
-    final fun credential(kotlin/Any?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/OAuthProvider.credential|credential(kotlin.Any?;kotlin.String?){}[0]
-
-    // Targets: [js]
-    final fun setCustomParameters(kotlin.collections/Map<kotlin/String, kotlin/String>) // dev.gitlive.firebase.auth.externals/OAuthProvider.setCustomParameters|setCustomParameters(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
-
-    // Targets: [wasmJs]
-    final fun credential(kotlin.js/JsAny?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/OAuthProvider.credential|credential(kotlin.js.JsAny?;kotlin.String?){}[0]
-
-    // Targets: [wasmJs]
-    final fun setCustomParameters(kotlin.js/JsAny) // dev.gitlive.firebase.auth.externals/OAuthProvider.setCustomParameters|setCustomParameters(kotlin.js.JsAny){}[0]
-}
-
-final class dev.gitlive.firebase.auth.externals/PhoneAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/PhoneAuthProvider|null[0]
-    constructor <init>(dev.gitlive.firebase.auth.externals/Auth?) // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.<init>|<init>(dev.gitlive.firebase.auth.externals.Auth?){}[0]
-
-    final object Companion { // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.Companion|null[0]
-        final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.Companion.credential|credential(kotlin.String;kotlin.String){}[0]
-    }
-
-    // Targets: [js]
-    final fun verifyPhoneNumber(kotlin.js/Json, dev.gitlive.firebase.auth.externals/ApplicationVerifier? = ...): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.js.Json;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
-
-    // Targets: [js]
-    final fun verifyPhoneNumber(kotlin/String, dev.gitlive.firebase.auth.externals/ApplicationVerifier): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.String;dev.gitlive.firebase.auth.externals.ApplicationVerifier){}[0]
-
-    // Targets: [wasmJs]
-    final fun verifyPhoneNumber(kotlin.js/JsAny, dev.gitlive.firebase.auth.externals/ApplicationVerifier? = ...): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.js.JsAny;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
-
-    // Targets: [wasmJs]
-    final fun verifyPhoneNumber(kotlin/String, dev.gitlive.firebase.auth.externals/ApplicationVerifier?): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.String;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
-}
-
 final class dev.gitlive.firebase.auth/ActionCodeSettings { // dev.gitlive.firebase.auth/ActionCodeSettings|null[0]
     constructor <init>(kotlin/String, dev.gitlive.firebase.auth/AndroidPackageName? = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin/String? = ..., kotlin/String? = ...) // dev.gitlive.firebase.auth/ActionCodeSettings.<init>|<init>(kotlin.String;dev.gitlive.firebase.auth.AndroidPackageName?;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.String?){}[0]
 
@@ -1026,10 +939,12 @@ final class dev.gitlive.firebase.auth/PhoneAuthCredential : dev.gitlive.firebase
 
 final class dev.gitlive.firebase.auth/PhoneAuthProvider { // dev.gitlive.firebase.auth/PhoneAuthProvider|null[0]
     constructor <init>(dev.gitlive.firebase.auth/FirebaseAuth = ...) // dev.gitlive.firebase.auth/PhoneAuthProvider.<init>|<init>(dev.gitlive.firebase.auth.FirebaseAuth){}[0]
-    constructor <init>(kotlin/Function0<com.google.firebase.auth/PhoneAuthOptions.Builder>) // dev.gitlive.firebase.auth/PhoneAuthProvider.<init>|<init>(kotlin.Function0<com.google.firebase.auth.PhoneAuthOptions.Builder>){}[0]
 
     final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth/PhoneAuthCredential // dev.gitlive.firebase.auth/PhoneAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
     final suspend fun verifyPhoneNumber(kotlin/String, dev.gitlive.firebase.auth/PhoneVerificationProvider): dev.gitlive.firebase.auth/AuthCredential // dev.gitlive.firebase.auth/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.String;dev.gitlive.firebase.auth.PhoneVerificationProvider){}[0]
+
+    // Targets: [js, wasmJs]
+    constructor <init>(kotlin/Function0<com.google.firebase.auth/PhoneAuthOptions.Builder>) // dev.gitlive.firebase.auth/PhoneAuthProvider.<init>|<init>(kotlin.Function0<com.google.firebase.auth.PhoneAuthOptions.Builder>){}[0]
 }
 
 final class dev.gitlive.firebase.auth/UserInfo { // dev.gitlive.firebase.auth/UserInfo|null[0]
@@ -1162,23 +1077,6 @@ sealed class dev.gitlive.firebase.auth/ActionCodeResult { // dev.gitlive.firebas
     }
 }
 
-final object dev.gitlive.firebase.auth.externals/EmailAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/EmailAuthProvider|null[0]
-    final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/EmailAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
-    final fun credentialWithLink(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/EmailAuthProvider.credentialWithLink|credentialWithLink(kotlin.String;kotlin.String){}[0]
-}
-
-final object dev.gitlive.firebase.auth.externals/FacebookAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/FacebookAuthProvider|null[0]
-    final fun credential(kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/FacebookAuthProvider.credential|credential(kotlin.String){}[0]
-}
-
-final object dev.gitlive.firebase.auth.externals/GithubAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/GithubAuthProvider|null[0]
-    final fun credential(kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/GithubAuthProvider.credential|credential(kotlin.String){}[0]
-}
-
-final object dev.gitlive.firebase.auth.externals/TwitterAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/TwitterAuthProvider|null[0]
-    final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/TwitterAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
-}
-
 final object dev.gitlive.firebase.auth/EmailAuthProvider { // dev.gitlive.firebase.auth/EmailAuthProvider|null[0]
     final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth/AuthCredential // dev.gitlive.firebase.auth/EmailAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
     final fun credentialWithLink(kotlin/String, kotlin/String): dev.gitlive.firebase.auth/AuthCredential // dev.gitlive.firebase.auth/EmailAuthProvider.credentialWithLink|credentialWithLink(kotlin.String;kotlin.String){}[0]
@@ -1202,52 +1100,13 @@ final object dev.gitlive.firebase.auth/TwitterAuthProvider { // dev.gitlive.fire
 
 final val com.google.firebase.auth/auth // com.google.firebase.auth/auth|@com.google.firebase.Firebase{}auth[0]
     final fun (com.google.firebase/Firebase).<get-auth>(): com.google.firebase.auth/FirebaseAuth // com.google.firebase.auth/auth.<get-auth>|<get-auth>@com.google.firebase.Firebase(){}[0]
-final val com.google.firebase.auth/js // com.google.firebase.auth/js|@com.google.firebase.auth.AuthCredential{}js[0]
-    final fun (com.google.firebase.auth/AuthCredential).<get-js>(): dev.gitlive.firebase.auth.externals/AuthCredential // com.google.firebase.auth/js.<get-js>|<get-js>@com.google.firebase.auth.AuthCredential(){}[0]
-final val dev.gitlive.firebase.auth.externals/browserLocalPersistence // dev.gitlive.firebase.auth.externals/browserLocalPersistence|{}browserLocalPersistence[0]
-    final fun <get-browserLocalPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/browserLocalPersistence.<get-browserLocalPersistence>|<get-browserLocalPersistence>(){}[0]
-final val dev.gitlive.firebase.auth.externals/browserSessionPersistence // dev.gitlive.firebase.auth.externals/browserSessionPersistence|{}browserSessionPersistence[0]
-    final fun <get-browserSessionPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/browserSessionPersistence.<get-browserSessionPersistence>|<get-browserSessionPersistence>(){}[0]
-final val dev.gitlive.firebase.auth.externals/inMemoryPersistence // dev.gitlive.firebase.auth.externals/inMemoryPersistence|{}inMemoryPersistence[0]
-    final fun <get-inMemoryPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/inMemoryPersistence.<get-inMemoryPersistence>|<get-inMemoryPersistence>(){}[0]
-final val dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence // dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence|{}indexedDBLocalPersistence[0]
-    final fun <get-indexedDBLocalPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence.<get-indexedDBLocalPersistence>|<get-indexedDBLocalPersistence>(){}[0]
 final val dev.gitlive.firebase.auth/auth // dev.gitlive.firebase.auth/auth|@dev.gitlive.firebase.Firebase{}auth[0]
     final fun (dev.gitlive.firebase/Firebase).<get-auth>(): dev.gitlive.firebase.auth/FirebaseAuth // dev.gitlive.firebase.auth/auth.<get-auth>|<get-auth>@dev.gitlive.firebase.Firebase(){}[0]
 final val dev.gitlive.firebase.auth/code // dev.gitlive.firebase.auth/code|@com.google.firebase.auth.FirebaseAuthException{}code[0]
     final fun (com.google.firebase.auth/FirebaseAuthException).<get-code>(): kotlin/String? // dev.gitlive.firebase.auth/code.<get-code>|<get-code>@com.google.firebase.auth.FirebaseAuthException(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AdditionalUserInfo{}js[0]
-    final fun (dev.gitlive.firebase.auth/AdditionalUserInfo).<get-js>(): dev.gitlive.firebase.auth.externals/AdditionalUserInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AdditionalUserInfo(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthCredential{}js[0]
-    final fun (dev.gitlive.firebase.auth/AuthCredential).<get-js>(): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthCredential(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthResult{}js[0]
-    final fun (dev.gitlive.firebase.auth/AuthResult).<get-js>(): dev.gitlive.firebase.auth.externals/AuthResult // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthResult(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthTokenResult{}js[0]
-    final fun (dev.gitlive.firebase.auth/AuthTokenResult).<get-js>(): dev.gitlive.firebase.auth.externals/IdTokenResult // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthTokenResult(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.FirebaseAuth{}js[0]
-    final fun (dev.gitlive.firebase.auth/FirebaseAuth).<get-js>(): dev.gitlive.firebase.auth.externals/Auth // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.FirebaseAuth(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.FirebaseUser{}js[0]
-    final fun (dev.gitlive.firebase.auth/FirebaseUser).<get-js>(): dev.gitlive.firebase.auth.externals/User // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.FirebaseUser(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorAssertion{}js[0]
-    final fun (dev.gitlive.firebase.auth/MultiFactorAssertion).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorAssertion // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorAssertion(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorInfo{}js[0]
-    final fun (dev.gitlive.firebase.auth/MultiFactorInfo).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorInfo(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorResolver{}js[0]
-    final fun (dev.gitlive.firebase.auth/MultiFactorResolver).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorResolver // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorResolver(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorSession{}js[0]
-    final fun (dev.gitlive.firebase.auth/MultiFactorSession).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorSession // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorSession(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactor{}js[0]
-    final fun (dev.gitlive.firebase.auth/MultiFactor).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorUser // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactor(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.OAuthProvider{}js[0]
-    final fun (dev.gitlive.firebase.auth/OAuthProvider).<get-js>(): dev.gitlive.firebase.auth.externals/OAuthProvider // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.OAuthProvider(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.UserInfo{}js[0]
-    final fun (dev.gitlive.firebase.auth/UserInfo).<get-js>(): dev.gitlive.firebase.auth.externals/UserInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.UserInfo(){}[0]
-final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.UserMetaData{}js[0]
-    final fun (dev.gitlive.firebase.auth/UserMetaData).<get-js>(): dev.gitlive.firebase.auth.externals/UserMetadata // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.UserMetaData(){}[0]
 final val dev.gitlive.firebase.auth/multiFactorResolver // dev.gitlive.firebase.auth/multiFactorResolver|@com.google.firebase.auth.FirebaseAuthMultiFactorException{}multiFactorResolver[0]
     final fun (com.google.firebase.auth/FirebaseAuthMultiFactorException).<get-multiFactorResolver>(): dev.gitlive.firebase.auth/MultiFactorResolver // dev.gitlive.firebase.auth/multiFactorResolver.<get-multiFactorResolver>|<get-multiFactorResolver>@com.google.firebase.auth.FirebaseAuthMultiFactorException(){}[0]
 
-final fun (com.google.firebase.auth/PhoneAuthOptions.Builder).com.google.firebase.auth/setApplicationVerifier(dev.gitlive.firebase.auth.externals/ApplicationVerifier): com.google.firebase.auth/PhoneAuthOptions.Builder // com.google.firebase.auth/setApplicationVerifier|setApplicationVerifier@com.google.firebase.auth.PhoneAuthOptions.Builder(dev.gitlive.firebase.auth.externals.ApplicationVerifier){}[0]
 final fun (com.google.firebase/Firebase).com.google.firebase.auth/auth(com.google.firebase/FirebaseApp): com.google.firebase.auth/FirebaseAuth // com.google.firebase.auth/auth|auth@com.google.firebase.Firebase(com.google.firebase.FirebaseApp){}[0]
 final fun (dev.gitlive.firebase.auth/ActionCodeSettings).dev.gitlive.firebase.auth/toCompat(): com.google.firebase.auth/ActionCodeSettings // dev.gitlive.firebase.auth/toCompat|toCompat@dev.gitlive.firebase.auth.ActionCodeSettings(){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.auth/auth(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.auth/FirebaseAuth // dev.gitlive.firebase.auth/auth|auth@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
@@ -1256,29 +1115,389 @@ final fun com.google.firebase.auth/oAuthCredential(kotlin/String, kotlin/Functio
 final fun com.google.firebase.auth/oAuthProvider(kotlin/String, com.google.firebase.auth/FirebaseAuth, kotlin/Function1<com.google.firebase.auth/OAuthProvider.Builder, kotlin/Unit>): com.google.firebase.auth/OAuthProvider // com.google.firebase.auth/oAuthProvider|oAuthProvider(kotlin.String;com.google.firebase.auth.FirebaseAuth;kotlin.Function1<com.google.firebase.auth.OAuthProvider.Builder,kotlin.Unit>){}[0]
 final fun com.google.firebase.auth/oAuthProvider(kotlin/String, kotlin/Function1<com.google.firebase.auth/OAuthProvider.Builder, kotlin/Unit>): com.google.firebase.auth/OAuthProvider // com.google.firebase.auth/oAuthProvider|oAuthProvider(kotlin.String;kotlin.Function1<com.google.firebase.auth.OAuthProvider.Builder,kotlin.Unit>){}[0]
 final fun com.google.firebase.auth/userProfileChangeRequest(kotlin/Function1<com.google.firebase.auth/UserProfileChangeRequest.Builder, kotlin/Unit>): com.google.firebase.auth/UserProfileChangeRequest // com.google.firebase.auth/userProfileChangeRequest|userProfileChangeRequest(kotlin.Function1<com.google.firebase.auth.UserProfileChangeRequest.Builder,kotlin.Unit>){}[0]
+
+// Targets: [apple]
+final val com.google.firebase.auth/ios // com.google.firebase.auth/ios|@com.google.firebase.auth.AuthCredential{}ios[0]
+    final fun (com.google.firebase.auth/AuthCredential).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuthCredential // com.google.firebase.auth/ios.<get-ios>|<get-ios>@com.google.firebase.auth.AuthCredential(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.AdditionalUserInfo{}ios[0]
+    final fun (dev.gitlive.firebase.auth/AdditionalUserInfo).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAdditionalUserInfo // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.AdditionalUserInfo(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.AuthCredential{}ios[0]
+    final fun (dev.gitlive.firebase.auth/AuthCredential).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuthCredential // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.AuthCredential(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.AuthResult{}ios[0]
+    final fun (dev.gitlive.firebase.auth/AuthResult).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuthDataResult // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.AuthResult(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.AuthTokenResult{}ios[0]
+    final fun (dev.gitlive.firebase.auth/AuthTokenResult).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuthTokenResult // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.AuthTokenResult(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.FirebaseAuth{}ios[0]
+    final fun (dev.gitlive.firebase.auth/FirebaseAuth).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRAuth // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.FirebaseAuth(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.FirebaseUser{}ios[0]
+    final fun (dev.gitlive.firebase.auth/FirebaseUser).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRUser // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.FirebaseUser(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.OAuthCredential{}ios[0]
+    final fun (dev.gitlive.firebase.auth/OAuthCredential).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIROAuthCredential // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.OAuthCredential(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.OAuthProvider{}ios[0]
+    final fun (dev.gitlive.firebase.auth/OAuthProvider).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIROAuthProvider // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.OAuthProvider(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.PhoneAuthCredential{}ios[0]
+    final fun (dev.gitlive.firebase.auth/PhoneAuthCredential).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRPhoneAuthCredential // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.PhoneAuthCredential(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.UserInfo{}ios[0]
+    final fun (dev.gitlive.firebase.auth/UserInfo).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRUserInfoProtocol // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.UserInfo(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.UserMetaData{}ios[0]
+    final fun (dev.gitlive.firebase.auth/UserMetaData).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRUserMetadata // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.UserMetaData(){}[0]
+
+// Targets: [apple]
+final fun dev.gitlive.firebase.auth/AuthCredential(swiftPMImport.dev.gitlive.firebase.auth/FIRAuthCredential): dev.gitlive.firebase.auth/AuthCredential // dev.gitlive.firebase.auth/AuthCredential|AuthCredential(swiftPMImport.dev.gitlive.firebase.auth.FIRAuthCredential){}[0]
+
+// Targets: [apple]
+final fun dev.gitlive.firebase.auth/FirebaseAuth(swiftPMImport.dev.gitlive.firebase.auth/FIRAuth): dev.gitlive.firebase.auth/FirebaseAuth // dev.gitlive.firebase.auth/FirebaseAuth|FirebaseAuth(swiftPMImport.dev.gitlive.firebase.auth.FIRAuth){}[0]
+
+// Targets: [apple]
+final fun dev.gitlive.firebase.auth/OAuthCredential(swiftPMImport.dev.gitlive.firebase.auth/FIROAuthCredential): dev.gitlive.firebase.auth/OAuthCredential // dev.gitlive.firebase.auth/OAuthCredential|OAuthCredential(swiftPMImport.dev.gitlive.firebase.auth.FIROAuthCredential){}[0]
+
+// Targets: [apple]
+final fun dev.gitlive.firebase.auth/PhoneAuthCredential(swiftPMImport.dev.gitlive.firebase.auth/FIRPhoneAuthCredential): dev.gitlive.firebase.auth/PhoneAuthCredential // dev.gitlive.firebase.auth/PhoneAuthCredential|PhoneAuthCredential(swiftPMImport.dev.gitlive.firebase.auth.FIRPhoneAuthCredential){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.MultiFactorAssertion{}ios[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorAssertion).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRMultiFactorAssertion // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.MultiFactorAssertion(){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.MultiFactorInfo{}ios[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorInfo).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRMultiFactorInfo // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.MultiFactorInfo(){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.MultiFactorResolver{}ios[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorResolver).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRMultiFactorResolver // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.MultiFactorResolver(){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.MultiFactorSession{}ios[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorSession).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRMultiFactorSession // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.MultiFactorSession(){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.MultiFactor{}ios[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactor).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRMultiFactor // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.MultiFactor(){}[0]
+
+// Targets: [ios]
+final val dev.gitlive.firebase.auth/ios // dev.gitlive.firebase.auth/ios|@dev.gitlive.firebase.auth.PhoneAuthProvider{}ios[0]
+    final fun (dev.gitlive.firebase.auth/PhoneAuthProvider).<get-ios>(): swiftPMImport.dev.gitlive.firebase.auth/FIRPhoneAuthProvider // dev.gitlive.firebase.auth/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.auth.PhoneAuthProvider(){}[0]
+
+// Targets: [ios]
+final fun (com.google.firebase.auth/PhoneAuthOptions.Builder).com.google.firebase.auth/setUIDelegate(swiftPMImport.dev.gitlive.firebase.auth/FIRAuthUIDelegateProtocol?): com.google.firebase.auth/PhoneAuthOptions.Builder // com.google.firebase.auth/setUIDelegate|setUIDelegate@com.google.firebase.auth.PhoneAuthOptions.Builder(swiftPMImport.dev.gitlive.firebase.auth.FIRAuthUIDelegateProtocol?){}[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.auth.externals/OAuthCredential : dev.gitlive.firebase.auth.externals/AuthCredential { // dev.gitlive.firebase.auth.externals/OAuthCredential|null[0]
+    abstract val accessToken // dev.gitlive.firebase.auth.externals/OAuthCredential.accessToken|{}accessToken[0]
+        abstract fun <get-accessToken>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.accessToken.<get-accessToken>|<get-accessToken>(){}[0]
+    abstract val idToken // dev.gitlive.firebase.auth.externals/OAuthCredential.idToken|{}idToken[0]
+        abstract fun <get-idToken>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.idToken.<get-idToken>|<get-idToken>(){}[0]
+    abstract val secret // dev.gitlive.firebase.auth.externals/OAuthCredential.secret|{}secret[0]
+        abstract fun <get-secret>(): kotlin/String? // dev.gitlive.firebase.auth.externals/OAuthCredential.secret.<get-secret>|<get-secret>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo : dev.gitlive.firebase.auth.externals/MultiFactorInfo { // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo|null[0]
+    abstract val phoneNumber // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo.phoneNumber|{}phoneNumber[0]
+        abstract fun <get-phoneNumber>(): kotlin/String // dev.gitlive.firebase.auth.externals/PhoneMultiFactorInfo.phoneNumber.<get-phoneNumber>|<get-phoneNumber>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.auth.externals/User : dev.gitlive.firebase.auth.externals/UserInfo { // dev.gitlive.firebase.auth.externals/User|null[0]
+    abstract val emailVerified // dev.gitlive.firebase.auth.externals/User.emailVerified|{}emailVerified[0]
+        abstract fun <get-emailVerified>(): kotlin/Boolean // dev.gitlive.firebase.auth.externals/User.emailVerified.<get-emailVerified>|<get-emailVerified>(){}[0]
+    abstract val isAnonymous // dev.gitlive.firebase.auth.externals/User.isAnonymous|{}isAnonymous[0]
+        abstract fun <get-isAnonymous>(): kotlin/Boolean // dev.gitlive.firebase.auth.externals/User.isAnonymous.<get-isAnonymous>|<get-isAnonymous>(){}[0]
+    abstract val metadata // dev.gitlive.firebase.auth.externals/User.metadata|{}metadata[0]
+        abstract fun <get-metadata>(): dev.gitlive.firebase.auth.externals/UserMetadata // dev.gitlive.firebase.auth.externals/User.metadata.<get-metadata>|<get-metadata>(){}[0]
+    abstract val providerData // dev.gitlive.firebase.auth.externals/User.providerData|{}providerData[0]
+        // Targets: [js]
+        abstract fun <get-providerData>(): kotlin/Array<dev.gitlive.firebase.auth.externals/UserInfo> // dev.gitlive.firebase.auth.externals/User.providerData.<get-providerData>|<get-providerData>(){}[0]
+
+        // Targets: [wasmJs]
+        abstract fun <get-providerData>(): kotlin.js/JsArray<dev.gitlive.firebase.auth.externals/UserInfo> // dev.gitlive.firebase.auth.externals/User.providerData.<get-providerData>|<get-providerData>(){}[0]
+    abstract val refreshToken // dev.gitlive.firebase.auth.externals/User.refreshToken|{}refreshToken[0]
+        abstract fun <get-refreshToken>(): kotlin/String // dev.gitlive.firebase.auth.externals/User.refreshToken.<get-refreshToken>|<get-refreshToken>(){}[0]
+    abstract val tenantId // dev.gitlive.firebase.auth.externals/User.tenantId|{}tenantId[0]
+        abstract fun <get-tenantId>(): kotlin/String? // dev.gitlive.firebase.auth.externals/User.tenantId.<get-tenantId>|<get-tenantId>(){}[0]
+
+    abstract fun getIdTokenResult(kotlin/Boolean?): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/IdTokenResult> // dev.gitlive.firebase.auth.externals/User.getIdTokenResult|getIdTokenResult(kotlin.Boolean?){}[0]
+
+    // Targets: [js]
+    abstract fun delete(): kotlin.js/Promise<kotlin/Unit> // dev.gitlive.firebase.auth.externals/User.delete|delete(){}[0]
+
+    // Targets: [js]
+    abstract fun getIdToken(kotlin/Boolean?): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/User.getIdToken|getIdToken(kotlin.Boolean?){}[0]
+
+    // Targets: [js]
+    abstract fun reload(): kotlin.js/Promise<kotlin/Unit> // dev.gitlive.firebase.auth.externals/User.reload|reload(){}[0]
+
+    // Targets: [wasmJs]
+    abstract fun delete(): kotlin.js/Promise<kotlin.js/JsAny?> // dev.gitlive.firebase.auth.externals/User.delete|delete(){}[0]
+
+    // Targets: [wasmJs]
+    abstract fun getIdToken(kotlin/Boolean?): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/User.getIdToken|getIdToken(kotlin.Boolean?){}[0]
+
+    // Targets: [wasmJs]
+    abstract fun reload(): kotlin.js/Promise<kotlin.js/JsAny?> // dev.gitlive.firebase.auth.externals/User.reload|reload(){}[0]
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.auth.externals/GoogleAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/GoogleAuthProvider|null[0]
+    constructor <init>() // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.<init>|<init>(){}[0]
+
+    final fun addScope(kotlin/String) // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.addScope|addScope(kotlin.String){}[0]
+
+    final object Companion { // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion|null[0]
+        final fun credential(kotlin/String?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credential|credential(kotlin.String?;kotlin.String?){}[0]
+        final fun credentialFromError(dev.gitlive.firebase.auth.externals/AuthError): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credentialFromError|credentialFromError(dev.gitlive.firebase.auth.externals.AuthError){}[0]
+        final fun credentialFromResult(dev.gitlive.firebase.auth.externals/UserCredential): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/GoogleAuthProvider.Companion.credentialFromResult|credentialFromResult(dev.gitlive.firebase.auth.externals.UserCredential){}[0]
+    }
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.auth.externals/OAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/OAuthProvider|null[0]
+    constructor <init>(kotlin/String) // dev.gitlive.firebase.auth.externals/OAuthProvider.<init>|<init>(kotlin.String){}[0]
+
+    final val providerId // dev.gitlive.firebase.auth.externals/OAuthProvider.providerId|{}providerId[0]
+        final fun <get-providerId>(): kotlin/String // dev.gitlive.firebase.auth.externals/OAuthProvider.providerId.<get-providerId>|<get-providerId>(){}[0]
+
+    final fun addScope(kotlin/String) // dev.gitlive.firebase.auth.externals/OAuthProvider.addScope|addScope(kotlin.String){}[0]
+
+    final object Companion { // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion|null[0]
+        final fun credentialFromError(dev.gitlive.firebase.auth.externals/AuthError): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion.credentialFromError|credentialFromError(dev.gitlive.firebase.auth.externals.AuthError){}[0]
+        final fun credentialFromResult(dev.gitlive.firebase.auth.externals/UserCredential): dev.gitlive.firebase.auth.externals/OAuthCredential? // dev.gitlive.firebase.auth.externals/OAuthProvider.Companion.credentialFromResult|credentialFromResult(dev.gitlive.firebase.auth.externals.UserCredential){}[0]
+    }
+
+    // Targets: [js]
+    final fun credential(kotlin/Any?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/OAuthProvider.credential|credential(kotlin.Any?;kotlin.String?){}[0]
+
+    // Targets: [js]
+    final fun setCustomParameters(kotlin.collections/Map<kotlin/String, kotlin/String>) // dev.gitlive.firebase.auth.externals/OAuthProvider.setCustomParameters|setCustomParameters(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    // Targets: [wasmJs]
+    final fun credential(kotlin.js/JsAny?, kotlin/String?): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/OAuthProvider.credential|credential(kotlin.js.JsAny?;kotlin.String?){}[0]
+
+    // Targets: [wasmJs]
+    final fun setCustomParameters(kotlin.js/JsAny) // dev.gitlive.firebase.auth.externals/OAuthProvider.setCustomParameters|setCustomParameters(kotlin.js.JsAny){}[0]
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.auth.externals/PhoneAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/PhoneAuthProvider|null[0]
+    constructor <init>(dev.gitlive.firebase.auth.externals/Auth?) // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.<init>|<init>(dev.gitlive.firebase.auth.externals.Auth?){}[0]
+
+    final object Companion { // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.Companion|null[0]
+        final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.Companion.credential|credential(kotlin.String;kotlin.String){}[0]
+    }
+
+    // Targets: [js]
+    final fun verifyPhoneNumber(kotlin.js/Json, dev.gitlive.firebase.auth.externals/ApplicationVerifier? = ...): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.js.Json;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
+
+    // Targets: [js]
+    final fun verifyPhoneNumber(kotlin/String, dev.gitlive.firebase.auth.externals/ApplicationVerifier): kotlin.js/Promise<kotlin/String> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.String;dev.gitlive.firebase.auth.externals.ApplicationVerifier){}[0]
+
+    // Targets: [wasmJs]
+    final fun verifyPhoneNumber(kotlin.js/JsAny, dev.gitlive.firebase.auth.externals/ApplicationVerifier? = ...): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.js.JsAny;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
+
+    // Targets: [wasmJs]
+    final fun verifyPhoneNumber(kotlin/String, dev.gitlive.firebase.auth.externals/ApplicationVerifier?): kotlin.js/Promise<kotlin.js/JsString> // dev.gitlive.firebase.auth.externals/PhoneAuthProvider.verifyPhoneNumber|verifyPhoneNumber(kotlin.String;dev.gitlive.firebase.auth.externals.ApplicationVerifier?){}[0]
+}
+
+// Targets: [js, wasmJs]
+final object dev.gitlive.firebase.auth.externals/EmailAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/EmailAuthProvider|null[0]
+    final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/EmailAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
+    final fun credentialWithLink(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/EmailAuthProvider.credentialWithLink|credentialWithLink(kotlin.String;kotlin.String){}[0]
+}
+
+// Targets: [js, wasmJs]
+final object dev.gitlive.firebase.auth.externals/FacebookAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/FacebookAuthProvider|null[0]
+    final fun credential(kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/FacebookAuthProvider.credential|credential(kotlin.String){}[0]
+}
+
+// Targets: [js, wasmJs]
+final object dev.gitlive.firebase.auth.externals/GithubAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/GithubAuthProvider|null[0]
+    final fun credential(kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/GithubAuthProvider.credential|credential(kotlin.String){}[0]
+}
+
+// Targets: [js, wasmJs]
+final object dev.gitlive.firebase.auth.externals/TwitterAuthProvider : dev.gitlive.firebase.auth.externals/AuthProvider { // dev.gitlive.firebase.auth.externals/TwitterAuthProvider|null[0]
+    final fun credential(kotlin/String, kotlin/String): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth.externals/TwitterAuthProvider.credential|credential(kotlin.String;kotlin.String){}[0]
+}
+
+// Targets: [js, wasmJs]
+final val com.google.firebase.auth/js // com.google.firebase.auth/js|@com.google.firebase.auth.AuthCredential{}js[0]
+    final fun (com.google.firebase.auth/AuthCredential).<get-js>(): dev.gitlive.firebase.auth.externals/AuthCredential // com.google.firebase.auth/js.<get-js>|<get-js>@com.google.firebase.auth.AuthCredential(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth.externals/browserLocalPersistence // dev.gitlive.firebase.auth.externals/browserLocalPersistence|{}browserLocalPersistence[0]
+    final fun <get-browserLocalPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/browserLocalPersistence.<get-browserLocalPersistence>|<get-browserLocalPersistence>(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth.externals/browserSessionPersistence // dev.gitlive.firebase.auth.externals/browserSessionPersistence|{}browserSessionPersistence[0]
+    final fun <get-browserSessionPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/browserSessionPersistence.<get-browserSessionPersistence>|<get-browserSessionPersistence>(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth.externals/inMemoryPersistence // dev.gitlive.firebase.auth.externals/inMemoryPersistence|{}inMemoryPersistence[0]
+    final fun <get-inMemoryPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/inMemoryPersistence.<get-inMemoryPersistence>|<get-inMemoryPersistence>(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence // dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence|{}indexedDBLocalPersistence[0]
+    final fun <get-indexedDBLocalPersistence>(): dev.gitlive.firebase.auth.externals/Persistence // dev.gitlive.firebase.auth.externals/indexedDBLocalPersistence.<get-indexedDBLocalPersistence>|<get-indexedDBLocalPersistence>(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AdditionalUserInfo{}js[0]
+    final fun (dev.gitlive.firebase.auth/AdditionalUserInfo).<get-js>(): dev.gitlive.firebase.auth.externals/AdditionalUserInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AdditionalUserInfo(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthCredential{}js[0]
+    final fun (dev.gitlive.firebase.auth/AuthCredential).<get-js>(): dev.gitlive.firebase.auth.externals/AuthCredential // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthCredential(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthResult{}js[0]
+    final fun (dev.gitlive.firebase.auth/AuthResult).<get-js>(): dev.gitlive.firebase.auth.externals/AuthResult // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthResult(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.AuthTokenResult{}js[0]
+    final fun (dev.gitlive.firebase.auth/AuthTokenResult).<get-js>(): dev.gitlive.firebase.auth.externals/IdTokenResult // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.AuthTokenResult(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.FirebaseAuth{}js[0]
+    final fun (dev.gitlive.firebase.auth/FirebaseAuth).<get-js>(): dev.gitlive.firebase.auth.externals/Auth // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.FirebaseAuth(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.FirebaseUser{}js[0]
+    final fun (dev.gitlive.firebase.auth/FirebaseUser).<get-js>(): dev.gitlive.firebase.auth.externals/User // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.FirebaseUser(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorAssertion{}js[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorAssertion).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorAssertion // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorAssertion(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorInfo{}js[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorInfo).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorInfo(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorResolver{}js[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorResolver).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorResolver // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorResolver(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactorSession{}js[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactorSession).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorSession // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactorSession(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.MultiFactor{}js[0]
+    final fun (dev.gitlive.firebase.auth/MultiFactor).<get-js>(): dev.gitlive.firebase.auth.externals/MultiFactorUser // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.MultiFactor(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.OAuthProvider{}js[0]
+    final fun (dev.gitlive.firebase.auth/OAuthProvider).<get-js>(): dev.gitlive.firebase.auth.externals/OAuthProvider // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.OAuthProvider(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.UserInfo{}js[0]
+    final fun (dev.gitlive.firebase.auth/UserInfo).<get-js>(): dev.gitlive.firebase.auth.externals/UserInfo // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.UserInfo(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.auth/js // dev.gitlive.firebase.auth/js|@dev.gitlive.firebase.auth.UserMetaData{}js[0]
+    final fun (dev.gitlive.firebase.auth/UserMetaData).<get-js>(): dev.gitlive.firebase.auth.externals/UserMetadata // dev.gitlive.firebase.auth/js.<get-js>|<get-js>@dev.gitlive.firebase.auth.UserMetaData(){}[0]
+
+// Targets: [js, wasmJs]
+final fun (com.google.firebase.auth/PhoneAuthOptions.Builder).com.google.firebase.auth/setApplicationVerifier(dev.gitlive.firebase.auth.externals/ApplicationVerifier): com.google.firebase.auth/PhoneAuthOptions.Builder // com.google.firebase.auth/setApplicationVerifier|setApplicationVerifier@com.google.firebase.auth.PhoneAuthOptions.Builder(dev.gitlive.firebase.auth.externals.ApplicationVerifier){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/checkActionCode(dev.gitlive.firebase.auth.externals/Auth, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/ActionCodeInfo> // dev.gitlive.firebase.auth.externals/checkActionCode|checkActionCode(dev.gitlive.firebase.auth.externals.Auth;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/createUserWithEmailAndPassword(dev.gitlive.firebase.auth.externals/Auth, kotlin/String, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/createUserWithEmailAndPassword|createUserWithEmailAndPassword(dev.gitlive.firebase.auth.externals.Auth;kotlin.String;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/getAdditionalUserInfo(dev.gitlive.firebase.auth.externals/UserCredential): dev.gitlive.firebase.auth.externals/AdditionalUserInfo? // dev.gitlive.firebase.auth.externals/getAdditionalUserInfo|getAdditionalUserInfo(dev.gitlive.firebase.auth.externals.UserCredential){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/getAuth(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.auth.externals/Auth // dev.gitlive.firebase.auth.externals/getAuth|getAuth(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/getIdTokenResult(dev.gitlive.firebase.auth.externals/User, kotlin/Boolean?): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/IdTokenResult> // dev.gitlive.firebase.auth.externals/getIdTokenResult|getIdTokenResult(dev.gitlive.firebase.auth.externals.User;kotlin.Boolean?){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/getMultiFactorResolver(dev.gitlive.firebase.auth.externals/Auth, dev.gitlive.firebase.auth.externals/AuthError): dev.gitlive.firebase.auth.externals/MultiFactorResolver // dev.gitlive.firebase.auth.externals/getMultiFactorResolver|getMultiFactorResolver(dev.gitlive.firebase.auth.externals.Auth;dev.gitlive.firebase.auth.externals.AuthError){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/getRedirectResult(dev.gitlive.firebase.auth.externals/Auth): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/UserCredential?> // dev.gitlive.firebase.auth.externals/getRedirectResult|getRedirectResult(dev.gitlive.firebase.auth.externals.Auth){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/isSignInWithEmailLink(dev.gitlive.firebase.auth.externals/Auth, kotlin/String): kotlin/Boolean // dev.gitlive.firebase.auth.externals/isSignInWithEmailLink|isSignInWithEmailLink(dev.gitlive.firebase.auth.externals.Auth;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/linkWithCredential(dev.gitlive.firebase.auth.externals/User, dev.gitlive.firebase.auth.externals/AuthCredential): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/linkWithCredential|linkWithCredential(dev.gitlive.firebase.auth.externals.User;dev.gitlive.firebase.auth.externals.AuthCredential){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/multiFactor(dev.gitlive.firebase.auth.externals/User): dev.gitlive.firebase.auth.externals/MultiFactorUser // dev.gitlive.firebase.auth.externals/multiFactor|multiFactor(dev.gitlive.firebase.auth.externals.User){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/onAuthStateChanged(dev.gitlive.firebase.auth.externals/Auth, kotlin/Function1<dev.gitlive.firebase.auth.externals/User?, kotlin/Unit>): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.auth.externals/onAuthStateChanged|onAuthStateChanged(dev.gitlive.firebase.auth.externals.Auth;kotlin.Function1<dev.gitlive.firebase.auth.externals.User?,kotlin.Unit>){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/onIdTokenChanged(dev.gitlive.firebase.auth.externals/Auth, kotlin/Function1<dev.gitlive.firebase.auth.externals/User?, kotlin/Unit>): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.auth.externals/onIdTokenChanged|onIdTokenChanged(dev.gitlive.firebase.auth.externals.Auth;kotlin.Function1<dev.gitlive.firebase.auth.externals.User?,kotlin.Unit>){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/reauthenticateWithCredential(dev.gitlive.firebase.auth.externals/User, dev.gitlive.firebase.auth.externals/AuthCredential): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/reauthenticateWithCredential|reauthenticateWithCredential(dev.gitlive.firebase.auth.externals.User;dev.gitlive.firebase.auth.externals.AuthCredential){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInAnonymously(dev.gitlive.firebase.auth.externals/Auth): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/signInAnonymously|signInAnonymously(dev.gitlive.firebase.auth.externals.Auth){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInWithCredential(dev.gitlive.firebase.auth.externals/Auth, dev.gitlive.firebase.auth.externals/AuthCredential): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/signInWithCredential|signInWithCredential(dev.gitlive.firebase.auth.externals.Auth;dev.gitlive.firebase.auth.externals.AuthCredential){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInWithCustomToken(dev.gitlive.firebase.auth.externals/Auth, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/signInWithCustomToken|signInWithCustomToken(dev.gitlive.firebase.auth.externals.Auth;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInWithEmailAndPassword(dev.gitlive.firebase.auth.externals/Auth, kotlin/String, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/signInWithEmailAndPassword|signInWithEmailAndPassword(dev.gitlive.firebase.auth.externals.Auth;kotlin.String;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInWithEmailLink(dev.gitlive.firebase.auth.externals/Auth, kotlin/String, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/AuthResult> // dev.gitlive.firebase.auth.externals/signInWithEmailLink|signInWithEmailLink(dev.gitlive.firebase.auth.externals.Auth;kotlin.String;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/signInWithPopup(dev.gitlive.firebase.auth.externals/Auth, dev.gitlive.firebase.auth.externals/AuthProvider): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/UserCredential> // dev.gitlive.firebase.auth.externals/signInWithPopup|signInWithPopup(dev.gitlive.firebase.auth.externals.Auth;dev.gitlive.firebase.auth.externals.AuthProvider){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/unlink(dev.gitlive.firebase.auth.externals/User, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.auth.externals/User> // dev.gitlive.firebase.auth.externals/unlink|unlink(dev.gitlive.firebase.auth.externals.User;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth.externals/useDeviceLanguage(dev.gitlive.firebase.auth.externals/Auth) // dev.gitlive.firebase.auth.externals/useDeviceLanguage|useDeviceLanguage(dev.gitlive.firebase.auth.externals.Auth){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth/AuthCredential(dev.gitlive.firebase.auth.externals/AuthCredential): dev.gitlive.firebase.auth/AuthCredential // dev.gitlive.firebase.auth/AuthCredential|AuthCredential(dev.gitlive.firebase.auth.externals.AuthCredential){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.auth/FirebaseAuth(dev.gitlive.firebase.auth.externals/Auth): dev.gitlive.firebase.auth/FirebaseAuth // dev.gitlive.firebase.auth/FirebaseAuth|FirebaseAuth(dev.gitlive.firebase.auth.externals.Auth){}[0]
+
+// Targets: [tvos]
+final class dev.gitlive.firebase.auth/TvOsMultifactorNotSupportedException : kotlin/UnsupportedOperationException { // dev.gitlive.firebase.auth/TvOsMultifactorNotSupportedException|null[0]
+    constructor <init>() // dev.gitlive.firebase.auth/TvOsMultifactorNotSupportedException.<init>|<init>(){}[0]
+}
+
+// Targets: [tvos]
+final class dev.gitlive.firebase.auth/TvOsPhoneAuthNotSupportedException : kotlin/UnsupportedOperationException { // dev.gitlive.firebase.auth/TvOsPhoneAuthNotSupportedException|null[0]
+    constructor <init>() // dev.gitlive.firebase.auth/TvOsPhoneAuthNotSupportedException.<init>|<init>(){}[0]
+}
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.auth.externals/ActionCodeData { // dev.gitlive.firebase.auth.externals/ActionCodeData|null[0]

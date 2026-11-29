@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -24,9 +25,6 @@ abstract class com.google.firebase.installations/InstallationTokenResult { // co
 }
 
 final class com.google.firebase.installations/FirebaseInstallations { // com.google.firebase.installations/FirebaseInstallations|null[0]
-    final val js // com.google.firebase.installations/FirebaseInstallations.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.installations.externals/Installations // com.google.firebase.installations/FirebaseInstallations.js.<get-js>|<get-js>(){}[0]
-
     final fun delete(): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.installations/FirebaseInstallations.delete|delete(){}[0]
     final fun getId(): com.google.android.gms.tasks/Task<kotlin/String> // com.google.firebase.installations/FirebaseInstallations.getId|getId(){}[0]
     final fun getToken(kotlin/Boolean): com.google.android.gms.tasks/Task<com.google.firebase.installations/InstallationTokenResult> // com.google.firebase.installations/FirebaseInstallations.getToken|getToken(kotlin.Boolean){}[0]
@@ -36,6 +34,14 @@ final class com.google.firebase.installations/FirebaseInstallations { // com.goo
         final fun getInstance(): com.google.firebase.installations/FirebaseInstallations // com.google.firebase.installations/FirebaseInstallations.Companion.getInstance|getInstance(){}[0]
         final fun getInstance(com.google.firebase/FirebaseApp): com.google.firebase.installations/FirebaseInstallations // com.google.firebase.installations/FirebaseInstallations.Companion.getInstance|getInstance(com.google.firebase.FirebaseApp){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.installations/FirebaseInstallations.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.installations/FIRInstallations // com.google.firebase.installations/FirebaseInstallations.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.installations/FirebaseInstallations.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.installations.externals/Installations // com.google.firebase.installations/FirebaseInstallations.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.installations/FirebaseInstallationsException : com.google.firebase/FirebaseException { // com.google.firebase.installations/FirebaseInstallationsException|null[0]
@@ -72,11 +78,19 @@ final val com.google.firebase.installations/installations // com.google.firebase
     final fun (com.google.firebase/Firebase).<get-installations>(): com.google.firebase.installations/FirebaseInstallations // com.google.firebase.installations/installations.<get-installations>|<get-installations>@com.google.firebase.Firebase(){}[0]
 final val dev.gitlive.firebase.installations/installations // dev.gitlive.firebase.installations/installations|@dev.gitlive.firebase.Firebase{}installations[0]
     final fun (dev.gitlive.firebase/Firebase).<get-installations>(): dev.gitlive.firebase.installations/FirebaseInstallations // dev.gitlive.firebase.installations/installations.<get-installations>|<get-installations>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.installations/js // dev.gitlive.firebase.installations/js|@dev.gitlive.firebase.installations.FirebaseInstallations{}js[0]
-    final fun (dev.gitlive.firebase.installations/FirebaseInstallations).<get-js>(): dev.gitlive.firebase.installations.externals/Installations // dev.gitlive.firebase.installations/js.<get-js>|<get-js>@dev.gitlive.firebase.installations.FirebaseInstallations(){}[0]
 
 final fun (com.google.firebase/Firebase).com.google.firebase.installations/installations(com.google.firebase/FirebaseApp): com.google.firebase.installations/FirebaseInstallations // com.google.firebase.installations/installations|installations@com.google.firebase.Firebase(com.google.firebase.FirebaseApp){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.installations/installations(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.installations/FirebaseInstallations // dev.gitlive.firebase.installations/installations|installations@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.installations/ios // dev.gitlive.firebase.installations/ios|@dev.gitlive.firebase.installations.FirebaseInstallations{}ios[0]
+    final fun (dev.gitlive.firebase.installations/FirebaseInstallations).<get-ios>(): swiftPMImport.dev.gitlive.firebase.installations/FIRInstallations // dev.gitlive.firebase.installations/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.installations.FirebaseInstallations(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.installations/js // dev.gitlive.firebase.installations/js|@dev.gitlive.firebase.installations.FirebaseInstallations{}js[0]
+    final fun (dev.gitlive.firebase.installations/FirebaseInstallations).<get-js>(): dev.gitlive.firebase.installations.externals/Installations // dev.gitlive.firebase.installations/js.<get-js>|<get-js>@dev.gitlive.firebase.installations.FirebaseInstallations(){}[0]
+
+// Targets: [js, wasmJs]
 final fun dev.gitlive.firebase.installations.externals/getInstallations(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.installations.externals/Installations // dev.gitlive.firebase.installations.externals/getInstallations|getInstallations(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
 
 // Targets: [js]

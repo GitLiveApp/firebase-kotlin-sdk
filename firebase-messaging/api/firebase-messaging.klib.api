@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -15,9 +16,6 @@ abstract class com.google.firebase.messaging/FirebaseMessagingService { // com.g
 }
 
 final class com.google.firebase.messaging/FirebaseMessaging { // com.google.firebase.messaging/FirebaseMessaging|null[0]
-    final val js // com.google.firebase.messaging/FirebaseMessaging.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.messaging.externals/Messaging // com.google.firebase.messaging/FirebaseMessaging.js.<get-js>|<get-js>(){}[0]
-
     final var isAutoInitEnabled // com.google.firebase.messaging/FirebaseMessaging.isAutoInitEnabled|{}isAutoInitEnabled[0]
         final fun <get-isAutoInitEnabled>(): kotlin/Boolean // com.google.firebase.messaging/FirebaseMessaging.isAutoInitEnabled.<get-isAutoInitEnabled>|<get-isAutoInitEnabled>(){}[0]
         final fun <set-isAutoInitEnabled>(kotlin/Boolean) // com.google.firebase.messaging/FirebaseMessaging.isAutoInitEnabled.<set-isAutoInitEnabled>|<set-isAutoInitEnabled>(kotlin.Boolean){}[0]
@@ -43,6 +41,14 @@ final class com.google.firebase.messaging/FirebaseMessaging { // com.google.fire
 
         final fun getInstance(): com.google.firebase.messaging/FirebaseMessaging // com.google.firebase.messaging/FirebaseMessaging.Companion.getInstance|getInstance(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.messaging/FirebaseMessaging.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.messaging/FIRMessaging // com.google.firebase.messaging/FirebaseMessaging.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.messaging/FirebaseMessaging.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.messaging.externals/Messaging // com.google.firebase.messaging/FirebaseMessaging.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.messaging/RemoteMessage { // com.google.firebase.messaging/RemoteMessage|null[0]
@@ -191,13 +197,21 @@ final class dev.gitlive.firebase.messaging/FirebaseMessaging { // dev.gitlive.fi
 
 final val com.google.firebase.messaging/messaging // com.google.firebase.messaging/messaging|@com.google.firebase.Firebase{}messaging[0]
     final fun (com.google.firebase/Firebase).<get-messaging>(): com.google.firebase.messaging/FirebaseMessaging // com.google.firebase.messaging/messaging.<get-messaging>|<get-messaging>@com.google.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.messaging/js // dev.gitlive.firebase.messaging/js|@dev.gitlive.firebase.messaging.FirebaseMessaging{}js[0]
-    final fun (dev.gitlive.firebase.messaging/FirebaseMessaging).<get-js>(): dev.gitlive.firebase.messaging.externals/Messaging // dev.gitlive.firebase.messaging/js.<get-js>|<get-js>@dev.gitlive.firebase.messaging.FirebaseMessaging(){}[0]
 final val dev.gitlive.firebase.messaging/messaging // dev.gitlive.firebase.messaging/messaging|@dev.gitlive.firebase.Firebase{}messaging[0]
     final fun (dev.gitlive.firebase/Firebase).<get-messaging>(): dev.gitlive.firebase.messaging/FirebaseMessaging // dev.gitlive.firebase.messaging/messaging.<get-messaging>|<get-messaging>@dev.gitlive.firebase.Firebase(){}[0]
 
-final fun dev.gitlive.firebase.messaging.externals/getMessaging(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.messaging.externals/Messaging // dev.gitlive.firebase.messaging.externals/getMessaging|getMessaging(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
 final inline fun com.google.firebase.messaging/remoteMessage(kotlin/String, kotlin/Function1<com.google.firebase.messaging/RemoteMessage.Builder, kotlin/Unit>): com.google.firebase.messaging/RemoteMessage // com.google.firebase.messaging/remoteMessage|remoteMessage(kotlin.String;kotlin.Function1<com.google.firebase.messaging.RemoteMessage.Builder,kotlin.Unit>){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.messaging/ios // dev.gitlive.firebase.messaging/ios|@dev.gitlive.firebase.messaging.FirebaseMessaging{}ios[0]
+    final fun (dev.gitlive.firebase.messaging/FirebaseMessaging).<get-ios>(): swiftPMImport.dev.gitlive.firebase.messaging/FIRMessaging // dev.gitlive.firebase.messaging/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.messaging.FirebaseMessaging(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.messaging/js // dev.gitlive.firebase.messaging/js|@dev.gitlive.firebase.messaging.FirebaseMessaging{}js[0]
+    final fun (dev.gitlive.firebase.messaging/FirebaseMessaging).<get-js>(): dev.gitlive.firebase.messaging.externals/Messaging // dev.gitlive.firebase.messaging/js.<get-js>|<get-js>@dev.gitlive.firebase.messaging.FirebaseMessaging(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.messaging.externals/getMessaging(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.messaging.externals/Messaging // dev.gitlive.firebase.messaging.externals/getMessaging|getMessaging(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.messaging.externals/Messaging // dev.gitlive.firebase.messaging.externals/Messaging|null[0]

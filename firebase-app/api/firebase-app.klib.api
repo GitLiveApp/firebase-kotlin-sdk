@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -146,8 +147,6 @@ final class com.google.firebase.serialization/PlainValue { // com.google.firebas
 }
 
 final class com.google.firebase/FirebaseApp { // com.google.firebase/FirebaseApp|null[0]
-    final val js // com.google.firebase/FirebaseApp.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.externals/FirebaseApp // com.google.firebase/FirebaseApp.js.<get-js>|<get-js>(){}[0]
     final val name // com.google.firebase/FirebaseApp.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.google.firebase/FirebaseApp.name.<get-name>|<get-name>(){}[0]
     final val options // com.google.firebase/FirebaseApp.options|{}options[0]
@@ -171,6 +170,14 @@ final class com.google.firebase/FirebaseApp { // com.google.firebase/FirebaseApp
         final fun initializeApp(android.content/Context, com.google.firebase/FirebaseOptions): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.initializeApp|initializeApp(android.content.Context;com.google.firebase.FirebaseOptions){}[0]
         final fun initializeApp(android.content/Context, com.google.firebase/FirebaseOptions, kotlin/String): com.google.firebase/FirebaseApp // com.google.firebase/FirebaseApp.Companion.initializeApp|initializeApp(android.content.Context;com.google.firebase.FirebaseOptions;kotlin.String){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase/FirebaseApp.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.app/FIRApp // com.google.firebase/FirebaseApp.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase/FirebaseApp.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.externals/FirebaseApp // com.google.firebase/FirebaseApp.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase/FirebaseNetworkException : com.google.firebase/FirebaseException { // com.google.firebase/FirebaseNetworkException|null[0]
@@ -182,8 +189,6 @@ final class com.google.firebase/FirebaseOptions { // com.google.firebase/Firebas
         final fun <get-apiKey>(): kotlin/String // com.google.firebase/FirebaseOptions.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
     final val applicationId // com.google.firebase/FirebaseOptions.applicationId|{}applicationId[0]
         final fun <get-applicationId>(): kotlin/String // com.google.firebase/FirebaseOptions.applicationId.<get-applicationId>|<get-applicationId>(){}[0]
-    final val authDomain // com.google.firebase/FirebaseOptions.authDomain|{}authDomain[0]
-        final fun <get-authDomain>(): kotlin/String? // com.google.firebase/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
     final val databaseUrl // com.google.firebase/FirebaseOptions.databaseUrl|{}databaseUrl[0]
         final fun <get-databaseUrl>(): kotlin/String? // com.google.firebase/FirebaseOptions.databaseUrl.<get-databaseUrl>|<get-databaseUrl>(){}[0]
     final val gaTrackingId // com.google.firebase/FirebaseOptions.gaTrackingId|{}gaTrackingId[0]
@@ -204,18 +209,28 @@ final class com.google.firebase/FirebaseOptions { // com.google.firebase/Firebas
         final fun build(): com.google.firebase/FirebaseOptions // com.google.firebase/FirebaseOptions.Builder.build|build(){}[0]
         final fun setApiKey(kotlin/String): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setApiKey|setApiKey(kotlin.String){}[0]
         final fun setApplicationId(kotlin/String): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setApplicationId|setApplicationId(kotlin.String){}[0]
-        final fun setAuthDomain(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setAuthDomain|setAuthDomain(kotlin.String?){}[0]
         final fun setDatabaseUrl(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setDatabaseUrl|setDatabaseUrl(kotlin.String?){}[0]
         final fun setGaTrackingId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setGaTrackingId|setGaTrackingId(kotlin.String?){}[0]
         final fun setGcmSenderId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setGcmSenderId|setGcmSenderId(kotlin.String?){}[0]
         final fun setProjectId(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setProjectId|setProjectId(kotlin.String?){}[0]
         final fun setRecaptchaSiteKey(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setRecaptchaSiteKey|setRecaptchaSiteKey(kotlin.String?){}[0]
         final fun setStorageBucket(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setStorageBucket|setStorageBucket(kotlin.String?){}[0]
+
+        // Targets: [js, wasmJs]
+        final fun setAuthDomain(kotlin/String?): com.google.firebase/FirebaseOptions.Builder // com.google.firebase/FirebaseOptions.Builder.setAuthDomain|setAuthDomain(kotlin.String?){}[0]
     }
 
     final object Companion { // com.google.firebase/FirebaseOptions.Companion|null[0]
         final fun fromResource(android.content/Context): com.google.firebase/FirebaseOptions? // com.google.firebase/FirebaseOptions.Companion.fromResource|fromResource(android.content.Context){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase/FirebaseOptions.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.app/FIROptions // com.google.firebase/FirebaseOptions.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val authDomain // com.google.firebase/FirebaseOptions.authDomain|{}authDomain[0]
+        final fun <get-authDomain>(): kotlin/String? // com.google.firebase/FirebaseOptions.authDomain.<get-authDomain>|<get-authDomain>(){}[0]
 }
 
 final class com.google.firebase/Timestamp : kotlin/Comparable<com.google.firebase/Timestamp> { // com.google.firebase/Timestamp|null[0]
@@ -387,8 +402,6 @@ final val com.google.firebase/options // com.google.firebase/options|@com.google
     final fun (com.google.firebase/Firebase).<get-options>(): com.google.firebase/FirebaseOptions // com.google.firebase/options.<get-options>|<get-options>@com.google.firebase.Firebase(){}[0]
 final val dev.gitlive.firebase/app // dev.gitlive.firebase/app|@dev.gitlive.firebase.Firebase{}app[0]
     final fun (dev.gitlive.firebase/Firebase).<get-app>(): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/app.<get-app>|<get-app>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase/js // dev.gitlive.firebase/js|@dev.gitlive.firebase.FirebaseApp{}js[0]
-    final fun (dev.gitlive.firebase/FirebaseApp).<get-js>(): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase/js.<get-js>|<get-js>@dev.gitlive.firebase.FirebaseApp(){}[0]
 final val dev.gitlive.firebase/options // dev.gitlive.firebase/options|@dev.gitlive.firebase.Firebase{}options[0]
     final fun (dev.gitlive.firebase/Firebase).<get-options>(): dev.gitlive.firebase/FirebaseOptions // dev.gitlive.firebase/options.<get-options>|<get-options>@dev.gitlive.firebase.Firebase(){}[0]
 final val kotlin/java // kotlin/java|@kotlin.reflect.KClass<0:0>{0§<kotlin.Any>}java[0]
@@ -407,10 +420,20 @@ final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin/Any? = ..., dev.gitlive.firebase/FirebaseOptions): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/initialize|initialize@dev.gitlive.firebase.Firebase(kotlin.Any?;dev.gitlive.firebase.FirebaseOptions){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase/initialize(kotlin/Any? = ..., dev.gitlive.firebase/FirebaseOptions, kotlin/String): dev.gitlive.firebase/FirebaseApp // dev.gitlive.firebase/initialize|initialize@dev.gitlive.firebase.Firebase(kotlin.Any?;dev.gitlive.firebase.FirebaseOptions;kotlin.String){}[0]
 final fun com.google.firebase/Timestamp(kotlin.time/Instant): com.google.firebase/Timestamp // com.google.firebase/Timestamp|Timestamp(kotlin.time.Instant){}[0]
-final fun dev.gitlive.firebase.externals/getApp(kotlin/String = ...): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.externals/getApp|getApp(kotlin.String){}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.serialization/FirebaseFormat).com.google.firebase.serialization/decodeFromPlainValue(kotlin/Any?, kotlin/Any? = ...): #A // com.google.firebase.serialization/decodeFromPlainValue|decodeFromPlainValue@com.google.firebase.serialization.FirebaseFormat(kotlin.Any?;kotlin.Any?){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.serialization/FirebaseFormat).com.google.firebase.serialization/encodeToPlainValue(#A): kotlin/Any? // com.google.firebase.serialization/encodeToPlainValue|encodeToPlainValue@com.google.firebase.serialization.FirebaseFormat(0:0){0§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?> (com.google.android.gms.tasks/Task<#A>).kotlinx.coroutines.tasks/await(): #A // kotlinx.coroutines.tasks/await|await@com.google.android.gms.tasks.Task<0:0>(){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase/ios // dev.gitlive.firebase/ios|@dev.gitlive.firebase.FirebaseApp{}ios[0]
+    final fun (dev.gitlive.firebase/FirebaseApp).<get-ios>(): swiftPMImport.dev.gitlive.firebase.app/FIRApp // dev.gitlive.firebase/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.FirebaseApp(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase/js // dev.gitlive.firebase/js|@dev.gitlive.firebase.FirebaseApp{}js[0]
+    final fun (dev.gitlive.firebase/FirebaseApp).<get-js>(): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase/js.<get-js>|<get-js>@dev.gitlive.firebase.FirebaseApp(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.externals/getApp(kotlin/String = ...): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.externals/getApp|getApp(kotlin.String){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.externals/FirebaseApp { // dev.gitlive.firebase.externals/FirebaseApp|null[0]

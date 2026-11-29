@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -25,9 +26,6 @@ abstract class com.google.firebase.functions/StreamResponse { // com.google.fire
 }
 
 final class com.google.firebase.functions/FirebaseFunctions { // com.google.firebase.functions/FirebaseFunctions|null[0]
-    final val js // com.google.firebase.functions/FirebaseFunctions.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.functions.externals/Functions // com.google.firebase.functions/FirebaseFunctions.js.<get-js>|<get-js>(){}[0]
-
     final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.functions/FirebaseFunctions.equals|equals(kotlin.Any?){}[0]
     final fun getHttpsCallable(kotlin/String): com.google.firebase.functions/HttpsCallableReference // com.google.firebase.functions/FirebaseFunctions.getHttpsCallable|getHttpsCallable(kotlin.String){}[0]
     final fun getHttpsCallable(kotlin/String, com.google.firebase.functions/HttpsCallableOptions): com.google.firebase.functions/HttpsCallableReference // com.google.firebase.functions/FirebaseFunctions.getHttpsCallable|getHttpsCallable(kotlin.String;com.google.firebase.functions.HttpsCallableOptions){}[0]
@@ -44,6 +42,14 @@ final class com.google.firebase.functions/FirebaseFunctions { // com.google.fire
         final fun getInstance(com.google.firebase/FirebaseApp, kotlin/String): com.google.firebase.functions/FirebaseFunctions // com.google.firebase.functions/FirebaseFunctions.Companion.getInstance|getInstance(com.google.firebase.FirebaseApp;kotlin.String){}[0]
         final fun getInstance(kotlin/String): com.google.firebase.functions/FirebaseFunctions // com.google.firebase.functions/FirebaseFunctions.Companion.getInstance|getInstance(kotlin.String){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.functions/FirebaseFunctions.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRFunctions // com.google.firebase.functions/FirebaseFunctions.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.functions/FirebaseFunctions.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.functions.externals/Functions // com.google.firebase.functions/FirebaseFunctions.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.functions/FirebaseFunctionsException : com.google.firebase/FirebaseException { // com.google.firebase.functions/FirebaseFunctionsException|null[0]
@@ -104,8 +110,6 @@ final class com.google.firebase.functions/HttpsCallableOptions { // com.google.f
 }
 
 final class com.google.firebase.functions/HttpsCallableReference { // com.google.firebase.functions/HttpsCallableReference|null[0]
-    final val js // com.google.firebase.functions/HttpsCallableReference.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallable // com.google.firebase.functions/HttpsCallableReference.js.<get-js>|<get-js>(){}[0]
     final val timeout // com.google.firebase.functions/HttpsCallableReference.timeout|{}timeout[0]
         final fun <get-timeout>(): kotlin/Long // com.google.firebase.functions/HttpsCallableReference.timeout.<get-timeout>|<get-timeout>(){}[0]
 
@@ -116,17 +120,31 @@ final class com.google.firebase.functions/HttpsCallableReference { // com.google
     final fun stream(kotlin/Any?): org.reactivestreams/Publisher<com.google.firebase.functions/StreamResponse> // com.google.firebase.functions/HttpsCallableReference.stream|stream(kotlin.Any?){}[0]
     final fun toString(): kotlin/String // com.google.firebase.functions/HttpsCallableReference.toString|toString(){}[0]
     final fun withTimeout(kotlin/Long, java.util.concurrent/TimeUnit): com.google.firebase.functions/HttpsCallableReference // com.google.firebase.functions/HttpsCallableReference.withTimeout|withTimeout(kotlin.Long;java.util.concurrent.TimeUnit){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.functions/HttpsCallableReference.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRHTTPSCallable // com.google.firebase.functions/HttpsCallableReference.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.functions/HttpsCallableReference.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallable // com.google.firebase.functions/HttpsCallableReference.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.functions/HttpsCallableResult { // com.google.firebase.functions/HttpsCallableResult|null[0]
     final val data // com.google.firebase.functions/HttpsCallableResult.data|{}data[0]
         final fun <get-data>(): kotlin/Any? // com.google.firebase.functions/HttpsCallableResult.data.<get-data>|<get-data>(){}[0]
-    final val js // com.google.firebase.functions/HttpsCallableResult.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallableResult // com.google.firebase.functions/HttpsCallableResult.js.<get-js>|<get-js>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.functions/HttpsCallableResult.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.google.firebase.functions/HttpsCallableResult.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.functions/HttpsCallableResult.toString|toString(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.functions/HttpsCallableResult.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRHTTPSCallableResult // com.google.firebase.functions/HttpsCallableResult.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.functions/HttpsCallableResult.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallableResult // com.google.firebase.functions/HttpsCallableResult.js.<get-js>|<get-js>(){}[0]
 }
 
 final class dev.gitlive.firebase.functions/FirebaseFunctions { // dev.gitlive.firebase.functions/FirebaseFunctions|null[0]
@@ -169,12 +187,6 @@ final val dev.gitlive.firebase.functions/details // dev.gitlive.firebase.functio
     final fun (com.google.firebase.functions/FirebaseFunctionsException).<get-details>(): kotlin/Any? // dev.gitlive.firebase.functions/details.<get-details>|<get-details>@com.google.firebase.functions.FirebaseFunctionsException(){}[0]
 final val dev.gitlive.firebase.functions/functions // dev.gitlive.firebase.functions/functions|@dev.gitlive.firebase.Firebase{}functions[0]
     final fun (dev.gitlive.firebase/Firebase).<get-functions>(): dev.gitlive.firebase.functions/FirebaseFunctions // dev.gitlive.firebase.functions/functions.<get-functions>|<get-functions>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.FirebaseFunctions{}js[0]
-    final fun (dev.gitlive.firebase.functions/FirebaseFunctions).<get-js>(): dev.gitlive.firebase.functions.externals/Functions // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.FirebaseFunctions(){}[0]
-final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.HttpsCallableReference{}js[0]
-    final fun (dev.gitlive.firebase.functions/HttpsCallableReference).<get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallable // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.HttpsCallableReference(){}[0]
-final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.HttpsCallableResult{}js[0]
-    final fun (dev.gitlive.firebase.functions/HttpsCallableResult).<get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallableResult // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.HttpsCallableResult(){}[0]
 
 final fun (com.google.firebase.functions/FirebaseFunctions).com.google.firebase.functions/getHttpsCallable(kotlin/String, kotlin/Function1<com.google.firebase.functions/HttpsCallableOptions.Builder, kotlin/Unit>): com.google.firebase.functions/HttpsCallableReference // com.google.firebase.functions/getHttpsCallable|getHttpsCallable@com.google.firebase.functions.FirebaseFunctions(kotlin.String;kotlin.Function1<com.google.firebase.functions.HttpsCallableOptions.Builder,kotlin.Unit>){}[0]
 final fun (com.google.firebase.functions/FirebaseFunctions).com.google.firebase.functions/getHttpsCallableFromUrl(java.net/URL, kotlin/Function1<com.google.firebase.functions/HttpsCallableOptions.Builder, kotlin/Unit>): com.google.firebase.functions/HttpsCallableReference // com.google.firebase.functions/getHttpsCallableFromUrl|getHttpsCallableFromUrl@com.google.firebase.functions.FirebaseFunctions(java.net.URL;kotlin.Function1<com.google.firebase.functions.HttpsCallableOptions.Builder,kotlin.Unit>){}[0]
@@ -183,18 +195,48 @@ final fun (com.google.firebase.functions/HttpsCallableReference).com.google.fire
 final fun (com.google.firebase/Firebase).com.google.firebase.functions/functions(com.google.firebase/FirebaseApp): com.google.firebase.functions/FirebaseFunctions // com.google.firebase.functions/functions|functions@com.google.firebase.Firebase(com.google.firebase.FirebaseApp){}[0]
 final fun (com.google.firebase/Firebase).com.google.firebase.functions/functions(com.google.firebase/FirebaseApp, kotlin/String): com.google.firebase.functions/FirebaseFunctions // com.google.firebase.functions/functions|functions@com.google.firebase.Firebase(com.google.firebase.FirebaseApp;kotlin.String){}[0]
 final fun (com.google.firebase/Firebase).com.google.firebase.functions/functions(kotlin/String): com.google.firebase.functions/FirebaseFunctions // com.google.firebase.functions/functions|functions@com.google.firebase.Firebase(kotlin.String){}[0]
-final fun (dev.gitlive.firebase.functions.externals/HttpsCallable).dev.gitlive.firebase.functions.externals/invoke(): kotlin.js/Promise<dev.gitlive.firebase.functions.externals/HttpsCallableResult> // dev.gitlive.firebase.functions.externals/invoke|invoke@dev.gitlive.firebase.functions.externals.HttpsCallable(){}[0]
 final fun (dev.gitlive.firebase.functions/FirebaseFunctions).dev.gitlive.firebase.functions/httpsCallable(kotlin/String, kotlin/Long): dev.gitlive.firebase.functions/HttpsCallableReference // dev.gitlive.firebase.functions/httpsCallable|httpsCallable@dev.gitlive.firebase.functions.FirebaseFunctions(kotlin.String;kotlin.Long){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.functions/functions(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.functions/FirebaseFunctions // dev.gitlive.firebase.functions/functions|functions@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.functions/functions(dev.gitlive.firebase/FirebaseApp, kotlin/String): dev.gitlive.firebase.functions/FirebaseFunctions // dev.gitlive.firebase.functions/functions|functions@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp;kotlin.String){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.functions/functions(kotlin/String): dev.gitlive.firebase.functions/FirebaseFunctions // dev.gitlive.firebase.functions/functions|functions@dev.gitlive.firebase.Firebase(kotlin.String){}[0]
 final fun <#A: kotlin/Any?> (com.google.firebase.functions/HttpsCallableResult).dev.gitlive.firebase.functions/data(kotlinx.serialization/DeserializationStrategy<#A>, kotlin/Function1<dev.gitlive.firebase/DecodeSettings.Builder, kotlin/Unit> = ...): #A // dev.gitlive.firebase.functions/data|data@com.google.firebase.functions.HttpsCallableResult(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Function1<dev.gitlive.firebase.DecodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
-final fun dev.gitlive.firebase.functions.externals/connectFunctionsEmulator(dev.gitlive.firebase.functions.externals/Functions, kotlin/String, kotlin/Int) // dev.gitlive.firebase.functions.externals/connectFunctionsEmulator|connectFunctionsEmulator(dev.gitlive.firebase.functions.externals.Functions;kotlin.String;kotlin.Int){}[0]
-final fun dev.gitlive.firebase.functions.externals/getFunctions(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.functions.externals/Functions // dev.gitlive.firebase.functions.externals/getFunctions|getFunctions(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.functions/HttpsCallableResult).dev.gitlive.firebase.functions/data(): #A // dev.gitlive.firebase.functions/data|data@com.google.firebase.functions.HttpsCallableResult(){0§<kotlin.Any?>}[0]
 final suspend fun (com.google.firebase.functions/HttpsCallableReference).dev.gitlive.firebase.functions/invoke(): com.google.firebase.functions/HttpsCallableResult // dev.gitlive.firebase.functions/invoke|invoke@com.google.firebase.functions.HttpsCallableReference(){}[0]
 final suspend inline fun <#A: kotlin/Any?> (com.google.firebase.functions/HttpsCallableReference).dev.gitlive.firebase.functions/invoke(kotlinx.serialization/SerializationStrategy<#A>, #A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...): com.google.firebase.functions/HttpsCallableResult // dev.gitlive.firebase.functions/invoke|invoke@com.google.firebase.functions.HttpsCallableReference(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
 final suspend inline fun <#A: reified kotlin/Any?> (com.google.firebase.functions/HttpsCallableReference).dev.gitlive.firebase.functions/invoke(#A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...): com.google.firebase.functions/HttpsCallableResult // dev.gitlive.firebase.functions/invoke|invoke@com.google.firebase.functions.HttpsCallableReference(0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.functions/ios // dev.gitlive.firebase.functions/ios|@dev.gitlive.firebase.functions.FirebaseFunctions{}ios[0]
+    final fun (dev.gitlive.firebase.functions/FirebaseFunctions).<get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRFunctions // dev.gitlive.firebase.functions/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.functions.FirebaseFunctions(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.functions/ios // dev.gitlive.firebase.functions/ios|@dev.gitlive.firebase.functions.HttpsCallableReference{}ios[0]
+    final fun (dev.gitlive.firebase.functions/HttpsCallableReference).<get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRHTTPSCallable // dev.gitlive.firebase.functions/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.functions.HttpsCallableReference(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.functions/ios // dev.gitlive.firebase.functions/ios|@dev.gitlive.firebase.functions.HttpsCallableResult{}ios[0]
+    final fun (dev.gitlive.firebase.functions/HttpsCallableResult).<get-ios>(): swiftPMImport.dev.gitlive.firebase.functions/FIRHTTPSCallableResult // dev.gitlive.firebase.functions/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.functions.HttpsCallableResult(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.FirebaseFunctions{}js[0]
+    final fun (dev.gitlive.firebase.functions/FirebaseFunctions).<get-js>(): dev.gitlive.firebase.functions.externals/Functions // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.FirebaseFunctions(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.HttpsCallableReference{}js[0]
+    final fun (dev.gitlive.firebase.functions/HttpsCallableReference).<get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallable // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.HttpsCallableReference(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.functions/js // dev.gitlive.firebase.functions/js|@dev.gitlive.firebase.functions.HttpsCallableResult{}js[0]
+    final fun (dev.gitlive.firebase.functions/HttpsCallableResult).<get-js>(): dev.gitlive.firebase.functions.externals/HttpsCallableResult // dev.gitlive.firebase.functions/js.<get-js>|<get-js>@dev.gitlive.firebase.functions.HttpsCallableResult(){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.functions.externals/HttpsCallable).dev.gitlive.firebase.functions.externals/invoke(): kotlin.js/Promise<dev.gitlive.firebase.functions.externals/HttpsCallableResult> // dev.gitlive.firebase.functions.externals/invoke|invoke@dev.gitlive.firebase.functions.externals.HttpsCallable(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.functions.externals/connectFunctionsEmulator(dev.gitlive.firebase.functions.externals/Functions, kotlin/String, kotlin/Int) // dev.gitlive.firebase.functions.externals/connectFunctionsEmulator|connectFunctionsEmulator(dev.gitlive.firebase.functions.externals.Functions;kotlin.String;kotlin.Int){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.functions.externals/getFunctions(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.functions.externals/Functions // dev.gitlive.firebase.functions.externals/getFunctions|getFunctions(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.functions.externals/Functions // dev.gitlive.firebase.functions.externals/Functions|null[0]

@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -116,23 +117,6 @@ abstract fun interface com.google.firebase.firestore/ListenerRegistration { // c
 abstract interface com.google.firebase.firestore/LocalCacheSettings // com.google.firebase.firestore/LocalCacheSettings|null[0]
 
 abstract interface com.google.firebase.firestore/MemoryGarbageCollectorSettings // com.google.firebase.firestore/MemoryGarbageCollectorSettings|null[0]
-
-abstract interface dev.gitlive.firebase.firestore.externals/CollectionReference : dev.gitlive.firebase.firestore.externals/Query { // dev.gitlive.firebase.firestore.externals/CollectionReference|null[0]
-    abstract val id // dev.gitlive.firebase.firestore.externals/CollectionReference.id|{}id[0]
-        abstract fun <get-id>(): kotlin/String // dev.gitlive.firebase.firestore.externals/CollectionReference.id.<get-id>|<get-id>(){}[0]
-    abstract val parent // dev.gitlive.firebase.firestore.externals/CollectionReference.parent|{}parent[0]
-        abstract fun <get-parent>(): dev.gitlive.firebase.firestore.externals/DocumentReference? // dev.gitlive.firebase.firestore.externals/CollectionReference.parent.<get-parent>|<get-parent>(){}[0]
-    abstract val path // dev.gitlive.firebase.firestore.externals/CollectionReference.path|{}path[0]
-        abstract fun <get-path>(): kotlin/String // dev.gitlive.firebase.firestore.externals/CollectionReference.path.<get-path>|<get-path>(){}[0]
-}
-
-abstract interface dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector : dev.gitlive.firebase.firestore.externals/MemoryGarbageCollector // dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector|null[0]
-
-abstract interface dev.gitlive.firebase.firestore.externals/MemoryLocalCache : dev.gitlive.firebase.firestore.externals/FirestoreLocalCache // dev.gitlive.firebase.firestore.externals/MemoryLocalCache|null[0]
-
-abstract interface dev.gitlive.firebase.firestore.externals/MemoryLruGarbageCollector : dev.gitlive.firebase.firestore.externals/MemoryGarbageCollector // dev.gitlive.firebase.firestore.externals/MemoryLruGarbageCollector|null[0]
-
-abstract interface dev.gitlive.firebase.firestore.externals/PersistentLocalCache : dev.gitlive.firebase.firestore.externals/FirestoreLocalCache // dev.gitlive.firebase.firestore.externals/PersistentLocalCache|null[0]
 
 sealed interface dev.gitlive.firebase.firestore/LocalCacheSettings { // dev.gitlive.firebase.firestore/LocalCacheSettings|null[0]
     final class Memory : dev.gitlive.firebase.firestore/LocalCacheSettings { // dev.gitlive.firebase.firestore/LocalCacheSettings.Memory|null[0]
@@ -1358,8 +1342,6 @@ final class com.google.firebase.firestore/Blob : kotlin/Comparable<com.google.fi
 final class com.google.firebase.firestore/CollectionReference : com.google.firebase.firestore/Query { // com.google.firebase.firestore/CollectionReference|null[0]
     final val id // com.google.firebase.firestore/CollectionReference.id|{}id[0]
         final fun <get-id>(): kotlin/String // com.google.firebase.firestore/CollectionReference.id.<get-id>|<get-id>(){}[0]
-    final val js // com.google.firebase.firestore/CollectionReference.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/CollectionReference // com.google.firebase.firestore/CollectionReference.js.<get-js>|<get-js>(){}[0]
     final val parent // com.google.firebase.firestore/CollectionReference.parent|{}parent[0]
         final fun <get-parent>(): com.google.firebase.firestore/DocumentReference? // com.google.firebase.firestore/CollectionReference.parent.<get-parent>|<get-parent>(){}[0]
     final val path // com.google.firebase.firestore/CollectionReference.path|{}path[0]
@@ -1368,14 +1350,22 @@ final class com.google.firebase.firestore/CollectionReference : com.google.fireb
     final fun add(kotlin/Any): com.google.android.gms.tasks/Task<com.google.firebase.firestore/DocumentReference> // com.google.firebase.firestore/CollectionReference.add|add(kotlin.Any){}[0]
     final fun document(): com.google.firebase.firestore/DocumentReference // com.google.firebase.firestore/CollectionReference.document|document(){}[0]
     final fun document(kotlin/String): com.google.firebase.firestore/DocumentReference // com.google.firebase.firestore/CollectionReference.document|document(kotlin.String){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/CollectionReference.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRCollectionReference // com.google.firebase.firestore/CollectionReference.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/CollectionReference.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/CollectionReference // com.google.firebase.firestore/CollectionReference.js.<get-js>|<get-js>(){}[0]
+
+    // Targets: [js, wasmJs]
     final fun toString(): kotlin/String // com.google.firebase.firestore/CollectionReference.toString|toString(){}[0]
 }
 
 final class com.google.firebase.firestore/DocumentChange { // com.google.firebase.firestore/DocumentChange|null[0]
     final val document // com.google.firebase.firestore/DocumentChange.document|{}document[0]
         final fun <get-document>(): com.google.firebase.firestore/QueryDocumentSnapshot // com.google.firebase.firestore/DocumentChange.document.<get-document>|<get-document>(){}[0]
-    final val js // com.google.firebase.firestore/DocumentChange.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentChange // com.google.firebase.firestore/DocumentChange.js.<get-js>|<get-js>(){}[0]
     final val newIndex // com.google.firebase.firestore/DocumentChange.newIndex|{}newIndex[0]
         final fun <get-newIndex>(): kotlin/Int // com.google.firebase.firestore/DocumentChange.newIndex.<get-newIndex>|<get-newIndex>(){}[0]
     final val oldIndex // com.google.firebase.firestore/DocumentChange.oldIndex|{}oldIndex[0]
@@ -1398,6 +1388,14 @@ final class com.google.firebase.firestore/DocumentChange { // com.google.firebas
         final fun valueOf(kotlin/String): com.google.firebase.firestore/DocumentChange.Type // com.google.firebase.firestore/DocumentChange.Type.valueOf|valueOf#static(kotlin.String){}[0]
         final fun values(): kotlin/Array<com.google.firebase.firestore/DocumentChange.Type> // com.google.firebase.firestore/DocumentChange.Type.values|values#static(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/DocumentChange.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentChange // com.google.firebase.firestore/DocumentChange.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/DocumentChange.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentChange // com.google.firebase.firestore/DocumentChange.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/DocumentReference { // com.google.firebase.firestore/DocumentReference|null[0]
@@ -1405,8 +1403,6 @@ final class com.google.firebase.firestore/DocumentReference { // com.google.fire
         final fun <get-firestore>(): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/DocumentReference.firestore.<get-firestore>|<get-firestore>(){}[0]
     final val id // com.google.firebase.firestore/DocumentReference.id|{}id[0]
         final fun <get-id>(): kotlin/String // com.google.firebase.firestore/DocumentReference.id.<get-id>|<get-id>(){}[0]
-    final val js // com.google.firebase.firestore/DocumentReference.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentReference // com.google.firebase.firestore/DocumentReference.js.<get-js>|<get-js>(){}[0]
     final val parent // com.google.firebase.firestore/DocumentReference.parent|{}parent[0]
         final fun <get-parent>(): com.google.firebase.firestore/CollectionReference // com.google.firebase.firestore/DocumentReference.parent.<get-parent>|<get-parent>(){}[0]
     final val path // com.google.firebase.firestore/DocumentReference.path|{}path[0]
@@ -1431,6 +1427,14 @@ final class com.google.firebase.firestore/DocumentReference { // com.google.fire
     final fun update(com.google.firebase.firestore/FieldPath, kotlin/Any?, kotlin/Array<out kotlin/Any?>...): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.firestore/DocumentReference.update|update(com.google.firebase.firestore.FieldPath;kotlin.Any?;kotlin.Array<out|kotlin.Any?>...){}[0]
     final fun update(kotlin.collections/Map<kotlin/String, kotlin/Any?>): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.firestore/DocumentReference.update|update(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
     final fun update(kotlin/String, kotlin/Any?, kotlin/Array<out kotlin/Any?>...): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.firestore/DocumentReference.update|update(kotlin.String;kotlin.Any?;kotlin.Array<out|kotlin.Any?>...){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/DocumentReference.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentReference // com.google.firebase.firestore/DocumentReference.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/DocumentReference.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentReference // com.google.firebase.firestore/DocumentReference.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/FieldPath { // com.google.firebase.firestore/FieldPath|null[0]
@@ -1481,8 +1485,6 @@ final class com.google.firebase.firestore/Filter { // com.google.firebase.firest
 final class com.google.firebase.firestore/FirebaseFirestore { // com.google.firebase.firestore/FirebaseFirestore|null[0]
     final val app // com.google.firebase.firestore/FirebaseFirestore.app|{}app[0]
         final fun <get-app>(): com.google.firebase/FirebaseApp // com.google.firebase.firestore/FirebaseFirestore.app.<get-app>|<get-app>(){}[0]
-    final val js // com.google.firebase.firestore/FirebaseFirestore.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/Firestore // com.google.firebase.firestore/FirebaseFirestore.js.<get-js>|<get-js>(){}[0]
     final val persistentCacheIndexManager // com.google.firebase.firestore/FirebaseFirestore.persistentCacheIndexManager|{}persistentCacheIndexManager[0]
         final fun <get-persistentCacheIndexManager>(): com.google.firebase.firestore/PersistentCacheIndexManager? // com.google.firebase.firestore/FirebaseFirestore.persistentCacheIndexManager.<get-persistentCacheIndexManager>|<get-persistentCacheIndexManager>(){}[0]
 
@@ -1521,6 +1523,20 @@ final class com.google.firebase.firestore/FirebaseFirestore { // com.google.fire
         final fun getInstance(kotlin/String): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/FirebaseFirestore.Companion.getInstance|getInstance(kotlin.String){}[0]
         final fun setLoggingEnabled(kotlin/Boolean) // com.google.firebase.firestore/FirebaseFirestore.Companion.setLoggingEnabled|setLoggingEnabled(kotlin.Boolean){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/FirebaseFirestore.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRFirestore // com.google.firebase.firestore/FirebaseFirestore.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [apple]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.firestore/FirebaseFirestore.equals|equals(kotlin.Any?){}[0]
+
+    // Targets: [apple]
+    final fun hashCode(): kotlin/Int // com.google.firebase.firestore/FirebaseFirestore.hashCode|hashCode(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/FirebaseFirestore.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/Firestore // com.google.firebase.firestore/FirebaseFirestore.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/FirebaseFirestoreException : com.google.firebase/FirebaseException { // com.google.firebase.firestore/FirebaseFirestoreException|null[0]
@@ -1712,12 +1728,17 @@ final class com.google.firebase.firestore/MemoryLruGcSettings : com.google.fireb
 }
 
 final class com.google.firebase.firestore/PersistentCacheIndexManager { // com.google.firebase.firestore/PersistentCacheIndexManager|null[0]
-    final val js // com.google.firebase.firestore/PersistentCacheIndexManager.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager // com.google.firebase.firestore/PersistentCacheIndexManager.js.<get-js>|<get-js>(){}[0]
-
     final fun deleteAllIndexes() // com.google.firebase.firestore/PersistentCacheIndexManager.deleteAllIndexes|deleteAllIndexes(){}[0]
     final fun disableIndexAutoCreation() // com.google.firebase.firestore/PersistentCacheIndexManager.disableIndexAutoCreation|disableIndexAutoCreation(){}[0]
     final fun enableIndexAutoCreation() // com.google.firebase.firestore/PersistentCacheIndexManager.enableIndexAutoCreation|enableIndexAutoCreation(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/PersistentCacheIndexManager.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRPersistentCacheIndexManager // com.google.firebase.firestore/PersistentCacheIndexManager.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/PersistentCacheIndexManager.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager // com.google.firebase.firestore/PersistentCacheIndexManager.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/PersistentCacheSettings : com.google.firebase.firestore/LocalCacheSettings { // com.google.firebase.firestore/PersistentCacheSettings|null[0]
@@ -1803,8 +1824,6 @@ final class com.google.firebase.firestore/Pipeline { // com.google.firebase.fire
 final class com.google.firebase.firestore/PipelineResult { // com.google.firebase.firestore/PipelineResult|null[0]
     final val createTime // com.google.firebase.firestore/PipelineResult.createTime|{}createTime[0]
         final fun <get-createTime>(): com.google.firebase/Timestamp? // com.google.firebase.firestore/PipelineResult.createTime.<get-createTime>|<get-createTime>(){}[0]
-    final val js // com.google.firebase.firestore/PipelineResult.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/PipelineResult // com.google.firebase.firestore/PipelineResult.js.<get-js>|<get-js>(){}[0]
     final val ref // com.google.firebase.firestore/PipelineResult.ref|{}ref[0]
         final fun <get-ref>(): com.google.firebase.firestore/DocumentReference? // com.google.firebase.firestore/PipelineResult.ref.<get-ref>|<get-ref>(){}[0]
     final val updateTime // com.google.firebase.firestore/PipelineResult.updateTime|{}updateTime[0]
@@ -1814,6 +1833,14 @@ final class com.google.firebase.firestore/PipelineResult { // com.google.firebas
     final fun get(kotlin/String): kotlin/Any? // com.google.firebase.firestore/PipelineResult.get|get(kotlin.String){}[0]
     final fun getData(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // com.google.firebase.firestore/PipelineResult.getData|getData(){}[0]
     final fun getId(): kotlin/String? // com.google.firebase.firestore/PipelineResult.getId|getId(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/PipelineResult.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/__FIRPipelineResultBridge // com.google.firebase.firestore/PipelineResult.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/PipelineResult.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/PipelineResult // com.google.firebase.firestore/PipelineResult.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/PipelineSource { // com.google.firebase.firestore/PipelineSource|null[0]
@@ -1839,6 +1866,10 @@ final class com.google.firebase.firestore/PipelineSource { // com.google.firebas
 final class com.google.firebase.firestore/QueryDocumentSnapshot : com.google.firebase.firestore/DocumentSnapshot { // com.google.firebase.firestore/QueryDocumentSnapshot|null[0]
     final fun <#A1: kotlin/Any?> toObject(java.lang/Class<#A1>): #A1 // com.google.firebase.firestore/QueryDocumentSnapshot.toObject|toObject(java.lang.Class<0:0>){0§<kotlin.Any?>}[0]
     final fun <#A1: kotlin/Any?> toObject(java.lang/Class<#A1>, com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior): #A1 // com.google.firebase.firestore/QueryDocumentSnapshot.toObject|toObject(java.lang.Class<0:0>;com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior){0§<kotlin.Any?>}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/QueryDocumentSnapshot.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRQueryDocumentSnapshot // com.google.firebase.firestore/QueryDocumentSnapshot.ios.<get-ios>|<get-ios>(){}[0]
 }
 
 final class com.google.firebase.firestore/QuerySnapshot : kotlin.collections/Iterable<com.google.firebase.firestore/QueryDocumentSnapshot> { // com.google.firebase.firestore/QuerySnapshot|null[0]
@@ -1848,8 +1879,6 @@ final class com.google.firebase.firestore/QuerySnapshot : kotlin.collections/Ite
         final fun <get-documents>(): kotlin.collections/List<com.google.firebase.firestore/DocumentSnapshot> // com.google.firebase.firestore/QuerySnapshot.documents.<get-documents>|<get-documents>(){}[0]
     final val isEmpty // com.google.firebase.firestore/QuerySnapshot.isEmpty|{}isEmpty[0]
         final fun <get-isEmpty>(): kotlin/Boolean // com.google.firebase.firestore/QuerySnapshot.isEmpty.<get-isEmpty>|<get-isEmpty>(){}[0]
-    final val js // com.google.firebase.firestore/QuerySnapshot.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/QuerySnapshot // com.google.firebase.firestore/QuerySnapshot.js.<get-js>|<get-js>(){}[0]
     final val metadata // com.google.firebase.firestore/QuerySnapshot.metadata|{}metadata[0]
         final fun <get-metadata>(): com.google.firebase.firestore/SnapshotMetadata // com.google.firebase.firestore/QuerySnapshot.metadata.<get-metadata>|<get-metadata>(){}[0]
     final val query // com.google.firebase.firestore/QuerySnapshot.query|{}query[0]
@@ -1863,6 +1892,14 @@ final class com.google.firebase.firestore/QuerySnapshot : kotlin.collections/Ite
     final fun iterator(): kotlin.collections/Iterator<com.google.firebase.firestore/QueryDocumentSnapshot> // com.google.firebase.firestore/QuerySnapshot.iterator|iterator(){}[0]
     final fun size(): kotlin/Int // com.google.firebase.firestore/QuerySnapshot.size|size(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.firestore/QuerySnapshot.toString|toString(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/QuerySnapshot.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRQuerySnapshot // com.google.firebase.firestore/QuerySnapshot.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/QuerySnapshot.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/QuerySnapshot // com.google.firebase.firestore/QuerySnapshot.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/SetOptions { // com.google.firebase.firestore/SetOptions|null[0]
@@ -1906,19 +1943,22 @@ final class com.google.firebase.firestore/SnapshotListenOptions { // com.google.
 final class com.google.firebase.firestore/SnapshotMetadata { // com.google.firebase.firestore/SnapshotMetadata|null[0]
     final val isFromCache // com.google.firebase.firestore/SnapshotMetadata.isFromCache|{}isFromCache[0]
         final fun <get-isFromCache>(): kotlin/Boolean // com.google.firebase.firestore/SnapshotMetadata.isFromCache.<get-isFromCache>|<get-isFromCache>(){}[0]
-    final val js // com.google.firebase.firestore/SnapshotMetadata.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/SnapshotMetadata // com.google.firebase.firestore/SnapshotMetadata.js.<get-js>|<get-js>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.firestore/SnapshotMetadata.equals|equals(kotlin.Any?){}[0]
     final fun hasPendingWrites(): kotlin/Boolean // com.google.firebase.firestore/SnapshotMetadata.hasPendingWrites|hasPendingWrites(){}[0]
     final fun hashCode(): kotlin/Int // com.google.firebase.firestore/SnapshotMetadata.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.firestore/SnapshotMetadata.toString|toString(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/SnapshotMetadata.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRSnapshotMetadata // com.google.firebase.firestore/SnapshotMetadata.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/SnapshotMetadata.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/SnapshotMetadata // com.google.firebase.firestore/SnapshotMetadata.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/Transaction { // com.google.firebase.firestore/Transaction|null[0]
-    final val js // com.google.firebase.firestore/Transaction.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/Transaction // com.google.firebase.firestore/Transaction.js.<get-js>|<get-js>(){}[0]
-
     final fun delete(com.google.firebase.firestore/DocumentReference): com.google.firebase.firestore/Transaction // com.google.firebase.firestore/Transaction.delete|delete(com.google.firebase.firestore.DocumentReference){}[0]
     final fun get(com.google.firebase.firestore/DocumentReference): com.google.firebase.firestore/DocumentSnapshot // com.google.firebase.firestore/Transaction.get|get(com.google.firebase.firestore.DocumentReference){}[0]
     final fun set(com.google.firebase.firestore/DocumentReference, kotlin/Any): com.google.firebase.firestore/Transaction // com.google.firebase.firestore/Transaction.set|set(com.google.firebase.firestore.DocumentReference;kotlin.Any){}[0]
@@ -1930,6 +1970,14 @@ final class com.google.firebase.firestore/Transaction { // com.google.firebase.f
     abstract fun interface <#A1: kotlin/Any?> Function { // com.google.firebase.firestore/Transaction.Function|null[0]
         abstract fun apply(com.google.firebase.firestore/Transaction): #A1 // com.google.firebase.firestore/Transaction.Function.apply|apply(com.google.firebase.firestore.Transaction){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/Transaction.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRTransaction // com.google.firebase.firestore/Transaction.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/Transaction.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/Transaction // com.google.firebase.firestore/Transaction.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.firestore/TransactionOptions { // com.google.firebase.firestore/TransactionOptions|null[0]
@@ -1952,9 +2000,6 @@ final class com.google.firebase.firestore/VectorValue { // com.google.firebase.f
 }
 
 final class com.google.firebase.firestore/WriteBatch { // com.google.firebase.firestore/WriteBatch|null[0]
-    final val js // com.google.firebase.firestore/WriteBatch.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/WriteBatch // com.google.firebase.firestore/WriteBatch.js.<get-js>|<get-js>(){}[0]
-
     final fun commit(): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.firestore/WriteBatch.commit|commit(){}[0]
     final fun delete(com.google.firebase.firestore/DocumentReference): com.google.firebase.firestore/WriteBatch // com.google.firebase.firestore/WriteBatch.delete|delete(com.google.firebase.firestore.DocumentReference){}[0]
     final fun set(com.google.firebase.firestore/DocumentReference, kotlin/Any): com.google.firebase.firestore/WriteBatch // com.google.firebase.firestore/WriteBatch.set|set(com.google.firebase.firestore.DocumentReference;kotlin.Any){}[0]
@@ -1966,29 +2011,17 @@ final class com.google.firebase.firestore/WriteBatch { // com.google.firebase.fi
     abstract fun interface Function { // com.google.firebase.firestore/WriteBatch.Function|null[0]
         abstract fun apply(com.google.firebase.firestore/WriteBatch) // com.google.firebase.firestore/WriteBatch.Function.apply|apply(com.google.firebase.firestore.WriteBatch){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.firestore/WriteBatch.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRWriteBatch // com.google.firebase.firestore/WriteBatch.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.firestore/WriteBatch.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.firestore.externals/WriteBatch // com.google.firebase.firestore/WriteBatch.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firestore.v1/Value // com.google.firestore.v1/Value|null[0]
-
-final class dev.gitlive.firebase.firestore.externals/AliasedExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/AliasedExpression|null[0]
-    constructor <init>(dev.gitlive.firebase.firestore.externals/Expression, kotlin/String, kotlin/String?) // dev.gitlive.firebase.firestore.externals/AliasedExpression.<init>|<init>(dev.gitlive.firebase.firestore.externals.Expression;kotlin.String;kotlin.String?){}[0]
-}
-
-final class dev.gitlive.firebase.firestore.externals/BooleanExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/BooleanExpression|null[0]
-    constructor <init>() // dev.gitlive.firebase.firestore.externals/BooleanExpression.<init>|<init>(){}[0]
-}
-
-final class dev.gitlive.firebase.firestore.externals/Field : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/Field|null[0]
-    constructor <init>() // dev.gitlive.firebase.firestore.externals/Field.<init>|<init>(){}[0]
-}
-
-final class dev.gitlive.firebase.firestore.externals/FunctionExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/FunctionExpression|null[0]
-    // Targets: [js]
-    constructor <init>(kotlin/String, kotlin/Array<dev.gitlive.firebase.firestore.externals/Expression>) // dev.gitlive.firebase.firestore.externals/FunctionExpression.<init>|<init>(kotlin.String;kotlin.Array<dev.gitlive.firebase.firestore.externals.Expression>){}[0]
-
-    // Targets: [wasmJs]
-    constructor <init>(kotlin/String, kotlin.js/JsArray<dev.gitlive.firebase.firestore.externals/Expression>) // dev.gitlive.firebase.firestore.externals/FunctionExpression.<init>|<init>(kotlin.String;kotlin.js.JsArray<dev.gitlive.firebase.firestore.externals.Expression>){}[0]
-}
 
 final class dev.gitlive.firebase.firestore/CollectionReference : dev.gitlive.firebase.firestore/Query { // dev.gitlive.firebase.firestore/CollectionReference|null[0]
     final val compat // dev.gitlive.firebase.firestore/CollectionReference.compat|{}compat[0]
@@ -2284,8 +2317,6 @@ final class dev.gitlive.firebase.firestore/FirebaseFirestore { // dev.gitlive.fi
 }
 
 final class dev.gitlive.firebase.firestore/FirebaseFirestoreSettings { // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings|null[0]
-    constructor <init>(kotlin/Boolean, kotlin/String, dev.gitlive.firebase.firestore/LocalCacheSettings) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.<init>|<init>(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings){}[0]
-
     final val cacheSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.cacheSettings|{}cacheSettings[0]
         final fun <get-cacheSettings>(): dev.gitlive.firebase.firestore/LocalCacheSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.cacheSettings.<get-cacheSettings>|<get-cacheSettings>(){}[0]
     final val host // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.host|{}host[0]
@@ -2296,7 +2327,6 @@ final class dev.gitlive.firebase.firestore/FirebaseFirestoreSettings { // dev.gi
     final fun component1(): kotlin/Boolean // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.component1|component1(){}[0]
     final fun component2(): kotlin/String // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.component2|component2(){}[0]
     final fun component3(): dev.gitlive.firebase.firestore/LocalCacheSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.component3|component3(){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin/String = ..., dev.gitlive.firebase.firestore/LocalCacheSettings = ...): dev.gitlive.firebase.firestore/FirebaseFirestoreSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.copy|copy(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.toString|toString(){}[0]
@@ -2316,12 +2346,43 @@ final class dev.gitlive.firebase.firestore/FirebaseFirestoreSettings { // dev.gi
             final fun <set-sslEnabled>(kotlin/Boolean) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.sslEnabled.<set-sslEnabled>|<set-sslEnabled>(kotlin.Boolean){}[0]
 
         final fun build(): dev.gitlive.firebase.firestore/FirebaseFirestoreSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.build|build(){}[0]
+
+        // Targets: [apple]
+        constructor <init>(kotlin/Boolean, kotlin/String, dev.gitlive.firebase.firestore/LocalCacheSettings, platform.darwin/NSObject?) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.<init>|<init>(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings;platform.darwin.NSObject?){}[0]
+
+        // Targets: [apple]
+        final var dispatchQueue // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.dispatchQueue|{}dispatchQueue[0]
+            final fun <get-dispatchQueue>(): platform.darwin/NSObject? // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.dispatchQueue.<get-dispatchQueue>|<get-dispatchQueue>(){}[0]
+            final fun <set-dispatchQueue>(platform.darwin/NSObject?) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder.dispatchQueue.<set-dispatchQueue>|<set-dispatchQueue>(platform.darwin.NSObject?){}[0]
     }
 
     final object Companion { // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Companion|null[0]
         final val CACHE_SIZE_UNLIMITED // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Companion.CACHE_SIZE_UNLIMITED|{}CACHE_SIZE_UNLIMITED[0]
             final fun <get-CACHE_SIZE_UNLIMITED>(): kotlin/Long // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Companion.CACHE_SIZE_UNLIMITED.<get-CACHE_SIZE_UNLIMITED>|<get-CACHE_SIZE_UNLIMITED>(){}[0]
     }
+
+    // Targets: [apple]
+    constructor <init>(kotlin/Boolean, kotlin/String, dev.gitlive.firebase.firestore/LocalCacheSettings, platform.darwin/NSObject?) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.<init>|<init>(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings;platform.darwin.NSObject?){}[0]
+
+    // Targets: [apple]
+    final val dispatchQueue // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.dispatchQueue|{}dispatchQueue[0]
+        final fun <get-dispatchQueue>(): platform.darwin/NSObject? // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.dispatchQueue.<get-dispatchQueue>|<get-dispatchQueue>(){}[0]
+
+    // Targets: [apple]
+    final val ios // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRFirestoreSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [apple]
+    final fun component4(): platform.darwin/NSObject? // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.component4|component4(){}[0]
+
+    // Targets: [apple]
+    final fun copy(kotlin/Boolean = ..., kotlin/String = ..., dev.gitlive.firebase.firestore/LocalCacheSettings = ..., platform.darwin/NSObject? = ...): dev.gitlive.firebase.firestore/FirebaseFirestoreSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.copy|copy(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings;platform.darwin.NSObject?){}[0]
+
+    // Targets: [js, wasmJs]
+    constructor <init>(kotlin/Boolean, kotlin/String, dev.gitlive.firebase.firestore/LocalCacheSettings) // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.<init>|<init>(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings){}[0]
+
+    // Targets: [js, wasmJs]
+    final fun copy(kotlin/Boolean = ..., kotlin/String = ..., dev.gitlive.firebase.firestore/LocalCacheSettings = ...): dev.gitlive.firebase.firestore/FirebaseFirestoreSettings // dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.copy|copy(kotlin.Boolean;kotlin.String;dev.gitlive.firebase.firestore.LocalCacheSettings){}[0]
 }
 
 final class dev.gitlive.firebase.firestore/GeoPoint { // dev.gitlive.firebase.firestore/GeoPoint|null[0]
@@ -2488,8 +2549,6 @@ open class com.google.firebase.firestore/DocumentSnapshot { // com.google.fireba
         final fun <get-metadata>(): com.google.firebase.firestore/SnapshotMetadata // com.google.firebase.firestore/DocumentSnapshot.metadata.<get-metadata>|<get-metadata>(){}[0]
     final val reference // com.google.firebase.firestore/DocumentSnapshot.reference|{}reference[0]
         final fun <get-reference>(): com.google.firebase.firestore/DocumentReference // com.google.firebase.firestore/DocumentSnapshot.reference.<get-reference>|<get-reference>(){}[0]
-    open val js // com.google.firebase.firestore/DocumentSnapshot.js|{}js[0]
-        open fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentSnapshot // com.google.firebase.firestore/DocumentSnapshot.js.<get-js>|<get-js>(){}[0]
 
     final fun <#A1: kotlin/Any?> get(com.google.firebase.firestore/FieldPath, java.lang/Class<#A1>): #A1? // com.google.firebase.firestore/DocumentSnapshot.get|get(com.google.firebase.firestore.FieldPath;java.lang.Class<0:0>){0§<kotlin.Any?>}[0]
     final fun <#A1: kotlin/Any?> get(com.google.firebase.firestore/FieldPath, java.lang/Class<#A1>, com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior): #A1? // com.google.firebase.firestore/DocumentSnapshot.get|get(com.google.firebase.firestore.FieldPath;java.lang.Class<0:0>;com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior){0§<kotlin.Any?>}[0]
@@ -2532,13 +2591,19 @@ open class com.google.firebase.firestore/DocumentSnapshot { // com.google.fireba
         final fun valueOf(kotlin/String): com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior // com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior.valueOf|valueOf#static(kotlin.String){}[0]
         final fun values(): kotlin/Array<com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior> // com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior.values|values#static(){}[0]
     }
+
+    // Targets: [apple]
+    open val ios // com.google.firebase.firestore/DocumentSnapshot.ios|{}ios[0]
+        open fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentSnapshot // com.google.firebase.firestore/DocumentSnapshot.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    open val js // com.google.firebase.firestore/DocumentSnapshot.js|{}js[0]
+        open fun <get-js>(): dev.gitlive.firebase.firestore.externals/DocumentSnapshot // com.google.firebase.firestore/DocumentSnapshot.js.<get-js>|<get-js>(){}[0]
 }
 
 open class com.google.firebase.firestore/Query { // com.google.firebase.firestore/Query|null[0]
     final val firestore // com.google.firebase.firestore/Query.firestore|{}firestore[0]
         final fun <get-firestore>(): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/Query.firestore.<get-firestore>|<get-firestore>(){}[0]
-    open val js // com.google.firebase.firestore/Query.js|{}js[0]
-        open fun <get-js>(): dev.gitlive.firebase.firestore.externals/Query // com.google.firebase.firestore/Query.js.<get-js>|<get-js>(){}[0]
 
     final fun addSnapshotListener(android.app/Activity, com.google.firebase.firestore/EventListener<com.google.firebase.firestore/QuerySnapshot>): com.google.firebase.firestore/ListenerRegistration // com.google.firebase.firestore/Query.addSnapshotListener|addSnapshotListener(android.app.Activity;com.google.firebase.firestore.EventListener<com.google.firebase.firestore.QuerySnapshot>){}[0]
     final fun addSnapshotListener(android.app/Activity, com.google.firebase.firestore/MetadataChanges, com.google.firebase.firestore/EventListener<com.google.firebase.firestore/QuerySnapshot>): com.google.firebase.firestore/ListenerRegistration // com.google.firebase.firestore/Query.addSnapshotListener|addSnapshotListener(android.app.Activity;com.google.firebase.firestore.MetadataChanges;com.google.firebase.firestore.EventListener<com.google.firebase.firestore.QuerySnapshot>){}[0]
@@ -2599,6 +2664,17 @@ open class com.google.firebase.firestore/Query { // com.google.firebase.firestor
         final fun valueOf(kotlin/String): com.google.firebase.firestore/Query.Direction // com.google.firebase.firestore/Query.Direction.valueOf|valueOf#static(kotlin.String){}[0]
         final fun values(): kotlin/Array<com.google.firebase.firestore/Query.Direction> // com.google.firebase.firestore/Query.Direction.values|values#static(){}[0]
     }
+
+    // Targets: [apple]
+    open val ios // com.google.firebase.firestore/Query.ios|{}ios[0]
+        open fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRQuery // com.google.firebase.firestore/Query.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [apple]
+    open fun toString(): kotlin/String // com.google.firebase.firestore/Query.toString|toString(){}[0]
+
+    // Targets: [js, wasmJs]
+    open val js // com.google.firebase.firestore/Query.js|{}js[0]
+        open fun <get-js>(): dev.gitlive.firebase.firestore.externals/Query // com.google.firebase.firestore/Query.js.<get-js>|<get-js>(){}[0]
 }
 
 open class dev.gitlive.firebase.firestore/Query { // dev.gitlive.firebase.firestore/Query|null[0]
@@ -2814,28 +2890,6 @@ final val com.google.firebase.firestore/firestoreFormat // com.google.firebase.f
     final fun <get-firestoreFormat>(): com.google.firebase.serialization/FirebaseFormat.Firestore // com.google.firebase.firestore/firestoreFormat.<get-firestoreFormat>|<get-firestoreFormat>(){}[0]
 final val dev.gitlive.firebase.firestore/firestore // dev.gitlive.firebase.firestore/firestore|@dev.gitlive.firebase.Firebase{}firestore[0]
     final fun (dev.gitlive.firebase/Firebase).<get-firestore>(): dev.gitlive.firebase.firestore/FirebaseFirestore // dev.gitlive.firebase.firestore/firestore.<get-firestore>|<get-firestore>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.CollectionReference{}js[0]
-    final fun (dev.gitlive.firebase.firestore/CollectionReference).<get-js>(): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.CollectionReference(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentChange{}js[0]
-    final fun (dev.gitlive.firebase.firestore/DocumentChange).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentChange // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentChange(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentReference{}js[0]
-    final fun (dev.gitlive.firebase.firestore/DocumentReference).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentReference(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentSnapshot{}js[0]
-    final fun (dev.gitlive.firebase.firestore/DocumentSnapshot).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentSnapshot // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentSnapshot(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.FieldPath{}js[0]
-    final fun (dev.gitlive.firebase.firestore/FieldPath).<get-js>(): dev.gitlive.firebase.firestore.externals/FieldPath // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.FieldPath(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.FirebaseFirestore{}js[0]
-    final fun (dev.gitlive.firebase.firestore/FirebaseFirestore).<get-js>(): dev.gitlive.firebase.firestore.externals/Firestore // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.FirebaseFirestore(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.QuerySnapshot{}js[0]
-    final fun (dev.gitlive.firebase.firestore/QuerySnapshot).<get-js>(): dev.gitlive.firebase.firestore.externals/QuerySnapshot // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.QuerySnapshot(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.Query{}js[0]
-    final fun (dev.gitlive.firebase.firestore/Query).<get-js>(): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.Query(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.SnapshotMetadata{}js[0]
-    final fun (dev.gitlive.firebase.firestore/SnapshotMetadata).<get-js>(): dev.gitlive.firebase.firestore.externals/SnapshotMetadata // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.SnapshotMetadata(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.Transaction{}js[0]
-    final fun (dev.gitlive.firebase.firestore/Transaction).<get-js>(): dev.gitlive.firebase.firestore.externals/Transaction // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.Transaction(){}[0]
-final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.WriteBatch{}js[0]
-    final fun (dev.gitlive.firebase.firestore/WriteBatch).<get-js>(): dev.gitlive.firebase.firestore.externals/WriteBatch // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.WriteBatch(){}[0]
 
 final fun (com.google.firebase.firestore/DocumentReference).com.google.firebase.firestore/snapshots(com.google.firebase.firestore/MetadataChanges = ...): kotlinx.coroutines.flow/Flow<com.google.firebase.firestore/DocumentSnapshot> // com.google.firebase.firestore/snapshots|snapshots@com.google.firebase.firestore.DocumentReference(com.google.firebase.firestore.MetadataChanges){}[0]
 final fun (com.google.firebase.firestore/DocumentReference).com.google.firebase.serialization/updateData(kotlin.collections/Map<kotlin/String, kotlin/Any?>): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.serialization/updateData|updateData@com.google.firebase.firestore.DocumentReference(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
@@ -2846,23 +2900,16 @@ final fun (com.google.firebase.firestore/WriteBatch).com.google.firebase.seriali
 final fun (com.google.firebase/Firebase).com.google.firebase.firestore/firestore(com.google.firebase/FirebaseApp): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/firestore|firestore@com.google.firebase.Firebase(com.google.firebase.FirebaseApp){}[0]
 final fun (com.google.firebase/Firebase).com.google.firebase.firestore/firestore(com.google.firebase/FirebaseApp, kotlin/String): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/firestore|firestore@com.google.firebase.Firebase(com.google.firebase.FirebaseApp;kotlin.String){}[0]
 final fun (com.google.firebase/Firebase).com.google.firebase.firestore/firestore(kotlin/String): com.google.firebase.firestore/FirebaseFirestore // com.google.firebase.firestore/firestore|firestore@com.google.firebase.Firebase(kotlin.String){}[0]
-final fun (dev.gitlive.firebase.firestore/CollectionReference.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/CollectionReference): dev.gitlive.firebase.firestore/CollectionReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.CollectionReference.Companion(dev.gitlive.firebase.firestore.externals.CollectionReference){}[0]
-final fun (dev.gitlive.firebase.firestore/DocumentReference.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/DocumentReference): dev.gitlive.firebase.firestore/DocumentReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentReference.Companion(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
-final fun (dev.gitlive.firebase.firestore/DocumentSnapshot.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore/DocumentSnapshot // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentSnapshot.Companion(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
-final fun (dev.gitlive.firebase.firestore/FirebaseFirestore.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore/FirebaseFirestore // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.FirebaseFirestore.Companion(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(dev.gitlive.firebase.firestore/FieldPath, kotlin.collections/List<kotlin/Any>? = ..., kotlin.collections/List<kotlin/Any>? = ...): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(dev.gitlive.firebase.firestore.FieldPath;kotlin.collections.List<kotlin.Any>?;kotlin.collections.List<kotlin.Any>?){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(dev.gitlive.firebase.firestore/FieldPath, kotlin/Any? = ..., kotlin/Any? = ..., kotlin/Any? = ...): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(dev.gitlive.firebase.firestore.FieldPath;kotlin.Any?;kotlin.Any?;kotlin.Any?){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(dev.gitlive.firebase.firestore/FieldPath, kotlin/Any?): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(dev.gitlive.firebase.firestore.FieldPath;kotlin.Any?){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(kotlin/String, kotlin.collections/List<kotlin/Any>? = ..., kotlin.collections/List<kotlin/Any>? = ...): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(kotlin.String;kotlin.collections.List<kotlin.Any>?;kotlin.collections.List<kotlin.Any>?){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(kotlin/String, kotlin/Any? = ..., kotlin/Any? = ..., kotlin/Any? = ...): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(kotlin.String;kotlin.Any?;kotlin.Any?;kotlin.Any?){}[0]
 final fun (dev.gitlive.firebase.firestore/Query).dev.gitlive.firebase.firestore/where(kotlin/String, kotlin/Any?): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/where|where@dev.gitlive.firebase.firestore.Query(kotlin.String;kotlin.Any?){}[0]
-final fun (dev.gitlive.firebase.firestore/Query.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Query): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Query.Companion(dev.gitlive.firebase.firestore.externals.Query){}[0]
 final fun (dev.gitlive.firebase.firestore/Timestamp).dev.gitlive.firebase.firestore/toDuration(): kotlin.time/Duration // dev.gitlive.firebase.firestore/toDuration|toDuration@dev.gitlive.firebase.firestore.Timestamp(){}[0]
 final fun (dev.gitlive.firebase.firestore/Timestamp).dev.gitlive.firebase.firestore/toMilliseconds(): kotlin/Double // dev.gitlive.firebase.firestore/toMilliseconds|toMilliseconds@dev.gitlive.firebase.firestore.Timestamp(){}[0]
 final fun (dev.gitlive.firebase.firestore/Timestamp.Companion).dev.gitlive.firebase.firestore/fromDuration(kotlin.time/Duration): dev.gitlive.firebase.firestore/Timestamp // dev.gitlive.firebase.firestore/fromDuration|fromDuration@dev.gitlive.firebase.firestore.Timestamp.Companion(kotlin.time.Duration){}[0]
 final fun (dev.gitlive.firebase.firestore/Timestamp.Companion).dev.gitlive.firebase.firestore/fromMilliseconds(kotlin/Double): dev.gitlive.firebase.firestore/Timestamp // dev.gitlive.firebase.firestore/fromMilliseconds|fromMilliseconds@dev.gitlive.firebase.firestore.Timestamp.Companion(kotlin.Double){}[0]
-final fun (dev.gitlive.firebase.firestore/Transaction.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Transaction): dev.gitlive.firebase.firestore/Transaction // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Transaction.Companion(dev.gitlive.firebase.firestore.externals.Transaction){}[0]
-final fun (dev.gitlive.firebase.firestore/WriteBatch.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/WriteBatch): dev.gitlive.firebase.firestore/WriteBatch // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.WriteBatch.Companion(dev.gitlive.firebase.firestore.externals.WriteBatch){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.firestore/firestore(dev.gitlive.firebase/FirebaseApp, kotlin/String? = ...): dev.gitlive.firebase.firestore/FirebaseFirestore // dev.gitlive.firebase.firestore/firestore|firestore@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp;kotlin.String?){}[0]
 final fun com.google.firebase.firestore.pipeline.evaluation/convertUnit(kotlin/String): java.time.temporal/ChronoUnit // com.google.firebase.firestore.pipeline.evaluation/convertUnit|convertUnit(kotlin.String){}[0]
 final fun com.google.firebase.firestore.pipeline.evaluation/isMicrosecondsInTimestampBounds(kotlin/Long): kotlin/Boolean // com.google.firebase.firestore.pipeline.evaluation/isMicrosecondsInTimestampBounds|isMicrosecondsInTimestampBounds(kotlin.Long){}[0]
@@ -2874,55 +2921,6 @@ final fun com.google.firebase.firestore/memoryCacheSettings(kotlin/Function1<com
 final fun com.google.firebase.firestore/memoryEagerGcSettings(kotlin/Function1<com.google.firebase.firestore/MemoryEagerGcSettings.Builder, kotlin/Unit>): com.google.firebase.firestore/MemoryEagerGcSettings // com.google.firebase.firestore/memoryEagerGcSettings|memoryEagerGcSettings(kotlin.Function1<com.google.firebase.firestore.MemoryEagerGcSettings.Builder,kotlin.Unit>){}[0]
 final fun com.google.firebase.firestore/memoryLruGcSettings(kotlin/Function1<com.google.firebase.firestore/MemoryLruGcSettings.Builder, kotlin/Unit>): com.google.firebase.firestore/MemoryLruGcSettings // com.google.firebase.firestore/memoryLruGcSettings|memoryLruGcSettings(kotlin.Function1<com.google.firebase.firestore.MemoryLruGcSettings.Builder,kotlin.Unit>){}[0]
 final fun com.google.firebase.firestore/persistentCacheSettings(kotlin/Function1<com.google.firebase.firestore/PersistentCacheSettings.Builder, kotlin/Unit>): com.google.firebase.firestore/PersistentCacheSettings // com.google.firebase.firestore/persistentCacheSettings|persistentCacheSettings(kotlin.Function1<com.google.firebase.firestore.PersistentCacheSettings.Builder,kotlin.Unit>){}[0]
-final fun dev.gitlive.firebase.firestore.externals/and(kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/and|and(kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
-final fun dev.gitlive.firebase.firestore.externals/average(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/average|average(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
-final fun dev.gitlive.firebase.firestore.externals/average(kotlin/String): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/average|average(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/collection(dev.gitlive.firebase.firestore.externals/DocumentReference, kotlin/String): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore.externals/collection|collection(dev.gitlive.firebase.firestore.externals.DocumentReference;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/collection(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore.externals/collection|collection(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/collectionGroup(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore.externals/collectionGroup|collectionGroup(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/count(): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/count|count(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/deleteAllPersistentCacheIndexes(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/deleteAllPersistentCacheIndexes|deleteAllPersistentCacheIndexes(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
-final fun dev.gitlive.firebase.firestore.externals/deleteField(): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/deleteField|deleteField(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/disablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/disablePersistentCacheIndexAutoCreation|disablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
-final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/CollectionReference): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.CollectionReference){}[0]
-final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/CollectionReference, kotlin/String): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.CollectionReference;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/documentId(): dev.gitlive.firebase.firestore.externals/FieldPath // dev.gitlive.firebase.firestore.externals/documentId|documentId(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/enablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/enablePersistentCacheIndexAutoCreation|enablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
-final fun dev.gitlive.firebase.firestore.externals/endAt(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/endAt|endAt(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
-final fun dev.gitlive.firebase.firestore.externals/endBefore(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/endBefore|endBefore(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
-final fun dev.gitlive.firebase.firestore.externals/execute(dev.gitlive.firebase.firestore.externals/Pipeline): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/PipelineSnapshot> // dev.gitlive.firebase.firestore.externals/execute|execute(dev.gitlive.firebase.firestore.externals.Pipeline){}[0]
-final fun dev.gitlive.firebase.firestore.externals/field(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/Field // dev.gitlive.firebase.firestore.externals/field|field(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
-final fun dev.gitlive.firebase.firestore.externals/field(kotlin/String): dev.gitlive.firebase.firestore.externals/Field // dev.gitlive.firebase.firestore.externals/field|field(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getCountFromServer(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/AggregateQuerySnapshot> // dev.gitlive.firebase.firestore.externals/getCountFromServer|getCountFromServer(dev.gitlive.firebase.firestore.externals.Query){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getDocFromCache(dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/DocumentSnapshot> // dev.gitlive.firebase.firestore.externals/getDocFromCache|getDocFromCache(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getDocFromServer(dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/DocumentSnapshot> // dev.gitlive.firebase.firestore.externals/getDocFromServer|getDocFromServer(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getDocs(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocs|getDocs(dev.gitlive.firebase.firestore.externals.Query){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getDocsFromCache(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocsFromCache|getDocsFromCache(dev.gitlive.firebase.firestore.externals.Query){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getDocsFromServer(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocsFromServer|getDocsFromServer(dev.gitlive.firebase.firestore.externals.Query){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getFirestore(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.firestore.externals/Firestore // dev.gitlive.firebase.firestore.externals/getFirestore|getFirestore(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
-final fun dev.gitlive.firebase.firestore.externals/getPersistentCacheIndexManager(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager? // dev.gitlive.firebase.firestore.externals/getPersistentCacheIndexManager|getPersistentCacheIndexManager(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
-final fun dev.gitlive.firebase.firestore.externals/increment(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/increment|increment(kotlin.Double){}[0]
-final fun dev.gitlive.firebase.firestore.externals/increment(kotlin/Int): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/increment|increment(kotlin.Int){}[0]
-final fun dev.gitlive.firebase.firestore.externals/maximum(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/maximum|maximum(kotlin.Double){}[0]
-final fun dev.gitlive.firebase.firestore.externals/memoryEagerGarbageCollector(): dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector // dev.gitlive.firebase.firestore.externals/memoryEagerGarbageCollector|memoryEagerGarbageCollector(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/minimum(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/minimum|minimum(kotlin.Double){}[0]
-final fun dev.gitlive.firebase.firestore.externals/namedQuery(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/Query?> // dev.gitlive.firebase.firestore.externals/namedQuery|namedQuery(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/onSnapshotsInSync(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/Function0<kotlin/Unit>): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.firestore.externals/onSnapshotsInSync|onSnapshotsInSync(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.Function0<kotlin.Unit>){}[0]
-final fun dev.gitlive.firebase.firestore.externals/or(kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/or|or(kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
-final fun dev.gitlive.firebase.firestore.externals/persistentMultipleTabManager(): dev.gitlive.firebase.firestore.externals/PersistentTabManager // dev.gitlive.firebase.firestore.externals/persistentMultipleTabManager|persistentMultipleTabManager(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/query(dev.gitlive.firebase.firestore.externals/Query, kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore.externals/query|query(dev.gitlive.firebase.firestore.externals.Query;kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
-final fun dev.gitlive.firebase.firestore.externals/queryEqual(dev.gitlive.firebase.firestore.externals/Query, dev.gitlive.firebase.firestore.externals/Query): kotlin/Boolean // dev.gitlive.firebase.firestore.externals/queryEqual|queryEqual(dev.gitlive.firebase.firestore.externals.Query;dev.gitlive.firebase.firestore.externals.Query){}[0]
-final fun dev.gitlive.firebase.firestore.externals/refEqual(dev.gitlive.firebase.firestore.externals/DocumentReference, dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin/Boolean // dev.gitlive.firebase.firestore.externals/refEqual|refEqual(dev.gitlive.firebase.firestore.externals.DocumentReference;dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
-final fun dev.gitlive.firebase.firestore.externals/serverTimestamp(): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/serverTimestamp|serverTimestamp(){}[0]
-final fun dev.gitlive.firebase.firestore.externals/setLogLevel(kotlin/String) // dev.gitlive.firebase.firestore.externals/setLogLevel|setLogLevel(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/startAfter(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/startAfter|startAfter(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
-final fun dev.gitlive.firebase.firestore.externals/startAt(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/startAt|startAt(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
-final fun dev.gitlive.firebase.firestore.externals/subcollection(kotlin/String): dev.gitlive.firebase.firestore.externals/Pipeline // dev.gitlive.firebase.firestore.externals/subcollection|subcollection(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/sum(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/sum|sum(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
-final fun dev.gitlive.firebase.firestore.externals/sum(kotlin/String): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/sum|sum(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/variable(kotlin/String): dev.gitlive.firebase.firestore.externals/Expression // dev.gitlive.firebase.firestore.externals/variable|variable(kotlin.String){}[0]
-final fun dev.gitlive.firebase.firestore.externals/writeBatch(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore.externals/WriteBatch // dev.gitlive.firebase.firestore.externals/writeBatch|writeBatch(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
 final fun dev.gitlive.firebase.firestore/firestoreSettings(dev.gitlive.firebase.firestore/FirebaseFirestoreSettings? = ..., kotlin/Function1<dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder, kotlin/Unit>): dev.gitlive.firebase.firestore/FirebaseFirestoreSettings // dev.gitlive.firebase.firestore/firestoreSettings|firestoreSettings(dev.gitlive.firebase.firestore.FirebaseFirestoreSettings?;kotlin.Function1<dev.gitlive.firebase.firestore.FirebaseFirestoreSettings.Builder,kotlin.Unit>){}[0]
 final fun dev.gitlive.firebase.firestore/isSpecialValue(kotlin/Any): kotlin/Boolean // dev.gitlive.firebase.firestore/isSpecialValue|isSpecialValue(kotlin.Any){}[0]
 final fun dev.gitlive.firebase.firestore/memoryCacheSettings(kotlin/Function1<dev.gitlive.firebase.firestore/LocalCacheSettings.Memory.Builder, kotlin/Unit>): dev.gitlive.firebase.firestore/LocalCacheSettings.Memory // dev.gitlive.firebase.firestore/memoryCacheSettings|memoryCacheSettings(kotlin.Function1<dev.gitlive.firebase.firestore.LocalCacheSettings.Memory.Builder,kotlin.Unit>){}[0]
@@ -2962,6 +2960,340 @@ final inline fun <#A: reified kotlin/Any?> (com.google.firebase.firestore/QueryS
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.firestore/QuerySnapshot).com.google.firebase.serialization/toObjects(): kotlin.collections/List<#A> // com.google.firebase.serialization/toObjects|toObjects@com.google.firebase.firestore.QuerySnapshot(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.firestore/QuerySnapshot).com.google.firebase.serialization/toObjects(com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior): kotlin.collections/List<#A> // com.google.firebase.serialization/toObjects|toObjects@com.google.firebase.firestore.QuerySnapshot(com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.firestore/encode(#A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit>): kotlin/Any? // dev.gitlive.firebase.firestore/encode|encode(0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@com.google.firebase.firestore.DocumentChange.Type{}ios[0]
+    final fun (com.google.firebase.firestore/DocumentChange.Type).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentChangeType // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@com.google.firebase.firestore.DocumentChange.Type(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.CollectionReference{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/CollectionReference).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRCollectionReference // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.CollectionReference(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.DocumentChange{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentChange).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentChange // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.DocumentChange(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.DocumentReference{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentReference).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentReference // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.DocumentReference(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.DocumentSnapshot{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentSnapshot).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentSnapshot // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.DocumentSnapshot(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.FieldPath{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/FieldPath).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRFieldPath // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.FieldPath(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.FirebaseFirestore{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/FirebaseFirestore).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRFirestore // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.FirebaseFirestore(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.LocalCacheSettings{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/LocalCacheSettings).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRLocalCacheSettingsProtocol // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.LocalCacheSettings(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.QuerySnapshot{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/QuerySnapshot).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRQuerySnapshot // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.QuerySnapshot(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.Query{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/Query).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRQuery // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.Query(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.SnapshotMetadata{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/SnapshotMetadata).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRSnapshotMetadata // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.SnapshotMetadata(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.Transaction{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/Transaction).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRTransaction // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.Transaction(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.firestore/ios // dev.gitlive.firebase.firestore/ios|@dev.gitlive.firebase.firestore.WriteBatch{}ios[0]
+    final fun (dev.gitlive.firebase.firestore/WriteBatch).<get-ios>(): swiftPMImport.dev.gitlive.firebase.firestore/FIRWriteBatch // dev.gitlive.firebase.firestore/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.firestore.WriteBatch(){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/CollectionReference.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRCollectionReference): dev.gitlive.firebase.firestore/CollectionReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.CollectionReference.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRCollectionReference){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/DocumentReference.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentReference): dev.gitlive.firebase.firestore/DocumentReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentReference.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRDocumentReference){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/DocumentSnapshot.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRDocumentSnapshot): dev.gitlive.firebase.firestore/DocumentSnapshot // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentSnapshot.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRDocumentSnapshot){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/FirebaseFirestore.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRFirestore): dev.gitlive.firebase.firestore/FirebaseFirestore // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.FirebaseFirestore.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRFirestore){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/Query.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRQuery): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Query.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRQuery){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/Transaction.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRTransaction): dev.gitlive.firebase.firestore/Transaction // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Transaction.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRTransaction){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.firestore/WriteBatch.Companion).dev.gitlive.firebase.firestore/invoke(swiftPMImport.dev.gitlive.firebase.firestore/FIRWriteBatch): dev.gitlive.firebase.firestore/WriteBatch // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.WriteBatch.Companion(swiftPMImport.dev.gitlive.firebase.firestore.FIRWriteBatch){}[0]
+
+// Targets: [apple]
+final fun (platform.Foundation/NSError).dev.gitlive.firebase.firestore/toException(): com.google.firebase.firestore/FirebaseFirestoreException // dev.gitlive.firebase.firestore/toException|toException@platform.Foundation.NSError(){}[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.firestore.externals/CollectionReference : dev.gitlive.firebase.firestore.externals/Query { // dev.gitlive.firebase.firestore.externals/CollectionReference|null[0]
+    abstract val id // dev.gitlive.firebase.firestore.externals/CollectionReference.id|{}id[0]
+        abstract fun <get-id>(): kotlin/String // dev.gitlive.firebase.firestore.externals/CollectionReference.id.<get-id>|<get-id>(){}[0]
+    abstract val parent // dev.gitlive.firebase.firestore.externals/CollectionReference.parent|{}parent[0]
+        abstract fun <get-parent>(): dev.gitlive.firebase.firestore.externals/DocumentReference? // dev.gitlive.firebase.firestore.externals/CollectionReference.parent.<get-parent>|<get-parent>(){}[0]
+    abstract val path // dev.gitlive.firebase.firestore.externals/CollectionReference.path|{}path[0]
+        abstract fun <get-path>(): kotlin/String // dev.gitlive.firebase.firestore.externals/CollectionReference.path.<get-path>|<get-path>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector : dev.gitlive.firebase.firestore.externals/MemoryGarbageCollector // dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector|null[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.firestore.externals/MemoryLocalCache : dev.gitlive.firebase.firestore.externals/FirestoreLocalCache // dev.gitlive.firebase.firestore.externals/MemoryLocalCache|null[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.firestore.externals/MemoryLruGarbageCollector : dev.gitlive.firebase.firestore.externals/MemoryGarbageCollector // dev.gitlive.firebase.firestore.externals/MemoryLruGarbageCollector|null[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.firestore.externals/PersistentLocalCache : dev.gitlive.firebase.firestore.externals/FirestoreLocalCache // dev.gitlive.firebase.firestore.externals/PersistentLocalCache|null[0]
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.firestore.externals/AliasedExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/AliasedExpression|null[0]
+    constructor <init>(dev.gitlive.firebase.firestore.externals/Expression, kotlin/String, kotlin/String?) // dev.gitlive.firebase.firestore.externals/AliasedExpression.<init>|<init>(dev.gitlive.firebase.firestore.externals.Expression;kotlin.String;kotlin.String?){}[0]
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.firestore.externals/BooleanExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/BooleanExpression|null[0]
+    constructor <init>() // dev.gitlive.firebase.firestore.externals/BooleanExpression.<init>|<init>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.firestore.externals/Field : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/Field|null[0]
+    constructor <init>() // dev.gitlive.firebase.firestore.externals/Field.<init>|<init>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+final class dev.gitlive.firebase.firestore.externals/FunctionExpression : dev.gitlive.firebase.firestore.externals/Expression { // dev.gitlive.firebase.firestore.externals/FunctionExpression|null[0]
+    // Targets: [js]
+    constructor <init>(kotlin/String, kotlin/Array<dev.gitlive.firebase.firestore.externals/Expression>) // dev.gitlive.firebase.firestore.externals/FunctionExpression.<init>|<init>(kotlin.String;kotlin.Array<dev.gitlive.firebase.firestore.externals.Expression>){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(kotlin/String, kotlin.js/JsArray<dev.gitlive.firebase.firestore.externals/Expression>) // dev.gitlive.firebase.firestore.externals/FunctionExpression.<init>|<init>(kotlin.String;kotlin.js.JsArray<dev.gitlive.firebase.firestore.externals.Expression>){}[0]
+}
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.CollectionReference{}js[0]
+    final fun (dev.gitlive.firebase.firestore/CollectionReference).<get-js>(): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.CollectionReference(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentChange{}js[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentChange).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentChange // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentChange(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentReference{}js[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentReference).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentReference(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.DocumentSnapshot{}js[0]
+    final fun (dev.gitlive.firebase.firestore/DocumentSnapshot).<get-js>(): dev.gitlive.firebase.firestore.externals/DocumentSnapshot // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.DocumentSnapshot(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.FieldPath{}js[0]
+    final fun (dev.gitlive.firebase.firestore/FieldPath).<get-js>(): dev.gitlive.firebase.firestore.externals/FieldPath // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.FieldPath(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.FirebaseFirestore{}js[0]
+    final fun (dev.gitlive.firebase.firestore/FirebaseFirestore).<get-js>(): dev.gitlive.firebase.firestore.externals/Firestore // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.FirebaseFirestore(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.QuerySnapshot{}js[0]
+    final fun (dev.gitlive.firebase.firestore/QuerySnapshot).<get-js>(): dev.gitlive.firebase.firestore.externals/QuerySnapshot // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.QuerySnapshot(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.Query{}js[0]
+    final fun (dev.gitlive.firebase.firestore/Query).<get-js>(): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.Query(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.SnapshotMetadata{}js[0]
+    final fun (dev.gitlive.firebase.firestore/SnapshotMetadata).<get-js>(): dev.gitlive.firebase.firestore.externals/SnapshotMetadata // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.SnapshotMetadata(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.Transaction{}js[0]
+    final fun (dev.gitlive.firebase.firestore/Transaction).<get-js>(): dev.gitlive.firebase.firestore.externals/Transaction // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.Transaction(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.firestore/js // dev.gitlive.firebase.firestore/js|@dev.gitlive.firebase.firestore.WriteBatch{}js[0]
+    final fun (dev.gitlive.firebase.firestore/WriteBatch).<get-js>(): dev.gitlive.firebase.firestore.externals/WriteBatch // dev.gitlive.firebase.firestore/js.<get-js>|<get-js>@dev.gitlive.firebase.firestore.WriteBatch(){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/CollectionReference.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/CollectionReference): dev.gitlive.firebase.firestore/CollectionReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.CollectionReference.Companion(dev.gitlive.firebase.firestore.externals.CollectionReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/DocumentReference.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/DocumentReference): dev.gitlive.firebase.firestore/DocumentReference // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentReference.Companion(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/DocumentSnapshot.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore/DocumentSnapshot // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.DocumentSnapshot.Companion(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/FirebaseFirestore.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore/FirebaseFirestore // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.FirebaseFirestore.Companion(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/Query.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Query): dev.gitlive.firebase.firestore/Query // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Query.Companion(dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/Transaction.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/Transaction): dev.gitlive.firebase.firestore/Transaction // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.Transaction.Companion(dev.gitlive.firebase.firestore.externals.Transaction){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.firestore/WriteBatch.Companion).dev.gitlive.firebase.firestore/invoke(dev.gitlive.firebase.firestore.externals/WriteBatch): dev.gitlive.firebase.firestore/WriteBatch // dev.gitlive.firebase.firestore/invoke|invoke@dev.gitlive.firebase.firestore.WriteBatch.Companion(dev.gitlive.firebase.firestore.externals.WriteBatch){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/and(kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/and|and(kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/average(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/average|average(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/average(kotlin/String): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/average|average(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/collection(dev.gitlive.firebase.firestore.externals/DocumentReference, kotlin/String): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore.externals/collection|collection(dev.gitlive.firebase.firestore.externals.DocumentReference;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/collection(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/CollectionReference // dev.gitlive.firebase.firestore.externals/collection|collection(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/collectionGroup(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore.externals/collectionGroup|collectionGroup(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/count(): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/count|count(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/deleteAllPersistentCacheIndexes(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/deleteAllPersistentCacheIndexes|deleteAllPersistentCacheIndexes(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/deleteField(): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/deleteField|deleteField(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/disablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/disablePersistentCacheIndexAutoCreation|disablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/CollectionReference): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.CollectionReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/CollectionReference, kotlin/String): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.CollectionReference;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/doc(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): dev.gitlive.firebase.firestore.externals/DocumentReference // dev.gitlive.firebase.firestore.externals/doc|doc(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/documentId(): dev.gitlive.firebase.firestore.externals/FieldPath // dev.gitlive.firebase.firestore.externals/documentId|documentId(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/enablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager) // dev.gitlive.firebase.firestore.externals/enablePersistentCacheIndexAutoCreation|enablePersistentCacheIndexAutoCreation(dev.gitlive.firebase.firestore.externals.PersistentCacheIndexManager){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/endAt(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/endAt|endAt(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/endBefore(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/endBefore|endBefore(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/execute(dev.gitlive.firebase.firestore.externals/Pipeline): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/PipelineSnapshot> // dev.gitlive.firebase.firestore.externals/execute|execute(dev.gitlive.firebase.firestore.externals.Pipeline){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/field(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/Field // dev.gitlive.firebase.firestore.externals/field|field(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/field(kotlin/String): dev.gitlive.firebase.firestore.externals/Field // dev.gitlive.firebase.firestore.externals/field|field(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getCountFromServer(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/AggregateQuerySnapshot> // dev.gitlive.firebase.firestore.externals/getCountFromServer|getCountFromServer(dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getDocFromCache(dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/DocumentSnapshot> // dev.gitlive.firebase.firestore.externals/getDocFromCache|getDocFromCache(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getDocFromServer(dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/DocumentSnapshot> // dev.gitlive.firebase.firestore.externals/getDocFromServer|getDocFromServer(dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getDocs(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocs|getDocs(dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getDocsFromCache(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocsFromCache|getDocsFromCache(dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getDocsFromServer(dev.gitlive.firebase.firestore.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/QuerySnapshot> // dev.gitlive.firebase.firestore.externals/getDocsFromServer|getDocsFromServer(dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getFirestore(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.firestore.externals/Firestore // dev.gitlive.firebase.firestore.externals/getFirestore|getFirestore(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/getPersistentCacheIndexManager(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore.externals/PersistentCacheIndexManager? // dev.gitlive.firebase.firestore.externals/getPersistentCacheIndexManager|getPersistentCacheIndexManager(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/increment(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/increment|increment(kotlin.Double){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/increment(kotlin/Int): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/increment|increment(kotlin.Int){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/maximum(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/maximum|maximum(kotlin.Double){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/memoryEagerGarbageCollector(): dev.gitlive.firebase.firestore.externals/MemoryEagerGarbageCollector // dev.gitlive.firebase.firestore.externals/memoryEagerGarbageCollector|memoryEagerGarbageCollector(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/minimum(kotlin/Double): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/minimum|minimum(kotlin.Double){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/namedQuery(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/String): kotlin.js/Promise<dev.gitlive.firebase.firestore.externals/Query?> // dev.gitlive.firebase.firestore.externals/namedQuery|namedQuery(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/onSnapshotsInSync(dev.gitlive.firebase.firestore.externals/Firestore, kotlin/Function0<kotlin/Unit>): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.firestore.externals/onSnapshotsInSync|onSnapshotsInSync(dev.gitlive.firebase.firestore.externals.Firestore;kotlin.Function0<kotlin.Unit>){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/or(kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/or|or(kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/persistentMultipleTabManager(): dev.gitlive.firebase.firestore.externals/PersistentTabManager // dev.gitlive.firebase.firestore.externals/persistentMultipleTabManager|persistentMultipleTabManager(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/query(dev.gitlive.firebase.firestore.externals/Query, kotlin/Array<out dev.gitlive.firebase.firestore.externals/QueryConstraint>...): dev.gitlive.firebase.firestore.externals/Query // dev.gitlive.firebase.firestore.externals/query|query(dev.gitlive.firebase.firestore.externals.Query;kotlin.Array<out|dev.gitlive.firebase.firestore.externals.QueryConstraint>...){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/queryEqual(dev.gitlive.firebase.firestore.externals/Query, dev.gitlive.firebase.firestore.externals/Query): kotlin/Boolean // dev.gitlive.firebase.firestore.externals/queryEqual|queryEqual(dev.gitlive.firebase.firestore.externals.Query;dev.gitlive.firebase.firestore.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/refEqual(dev.gitlive.firebase.firestore.externals/DocumentReference, dev.gitlive.firebase.firestore.externals/DocumentReference): kotlin/Boolean // dev.gitlive.firebase.firestore.externals/refEqual|refEqual(dev.gitlive.firebase.firestore.externals.DocumentReference;dev.gitlive.firebase.firestore.externals.DocumentReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/serverTimestamp(): dev.gitlive.firebase.firestore.externals/FieldValue // dev.gitlive.firebase.firestore.externals/serverTimestamp|serverTimestamp(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/setLogLevel(kotlin/String) // dev.gitlive.firebase.firestore.externals/setLogLevel|setLogLevel(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/startAfter(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/startAfter|startAfter(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/startAt(dev.gitlive.firebase.firestore.externals/DocumentSnapshot): dev.gitlive.firebase.firestore.externals/QueryConstraint // dev.gitlive.firebase.firestore.externals/startAt|startAt(dev.gitlive.firebase.firestore.externals.DocumentSnapshot){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/subcollection(kotlin/String): dev.gitlive.firebase.firestore.externals/Pipeline // dev.gitlive.firebase.firestore.externals/subcollection|subcollection(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/sum(dev.gitlive.firebase.firestore.externals/FieldPath): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/sum|sum(dev.gitlive.firebase.firestore.externals.FieldPath){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/sum(kotlin/String): dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/sum|sum(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/variable(kotlin/String): dev.gitlive.firebase.firestore.externals/Expression // dev.gitlive.firebase.firestore.externals/variable|variable(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.firestore.externals/writeBatch(dev.gitlive.firebase.firestore.externals/Firestore): dev.gitlive.firebase.firestore.externals/WriteBatch // dev.gitlive.firebase.firestore.externals/writeBatch|writeBatch(dev.gitlive.firebase.firestore.externals.Firestore){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.firestore.externals/AggregateField // dev.gitlive.firebase.firestore.externals/AggregateField|null[0]

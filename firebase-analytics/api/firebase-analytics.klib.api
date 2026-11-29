@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -689,20 +690,38 @@ final val dev.gitlive.firebase.analytics/UserProperty // dev.gitlive.firebase.an
     final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).<get-UserProperty>(): dev.gitlive.firebase.analytics/FirebaseAnalyticsUserProperty // dev.gitlive.firebase.analytics/UserProperty.<get-UserProperty>|<get-UserProperty>@dev.gitlive.firebase.analytics.FirebaseAnalytics(){}[0]
 final val dev.gitlive.firebase.analytics/analytics // dev.gitlive.firebase.analytics/analytics|@dev.gitlive.firebase.Firebase{}analytics[0]
     final fun (dev.gitlive.firebase/Firebase).<get-analytics>(): dev.gitlive.firebase.analytics/FirebaseAnalytics // dev.gitlive.firebase.analytics/analytics.<get-analytics>|<get-analytics>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.analytics/js // dev.gitlive.firebase.analytics/js|@com.google.firebase.analytics.FirebaseAnalytics{}js[0]
-    final fun (com.google.firebase.analytics/FirebaseAnalytics).<get-js>(): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics/js.<get-js>|<get-js>@com.google.firebase.analytics.FirebaseAnalytics(){}[0]
-final val dev.gitlive.firebase.analytics/js // dev.gitlive.firebase.analytics/js|@dev.gitlive.firebase.analytics.FirebaseAnalytics{}js[0]
-    final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).<get-js>(): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics/js.<get-js>|<get-js>@dev.gitlive.firebase.analytics.FirebaseAnalytics(){}[0]
 
 final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).dev.gitlive.firebase.analytics/logEvent(kotlin/String, kotlin/Function1<dev.gitlive.firebase.analytics/FirebaseAnalyticsParameters, kotlin/Unit>) // dev.gitlive.firebase.analytics/logEvent|logEvent@dev.gitlive.firebase.analytics.FirebaseAnalytics(kotlin.String;kotlin.Function1<dev.gitlive.firebase.analytics.FirebaseAnalyticsParameters,kotlin.Unit>){}[0]
 final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).dev.gitlive.firebase.analytics/setConsent(kotlin/Function1<dev.gitlive.firebase.analytics/FirebaseAnalyticsConsentBuilder, kotlin/Unit>) // dev.gitlive.firebase.analytics/setConsent|setConsent@dev.gitlive.firebase.analytics.FirebaseAnalytics(kotlin.Function1<dev.gitlive.firebase.analytics.FirebaseAnalyticsConsentBuilder,kotlin.Unit>){}[0]
 final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).dev.gitlive.firebase.analytics/setSessionTimeoutInterval(kotlin/Long) // dev.gitlive.firebase.analytics/setSessionTimeoutInterval|setSessionTimeoutInterval@dev.gitlive.firebase.analytics.FirebaseAnalytics(kotlin.Long){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.analytics/analytics(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.analytics/FirebaseAnalytics // dev.gitlive.firebase.analytics/analytics|analytics@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
-final fun dev.gitlive.firebase.analytics.externals/getAnalytics(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics.externals/getAnalytics|getAnalytics(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
-final fun dev.gitlive.firebase.analytics.externals/setAnalyticsCollectionEnabled(dev.gitlive.firebase.analytics.externals/FirebaseAnalytics, kotlin/Boolean) // dev.gitlive.firebase.analytics.externals/setAnalyticsCollectionEnabled|setAnalyticsCollectionEnabled(dev.gitlive.firebase.analytics.externals.FirebaseAnalytics;kotlin.Boolean){}[0]
-final fun dev.gitlive.firebase.analytics.externals/setUserId(dev.gitlive.firebase.analytics.externals/FirebaseAnalytics, kotlin/String?) // dev.gitlive.firebase.analytics.externals/setUserId|setUserId(dev.gitlive.firebase.analytics.externals.FirebaseAnalytics;kotlin.String?){}[0]
 final inline fun (com.google.firebase.analytics/FirebaseAnalytics).com.google.firebase.analytics/logEvent(kotlin/String, kotlin/Function1<com.google.firebase.analytics/ParametersBuilder, kotlin/Unit>) // com.google.firebase.analytics/logEvent|logEvent@com.google.firebase.analytics.FirebaseAnalytics(kotlin.String;kotlin.Function1<com.google.firebase.analytics.ParametersBuilder,kotlin.Unit>){}[0]
 final inline fun (com.google.firebase.analytics/FirebaseAnalytics).com.google.firebase.analytics/setConsent(kotlin/Function1<com.google.firebase.analytics/ConsentBuilder, kotlin/Unit>) // com.google.firebase.analytics/setConsent|setConsent@com.google.firebase.analytics.FirebaseAnalytics(kotlin.Function1<com.google.firebase.analytics.ConsentBuilder,kotlin.Unit>){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.analytics/ios // dev.gitlive.firebase.analytics/ios|@com.google.firebase.analytics.FirebaseAnalytics{}ios[0]
+    final fun (com.google.firebase.analytics/FirebaseAnalytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.analytics/FIRAnalytics.Companion // dev.gitlive.firebase.analytics/ios.<get-ios>|<get-ios>@com.google.firebase.analytics.FirebaseAnalytics(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.analytics/ios // dev.gitlive.firebase.analytics/ios|@dev.gitlive.firebase.analytics.FirebaseAnalytics{}ios[0]
+    final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.analytics/FIRAnalytics.Companion // dev.gitlive.firebase.analytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.analytics.FirebaseAnalytics(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.analytics/js // dev.gitlive.firebase.analytics/js|@com.google.firebase.analytics.FirebaseAnalytics{}js[0]
+    final fun (com.google.firebase.analytics/FirebaseAnalytics).<get-js>(): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics/js.<get-js>|<get-js>@com.google.firebase.analytics.FirebaseAnalytics(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.analytics/js // dev.gitlive.firebase.analytics/js|@dev.gitlive.firebase.analytics.FirebaseAnalytics{}js[0]
+    final fun (dev.gitlive.firebase.analytics/FirebaseAnalytics).<get-js>(): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics/js.<get-js>|<get-js>@dev.gitlive.firebase.analytics.FirebaseAnalytics(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.analytics.externals/getAnalytics(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.analytics.externals/FirebaseAnalytics // dev.gitlive.firebase.analytics.externals/getAnalytics|getAnalytics(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.analytics.externals/setAnalyticsCollectionEnabled(dev.gitlive.firebase.analytics.externals/FirebaseAnalytics, kotlin/Boolean) // dev.gitlive.firebase.analytics.externals/setAnalyticsCollectionEnabled|setAnalyticsCollectionEnabled(dev.gitlive.firebase.analytics.externals.FirebaseAnalytics;kotlin.Boolean){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.analytics.externals/setUserId(dev.gitlive.firebase.analytics.externals/FirebaseAnalytics, kotlin/String?) // dev.gitlive.firebase.analytics.externals/setUserId|setUserId(dev.gitlive.firebase.analytics.externals.FirebaseAnalytics;kotlin.String?){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.analytics.externals/ConsentSettings { // dev.gitlive.firebase.analytics.externals/ConsentSettings|null[0]

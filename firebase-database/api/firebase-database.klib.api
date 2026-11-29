@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -54,17 +55,6 @@ abstract interface com.google.firebase.database/ValueEventListener { // com.goog
     abstract fun onDataChange(com.google.firebase.database/DataSnapshot) // com.google.firebase.database/ValueEventListener.onDataChange|onDataChange(com.google.firebase.database.DataSnapshot){}[0]
 }
 
-abstract interface dev.gitlive.firebase.database.externals/DatabaseReference : dev.gitlive.firebase.database.externals/Query { // dev.gitlive.firebase.database.externals/DatabaseReference|null[0]
-    abstract val key // dev.gitlive.firebase.database.externals/DatabaseReference.key|{}key[0]
-        abstract fun <get-key>(): kotlin/String? // dev.gitlive.firebase.database.externals/DatabaseReference.key.<get-key>|<get-key>(){}[0]
-    abstract val parent // dev.gitlive.firebase.database.externals/DatabaseReference.parent|{}parent[0]
-        abstract fun <get-parent>(): dev.gitlive.firebase.database.externals/DatabaseReference? // dev.gitlive.firebase.database.externals/DatabaseReference.parent.<get-parent>|<get-parent>(){}[0]
-    abstract val root // dev.gitlive.firebase.database.externals/DatabaseReference.root|{}root[0]
-        abstract fun <get-root>(): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/DatabaseReference.root.<get-root>|<get-root>(){}[0]
-}
-
-abstract interface dev.gitlive.firebase.database.externals/ThenableReference : dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/ThenableReference|null[0]
-
 abstract class <#A: kotlin/Any?> com.google.firebase.database/GenericTypeIndicator { // com.google.firebase.database/GenericTypeIndicator|null[0]
     constructor <init>() // com.google.firebase.database/GenericTypeIndicator.<init>|<init>(){}[0]
 }
@@ -74,8 +64,6 @@ final class com.google.firebase.database/DataSnapshot { // com.google.firebase.d
         final fun <get-children>(): kotlin.collections/Iterable<com.google.firebase.database/DataSnapshot> // com.google.firebase.database/DataSnapshot.children.<get-children>|<get-children>(){}[0]
     final val childrenCount // com.google.firebase.database/DataSnapshot.childrenCount|{}childrenCount[0]
         final fun <get-childrenCount>(): kotlin/Long // com.google.firebase.database/DataSnapshot.childrenCount.<get-childrenCount>|<get-childrenCount>(){}[0]
-    final val js // com.google.firebase.database/DataSnapshot.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.database.externals/DataSnapshot // com.google.firebase.database/DataSnapshot.js.<get-js>|<get-js>(){}[0]
     final val key // com.google.firebase.database/DataSnapshot.key|{}key[0]
         final fun <get-key>(): kotlin/String? // com.google.firebase.database/DataSnapshot.key.<get-key>|<get-key>(){}[0]
     final val priority // com.google.firebase.database/DataSnapshot.priority|{}priority[0]
@@ -93,6 +81,14 @@ final class com.google.firebase.database/DataSnapshot { // com.google.firebase.d
     final fun hasChild(kotlin/String): kotlin/Boolean // com.google.firebase.database/DataSnapshot.hasChild|hasChild(kotlin.String){}[0]
     final fun hasChildren(): kotlin/Boolean // com.google.firebase.database/DataSnapshot.hasChildren|hasChildren(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.database/DataSnapshot.toString|toString(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.database/DataSnapshot.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDataSnapshot // com.google.firebase.database/DataSnapshot.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.database/DataSnapshot.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.database.externals/DataSnapshot // com.google.firebase.database/DataSnapshot.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.database/DatabaseError { // com.google.firebase.database/DatabaseError|null[0]
@@ -141,8 +137,6 @@ final class com.google.firebase.database/DatabaseError { // com.google.firebase.
 final class com.google.firebase.database/FirebaseDatabase { // com.google.firebase.database/FirebaseDatabase|null[0]
     final val app // com.google.firebase.database/FirebaseDatabase.app|{}app[0]
         final fun <get-app>(): com.google.firebase/FirebaseApp // com.google.firebase.database/FirebaseDatabase.app.<get-app>|<get-app>(){}[0]
-    final val js // com.google.firebase.database/FirebaseDatabase.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.database.externals/Database // com.google.firebase.database/FirebaseDatabase.js.<get-js>|<get-js>(){}[0]
     final val reference // com.google.firebase.database/FirebaseDatabase.reference|{}reference[0]
         final fun <get-reference>(): com.google.firebase.database/DatabaseReference // com.google.firebase.database/FirebaseDatabase.reference.<get-reference>|<get-reference>(){}[0]
 
@@ -166,6 +160,14 @@ final class com.google.firebase.database/FirebaseDatabase { // com.google.fireba
         final fun getInstance(kotlin/String): com.google.firebase.database/FirebaseDatabase // com.google.firebase.database/FirebaseDatabase.Companion.getInstance|getInstance(kotlin.String){}[0]
         final fun getSdkVersion(): kotlin/String // com.google.firebase.database/FirebaseDatabase.Companion.getSdkVersion|getSdkVersion(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.database/FirebaseDatabase.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabase // com.google.firebase.database/FirebaseDatabase.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.database/FirebaseDatabase.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.database.externals/Database // com.google.firebase.database/FirebaseDatabase.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.database/MutableData { // com.google.firebase.database/MutableData|null[0]
@@ -189,12 +191,13 @@ final class com.google.firebase.database/MutableData { // com.google.firebase.da
     final fun hasChild(kotlin/String): kotlin/Boolean // com.google.firebase.database/MutableData.hasChild|hasChild(kotlin.String){}[0]
     final fun hasChildren(): kotlin/Boolean // com.google.firebase.database/MutableData.hasChildren|hasChildren(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.database/MutableData.toString|toString(){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.database/MutableData.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRMutableData // com.google.firebase.database/MutableData.ios.<get-ios>|<get-ios>(){}[0]
 }
 
 final class com.google.firebase.database/OnDisconnect { // com.google.firebase.database/OnDisconnect|null[0]
-    final val js // com.google.firebase.database/OnDisconnect.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.database.externals/OnDisconnect // com.google.firebase.database/OnDisconnect.js.<get-js>|<get-js>(){}[0]
-
     final fun cancel(): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.database/OnDisconnect.cancel|cancel(){}[0]
     final fun cancel(com.google.firebase.database/DatabaseReference.CompletionListener) // com.google.firebase.database/OnDisconnect.cancel|cancel(com.google.firebase.database.DatabaseReference.CompletionListener){}[0]
     final fun removeValue(): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.database/OnDisconnect.removeValue|removeValue(){}[0]
@@ -208,6 +211,14 @@ final class com.google.firebase.database/OnDisconnect { // com.google.firebase.d
     final fun setValue(kotlin/Any?, kotlin/String?, com.google.firebase.database/DatabaseReference.CompletionListener?) // com.google.firebase.database/OnDisconnect.setValue|setValue(kotlin.Any?;kotlin.String?;com.google.firebase.database.DatabaseReference.CompletionListener?){}[0]
     final fun updateChildren(kotlin.collections/Map<kotlin/String, kotlin/Any?>): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.database/OnDisconnect.updateChildren|updateChildren(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
     final fun updateChildren(kotlin.collections/Map<kotlin/String, kotlin/Any?>, com.google.firebase.database/DatabaseReference.CompletionListener?) // com.google.firebase.database/OnDisconnect.updateChildren|updateChildren(kotlin.collections.Map<kotlin.String,kotlin.Any?>;com.google.firebase.database.DatabaseReference.CompletionListener?){}[0]
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.database/OnDisconnect.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseReference // com.google.firebase.database/OnDisconnect.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.database/OnDisconnect.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.database.externals/OnDisconnect // com.google.firebase.database/OnDisconnect.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.database/ServerValue { // com.google.firebase.database/ServerValue|null[0]
@@ -381,8 +392,6 @@ open class com.google.firebase.database/DatabaseReference : com.google.firebase.
         final fun <get-parent>(): com.google.firebase.database/DatabaseReference? // com.google.firebase.database/DatabaseReference.parent.<get-parent>|<get-parent>(){}[0]
     final val root // com.google.firebase.database/DatabaseReference.root|{}root[0]
         final fun <get-root>(): com.google.firebase.database/DatabaseReference // com.google.firebase.database/DatabaseReference.root.<get-root>|<get-root>(){}[0]
-    open val js // com.google.firebase.database/DatabaseReference.js|{}js[0]
-        open fun <get-js>(): dev.gitlive.firebase.database.externals/DatabaseReference // com.google.firebase.database/DatabaseReference.js.<get-js>|<get-js>(){}[0]
 
     final fun child(kotlin/String): com.google.firebase.database/DatabaseReference // com.google.firebase.database/DatabaseReference.child|child(kotlin.String){}[0]
     final fun onDisconnect(): com.google.firebase.database/OnDisconnect // com.google.firebase.database/DatabaseReference.onDisconnect|onDisconnect(){}[0]
@@ -408,15 +417,19 @@ open class com.google.firebase.database/DatabaseReference : com.google.firebase.
         final fun goOffline() // com.google.firebase.database/DatabaseReference.Companion.goOffline|goOffline(){}[0]
         final fun goOnline() // com.google.firebase.database/DatabaseReference.Companion.goOnline|goOnline(){}[0]
     }
+
+    // Targets: [apple]
+    open val ios // com.google.firebase.database/DatabaseReference.ios|{}ios[0]
+        open fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseReference // com.google.firebase.database/DatabaseReference.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    open val js // com.google.firebase.database/DatabaseReference.js|{}js[0]
+        open fun <get-js>(): dev.gitlive.firebase.database.externals/DatabaseReference // com.google.firebase.database/DatabaseReference.js.<get-js>|<get-js>(){}[0]
 }
 
 open class com.google.firebase.database/Query { // com.google.firebase.database/Query|null[0]
-    final val jsDatabase // com.google.firebase.database/Query.jsDatabase|{}jsDatabase[0]
-        final fun <get-jsDatabase>(): dev.gitlive.firebase.database.externals/Database // com.google.firebase.database/Query.jsDatabase.<get-jsDatabase>|<get-jsDatabase>(){}[0]
     final val ref // com.google.firebase.database/Query.ref|{}ref[0]
         final fun <get-ref>(): com.google.firebase.database/DatabaseReference // com.google.firebase.database/Query.ref.<get-ref>|<get-ref>(){}[0]
-    open val js // com.google.firebase.database/Query.js|{}js[0]
-        open fun <get-js>(): dev.gitlive.firebase.database.externals/Query // com.google.firebase.database/Query.js.<get-js>|<get-js>(){}[0]
 
     final fun addChildEventListener(com.google.firebase.database/ChildEventListener): com.google.firebase.database/ChildEventListener // com.google.firebase.database/Query.addChildEventListener|addChildEventListener(com.google.firebase.database.ChildEventListener){}[0]
     final fun addListenerForSingleValueEvent(com.google.firebase.database/ValueEventListener) // com.google.firebase.database/Query.addListenerForSingleValueEvent|addListenerForSingleValueEvent(com.google.firebase.database.ValueEventListener){}[0]
@@ -464,6 +477,18 @@ open class com.google.firebase.database/Query { // com.google.firebase.database/
     open fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.database/Query.equals|equals(kotlin.Any?){}[0]
     open fun hashCode(): kotlin/Int // com.google.firebase.database/Query.hashCode|hashCode(){}[0]
     open fun toString(): kotlin/String // com.google.firebase.database/Query.toString|toString(){}[0]
+
+    // Targets: [apple]
+    open val ios // com.google.firebase.database/Query.ios|{}ios[0]
+        open fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseQuery // com.google.firebase.database/Query.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val jsDatabase // com.google.firebase.database/Query.jsDatabase|{}jsDatabase[0]
+        final fun <get-jsDatabase>(): dev.gitlive.firebase.database.externals/Database // com.google.firebase.database/Query.jsDatabase.<get-jsDatabase>|<get-jsDatabase>(){}[0]
+
+    // Targets: [js, wasmJs]
+    open val js // com.google.firebase.database/Query.js|{}js[0]
+        open fun <get-js>(): dev.gitlive.firebase.database.externals/Query // com.google.firebase.database/Query.js.<get-js>|<get-js>(){}[0]
 }
 
 open class dev.gitlive.firebase.database/Query { // dev.gitlive.firebase.database/Query|null[0]
@@ -572,24 +597,8 @@ final val com.google.firebase.database/databaseFormat // com.google.firebase.dat
     final fun <get-databaseFormat>(): com.google.firebase.serialization/FirebaseFormat.Database // com.google.firebase.database/databaseFormat.<get-databaseFormat>|<get-databaseFormat>(){}[0]
 final val com.google.firebase.database/snapshots // com.google.firebase.database/snapshots|@com.google.firebase.database.Query{}snapshots[0]
     final fun (com.google.firebase.database/Query).<get-snapshots>(): kotlinx.coroutines.flow/Flow<com.google.firebase.database/DataSnapshot> // com.google.firebase.database/snapshots.<get-snapshots>|<get-snapshots>@com.google.firebase.database.Query(){}[0]
-final val dev.gitlive.firebase.database.externals/SDK_VERSION // dev.gitlive.firebase.database.externals/SDK_VERSION|{}SDK_VERSION[0]
-    final fun <get-SDK_VERSION>(): kotlin/String // dev.gitlive.firebase.database.externals/SDK_VERSION.<get-SDK_VERSION>|<get-SDK_VERSION>(){}[0]
 final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.Firebase{}database[0]
     final fun (dev.gitlive.firebase/Firebase).<get-database>(): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.DataSnapshot{}database[0]
-    final fun (dev.gitlive.firebase.database/DataSnapshot).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.DataSnapshot(){}[0]
-final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.OnDisconnect{}database[0]
-    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
-final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.Query{}database[0]
-    final fun (dev.gitlive.firebase.database/Query).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.Query(){}[0]
-final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.DataSnapshot{}js[0]
-    final fun (dev.gitlive.firebase.database/DataSnapshot).<get-js>(): dev.gitlive.firebase.database.externals/DataSnapshot // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.DataSnapshot(){}[0]
-final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.FirebaseDatabase{}js[0]
-    final fun (dev.gitlive.firebase.database/FirebaseDatabase).<get-js>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.FirebaseDatabase(){}[0]
-final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.OnDisconnect{}js[0]
-    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-js>(): dev.gitlive.firebase.database.externals/OnDisconnect // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
-final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.Query{}js[0]
-    final fun (dev.gitlive.firebase.database/Query).<get-js>(): dev.gitlive.firebase.database.externals/Query // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.Query(){}[0]
 
 final fun (com.google.firebase.database/DatabaseReference).com.google.firebase.serialization/updateData(kotlin.collections/Map<kotlin/String, kotlin/Any?>): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.serialization/updateData|updateData@com.google.firebase.database.DatabaseReference(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
 final fun (com.google.firebase.database/DatabaseReference).com.google.firebase.serialization/updateData(kotlin.collections/Map<kotlin/String, kotlin/Any?>, com.google.firebase.database/DatabaseReference.CompletionListener?) // com.google.firebase.serialization/updateData|updateData@com.google.firebase.database.DatabaseReference(kotlin.collections.Map<kotlin.String,kotlin.Any?>;com.google.firebase.database.DatabaseReference.CompletionListener?){}[0]
@@ -601,22 +610,6 @@ final fun (com.google.firebase/Firebase).com.google.firebase.database/database(k
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(dev.gitlive.firebase/FirebaseApp, kotlin/String): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp;kotlin.String){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(kotlin/String): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(kotlin.String){}[0]
-final fun dev.gitlive.firebase.database.externals/child(dev.gitlive.firebase.database.externals/DatabaseReference, kotlin/String): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/child|child(dev.gitlive.firebase.database.externals.DatabaseReference;kotlin.String){}[0]
-final fun dev.gitlive.firebase.database.externals/enableLogging(kotlin/Boolean?, kotlin/Boolean? = ...) // dev.gitlive.firebase.database.externals/enableLogging|enableLogging(kotlin.Boolean?;kotlin.Boolean?){}[0]
-final fun dev.gitlive.firebase.database.externals/get(dev.gitlive.firebase.database.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.database.externals/DataSnapshot> // dev.gitlive.firebase.database.externals/get|get(dev.gitlive.firebase.database.externals.Query){}[0]
-final fun dev.gitlive.firebase.database.externals/getDatabase(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database.externals/getDatabase|getDatabase(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
-final fun dev.gitlive.firebase.database.externals/goOffline(dev.gitlive.firebase.database.externals/Database) // dev.gitlive.firebase.database.externals/goOffline|goOffline(dev.gitlive.firebase.database.externals.Database){}[0]
-final fun dev.gitlive.firebase.database.externals/goOnline(dev.gitlive.firebase.database.externals/Database) // dev.gitlive.firebase.database.externals/goOnline|goOnline(dev.gitlive.firebase.database.externals.Database){}[0]
-final fun dev.gitlive.firebase.database.externals/limitToFirst(kotlin/Int): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/limitToFirst|limitToFirst(kotlin.Int){}[0]
-final fun dev.gitlive.firebase.database.externals/limitToLast(kotlin/Int): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/limitToLast|limitToLast(kotlin.Int){}[0]
-final fun dev.gitlive.firebase.database.externals/onDisconnect(dev.gitlive.firebase.database.externals/DatabaseReference): dev.gitlive.firebase.database.externals/OnDisconnect // dev.gitlive.firebase.database.externals/onDisconnect|onDisconnect(dev.gitlive.firebase.database.externals.DatabaseReference){}[0]
-final fun dev.gitlive.firebase.database.externals/orderByChild(kotlin/String): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByChild|orderByChild(kotlin.String){}[0]
-final fun dev.gitlive.firebase.database.externals/orderByKey(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByKey|orderByKey(){}[0]
-final fun dev.gitlive.firebase.database.externals/orderByPriority(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByPriority|orderByPriority(){}[0]
-final fun dev.gitlive.firebase.database.externals/orderByValue(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByValue|orderByValue(){}[0]
-final fun dev.gitlive.firebase.database.externals/query(dev.gitlive.firebase.database.externals/Query, kotlin/Array<out dev.gitlive.firebase.database.externals/QueryConstraint>...): dev.gitlive.firebase.database.externals/Query // dev.gitlive.firebase.database.externals/query|query(dev.gitlive.firebase.database.externals.Query;kotlin.Array<out|dev.gitlive.firebase.database.externals.QueryConstraint>...){}[0]
-final fun dev.gitlive.firebase.database.externals/ref(dev.gitlive.firebase.database.externals/Database, kotlin/String? = ...): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/ref|ref(dev.gitlive.firebase.database.externals.Database;kotlin.String?){}[0]
-final fun dev.gitlive.firebase.database.externals/refFromURL(dev.gitlive.firebase.database.externals/Database, kotlin/String): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/refFromURL|refFromURL(dev.gitlive.firebase.database.externals.Database;kotlin.String){}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DataSnapshot).com.google.firebase.database/getValue(): #A? // com.google.firebase.database/getValue|getValue@com.google.firebase.database.DataSnapshot(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DataSnapshot).com.google.firebase.serialization/getValue(): #A? // com.google.firebase.serialization/getValue|getValue@com.google.firebase.database.DataSnapshot(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DatabaseReference).com.google.firebase.serialization/setData(#A): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.serialization/setData|setData@com.google.firebase.database.DatabaseReference(0:0){0§<kotlin.Any?>}[0]
@@ -636,6 +629,130 @@ final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/OnDisco
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/Query).com.google.firebase.database/values(): kotlinx.coroutines.flow/Flow<#A?> // com.google.firebase.database/values|values@com.google.firebase.database.Query(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/Query).com.google.firebase.serialization/values(): kotlinx.coroutines.flow/Flow<#A?> // com.google.firebase.serialization/values|values@com.google.firebase.database.Query(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> com.google.firebase.serialization/plain(#A): kotlin/Any? // com.google.firebase.serialization/plain|plain(0:0){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/ios // dev.gitlive.firebase.database/ios|@dev.gitlive.firebase.database.DataSnapshot{}ios[0]
+    final fun (dev.gitlive.firebase.database/DataSnapshot).<get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDataSnapshot // dev.gitlive.firebase.database/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.database.DataSnapshot(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/ios // dev.gitlive.firebase.database/ios|@dev.gitlive.firebase.database.DatabaseReference{}ios[0]
+    final fun (dev.gitlive.firebase.database/DatabaseReference).<get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseReference // dev.gitlive.firebase.database/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.database.DatabaseReference(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/ios // dev.gitlive.firebase.database/ios|@dev.gitlive.firebase.database.FirebaseDatabase{}ios[0]
+    final fun (dev.gitlive.firebase.database/FirebaseDatabase).<get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabase // dev.gitlive.firebase.database/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.database.FirebaseDatabase(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/ios // dev.gitlive.firebase.database/ios|@dev.gitlive.firebase.database.OnDisconnect{}ios[0]
+    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseReference // dev.gitlive.firebase.database/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/ios // dev.gitlive.firebase.database/ios|@dev.gitlive.firebase.database.Query{}ios[0]
+    final fun (dev.gitlive.firebase.database/Query).<get-ios>(): swiftPMImport.dev.gitlive.firebase.database/FIRDatabaseQuery // dev.gitlive.firebase.database/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.database.Query(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/persistenceEnabled // dev.gitlive.firebase.database/persistenceEnabled|@dev.gitlive.firebase.database.OnDisconnect{}persistenceEnabled[0]
+    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-persistenceEnabled>(): kotlin/Boolean // dev.gitlive.firebase.database/persistenceEnabled.<get-persistenceEnabled>|<get-persistenceEnabled>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.database/persistenceEnabled // dev.gitlive.firebase.database/persistenceEnabled|@dev.gitlive.firebase.database.Query{}persistenceEnabled[0]
+    final fun (dev.gitlive.firebase.database/Query).<get-persistenceEnabled>(): kotlin/Boolean // dev.gitlive.firebase.database/persistenceEnabled.<get-persistenceEnabled>|<get-persistenceEnabled>@dev.gitlive.firebase.database.Query(){}[0]
+
+// Targets: [apple]
+final fun (dev.gitlive.firebase.database/ChildEvent.Type).dev.gitlive.firebase.database/toEventType(): swiftPMImport.dev.gitlive.firebase.database/FIRDataEventType // dev.gitlive.firebase.database/toEventType|toEventType@dev.gitlive.firebase.database.ChildEvent.Type(){}[0]
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.database.externals/DatabaseReference : dev.gitlive.firebase.database.externals/Query { // dev.gitlive.firebase.database.externals/DatabaseReference|null[0]
+    abstract val key // dev.gitlive.firebase.database.externals/DatabaseReference.key|{}key[0]
+        abstract fun <get-key>(): kotlin/String? // dev.gitlive.firebase.database.externals/DatabaseReference.key.<get-key>|<get-key>(){}[0]
+    abstract val parent // dev.gitlive.firebase.database.externals/DatabaseReference.parent|{}parent[0]
+        abstract fun <get-parent>(): dev.gitlive.firebase.database.externals/DatabaseReference? // dev.gitlive.firebase.database.externals/DatabaseReference.parent.<get-parent>|<get-parent>(){}[0]
+    abstract val root // dev.gitlive.firebase.database.externals/DatabaseReference.root|{}root[0]
+        abstract fun <get-root>(): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/DatabaseReference.root.<get-root>|<get-root>(){}[0]
+}
+
+// Targets: [js, wasmJs]
+abstract interface dev.gitlive.firebase.database.externals/ThenableReference : dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/ThenableReference|null[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database.externals/SDK_VERSION // dev.gitlive.firebase.database.externals/SDK_VERSION|{}SDK_VERSION[0]
+    final fun <get-SDK_VERSION>(): kotlin/String // dev.gitlive.firebase.database.externals/SDK_VERSION.<get-SDK_VERSION>|<get-SDK_VERSION>(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.DataSnapshot{}database[0]
+    final fun (dev.gitlive.firebase.database/DataSnapshot).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.DataSnapshot(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.OnDisconnect{}database[0]
+    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/database // dev.gitlive.firebase.database/database|@dev.gitlive.firebase.database.Query{}database[0]
+    final fun (dev.gitlive.firebase.database/Query).<get-database>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/database.<get-database>|<get-database>@dev.gitlive.firebase.database.Query(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.DataSnapshot{}js[0]
+    final fun (dev.gitlive.firebase.database/DataSnapshot).<get-js>(): dev.gitlive.firebase.database.externals/DataSnapshot // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.DataSnapshot(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.FirebaseDatabase{}js[0]
+    final fun (dev.gitlive.firebase.database/FirebaseDatabase).<get-js>(): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.FirebaseDatabase(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.OnDisconnect{}js[0]
+    final fun (dev.gitlive.firebase.database/OnDisconnect).<get-js>(): dev.gitlive.firebase.database.externals/OnDisconnect // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.OnDisconnect(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.database/js // dev.gitlive.firebase.database/js|@dev.gitlive.firebase.database.Query{}js[0]
+    final fun (dev.gitlive.firebase.database/Query).<get-js>(): dev.gitlive.firebase.database.externals/Query // dev.gitlive.firebase.database/js.<get-js>|<get-js>@dev.gitlive.firebase.database.Query(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/child(dev.gitlive.firebase.database.externals/DatabaseReference, kotlin/String): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/child|child(dev.gitlive.firebase.database.externals.DatabaseReference;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/enableLogging(kotlin/Boolean?, kotlin/Boolean? = ...) // dev.gitlive.firebase.database.externals/enableLogging|enableLogging(kotlin.Boolean?;kotlin.Boolean?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/get(dev.gitlive.firebase.database.externals/Query): kotlin.js/Promise<dev.gitlive.firebase.database.externals/DataSnapshot> // dev.gitlive.firebase.database.externals/get|get(dev.gitlive.firebase.database.externals.Query){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/getDatabase(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin/String? = ...): dev.gitlive.firebase.database.externals/Database // dev.gitlive.firebase.database.externals/getDatabase|getDatabase(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.String?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/goOffline(dev.gitlive.firebase.database.externals/Database) // dev.gitlive.firebase.database.externals/goOffline|goOffline(dev.gitlive.firebase.database.externals.Database){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/goOnline(dev.gitlive.firebase.database.externals/Database) // dev.gitlive.firebase.database.externals/goOnline|goOnline(dev.gitlive.firebase.database.externals.Database){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/limitToFirst(kotlin/Int): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/limitToFirst|limitToFirst(kotlin.Int){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/limitToLast(kotlin/Int): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/limitToLast|limitToLast(kotlin.Int){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/onDisconnect(dev.gitlive.firebase.database.externals/DatabaseReference): dev.gitlive.firebase.database.externals/OnDisconnect // dev.gitlive.firebase.database.externals/onDisconnect|onDisconnect(dev.gitlive.firebase.database.externals.DatabaseReference){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/orderByChild(kotlin/String): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByChild|orderByChild(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/orderByKey(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByKey|orderByKey(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/orderByPriority(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByPriority|orderByPriority(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/orderByValue(): dev.gitlive.firebase.database.externals/QueryConstraint // dev.gitlive.firebase.database.externals/orderByValue|orderByValue(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/query(dev.gitlive.firebase.database.externals/Query, kotlin/Array<out dev.gitlive.firebase.database.externals/QueryConstraint>...): dev.gitlive.firebase.database.externals/Query // dev.gitlive.firebase.database.externals/query|query(dev.gitlive.firebase.database.externals.Query;kotlin.Array<out|dev.gitlive.firebase.database.externals.QueryConstraint>...){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/ref(dev.gitlive.firebase.database.externals/Database, kotlin/String? = ...): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/ref|ref(dev.gitlive.firebase.database.externals.Database;kotlin.String?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.database.externals/refFromURL(dev.gitlive.firebase.database.externals/Database, kotlin/String): dev.gitlive.firebase.database.externals/DatabaseReference // dev.gitlive.firebase.database.externals/refFromURL|refFromURL(dev.gitlive.firebase.database.externals.Database;kotlin.String){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.database.externals/DataSnapshot { // dev.gitlive.firebase.database.externals/DataSnapshot|null[0]

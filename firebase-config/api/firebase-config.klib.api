@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -72,13 +73,6 @@ abstract class com.google.firebase.remoteconfig/ConfigUpdate { // com.google.fir
 }
 
 final class com.google.firebase.remoteconfig/CustomSignals { // com.google.firebase.remoteconfig/CustomSignals|null[0]
-    final val js // com.google.firebase.remoteconfig/CustomSignals.js|{}js[0]
-        // Targets: [js]
-        final fun <get-js>(): kotlin.js/Json // com.google.firebase.remoteconfig/CustomSignals.js.<get-js>|<get-js>(){}[0]
-
-        // Targets: [wasmJs]
-        final fun <get-js>(): kotlin.js/JsAny // com.google.firebase.remoteconfig/CustomSignals.js.<get-js>|<get-js>(){}[0]
-
     final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.remoteconfig/CustomSignals.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.google.firebase.remoteconfig/CustomSignals.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.google.firebase.remoteconfig/CustomSignals.toString|toString(){}[0]
@@ -91,6 +85,14 @@ final class com.google.firebase.remoteconfig/CustomSignals { // com.google.fireb
         final fun put(kotlin/String, kotlin/Long): com.google.firebase.remoteconfig/CustomSignals.Builder // com.google.firebase.remoteconfig/CustomSignals.Builder.put|put(kotlin.String;kotlin.Long){}[0]
         final fun put(kotlin/String, kotlin/String?): com.google.firebase.remoteconfig/CustomSignals.Builder // com.google.firebase.remoteconfig/CustomSignals.Builder.put|put(kotlin.String;kotlin.String?){}[0]
     }
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.remoteconfig/CustomSignals.js|{}js[0]
+        // Targets: [js]
+        final fun <get-js>(): kotlin.js/Json // com.google.firebase.remoteconfig/CustomSignals.js.<get-js>|<get-js>(){}[0]
+
+        // Targets: [wasmJs]
+        final fun <get-js>(): kotlin.js/JsAny // com.google.firebase.remoteconfig/CustomSignals.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.remoteconfig/FirebaseRemoteConfig { // com.google.firebase.remoteconfig/FirebaseRemoteConfig|null[0]
@@ -98,8 +100,6 @@ final class com.google.firebase.remoteconfig/FirebaseRemoteConfig { // com.googl
         final fun <get-all>(): kotlin.collections/Map<kotlin/String, com.google.firebase.remoteconfig/FirebaseRemoteConfigValue> // com.google.firebase.remoteconfig/FirebaseRemoteConfig.all.<get-all>|<get-all>(){}[0]
     final val info // com.google.firebase.remoteconfig/FirebaseRemoteConfig.info|{}info[0]
         final fun <get-info>(): com.google.firebase.remoteconfig/FirebaseRemoteConfigInfo // com.google.firebase.remoteconfig/FirebaseRemoteConfig.info.<get-info>|<get-info>(){}[0]
-    final val js // com.google.firebase.remoteconfig/FirebaseRemoteConfig.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // com.google.firebase.remoteconfig/FirebaseRemoteConfig.js.<get-js>|<get-js>(){}[0]
 
     final fun activate(): com.google.android.gms.tasks/Task<kotlin/Boolean> // com.google.firebase.remoteconfig/FirebaseRemoteConfig.activate|activate(){}[0]
     final fun addOnConfigUpdateListener(com.google.firebase.remoteconfig/ConfigUpdateListener): com.google.firebase.remoteconfig/ConfigUpdateListenerRegistration // com.google.firebase.remoteconfig/FirebaseRemoteConfig.addOnConfigUpdateListener|addOnConfigUpdateListener(com.google.firebase.remoteconfig.ConfigUpdateListener){}[0]
@@ -151,6 +151,14 @@ final class com.google.firebase.remoteconfig/FirebaseRemoteConfig { // com.googl
         final fun getInstance(): com.google.firebase.remoteconfig/FirebaseRemoteConfig // com.google.firebase.remoteconfig/FirebaseRemoteConfig.Companion.getInstance|getInstance(){}[0]
         final fun getInstance(com.google.firebase/FirebaseApp): com.google.firebase.remoteconfig/FirebaseRemoteConfig // com.google.firebase.remoteconfig/FirebaseRemoteConfig.Companion.getInstance|getInstance(com.google.firebase.FirebaseApp){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.remoteconfig/FirebaseRemoteConfig.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.config/FIRRemoteConfig // com.google.firebase.remoteconfig/FirebaseRemoteConfig.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.remoteconfig/FirebaseRemoteConfig.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // com.google.firebase.remoteconfig/FirebaseRemoteConfig.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.remoteconfig/FirebaseRemoteConfigSettings { // com.google.firebase.remoteconfig/FirebaseRemoteConfigSettings|null[0]
@@ -317,10 +325,6 @@ final val com.google.firebase.remoteconfig/configUpdates // com.google.firebase.
     final fun (com.google.firebase.remoteconfig/FirebaseRemoteConfig).<get-configUpdates>(): kotlinx.coroutines.flow/Flow<com.google.firebase.remoteconfig/ConfigUpdate> // com.google.firebase.remoteconfig/configUpdates.<get-configUpdates>|<get-configUpdates>@com.google.firebase.remoteconfig.FirebaseRemoteConfig(){}[0]
 final val com.google.firebase.remoteconfig/remoteConfig // com.google.firebase.remoteconfig/remoteConfig|@com.google.firebase.Firebase{}remoteConfig[0]
     final fun (com.google.firebase/Firebase).<get-remoteConfig>(): com.google.firebase.remoteconfig/FirebaseRemoteConfig // com.google.firebase.remoteconfig/remoteConfig.<get-remoteConfig>|<get-remoteConfig>@com.google.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.remoteconfig/js // dev.gitlive.firebase.remoteconfig/js|@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfigValue{}js[0]
-    final fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfigValue).<get-js>(): dev.gitlive.firebase.remoteconfig.externals/Value // dev.gitlive.firebase.remoteconfig/js.<get-js>|<get-js>@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfigValue(){}[0]
-final val dev.gitlive.firebase.remoteconfig/js // dev.gitlive.firebase.remoteconfig/js|@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig{}js[0]
-    final fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig).<get-js>(): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // dev.gitlive.firebase.remoteconfig/js.<get-js>|<get-js>@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig(){}[0]
 final val dev.gitlive.firebase.remoteconfig/remoteConfig // dev.gitlive.firebase.remoteconfig/remoteConfig|@dev.gitlive.firebase.Firebase{}remoteConfig[0]
     final fun (dev.gitlive.firebase/Firebase).<get-remoteConfig>(): dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig // dev.gitlive.firebase.remoteconfig/remoteConfig.<get-remoteConfig>|<get-remoteConfig>@dev.gitlive.firebase.Firebase(){}[0]
 
@@ -329,13 +333,38 @@ final fun (com.google.firebase/Firebase).com.google.firebase.remoteconfig/remote
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.remoteconfig/remoteConfig(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig // dev.gitlive.firebase.remoteconfig/remoteConfig|remoteConfig@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
 final fun com.google.firebase.remoteconfig/customSignals(kotlin/Function1<com.google.firebase.remoteconfig/CustomSignals.Builder, kotlin/Unit>): com.google.firebase.remoteconfig/CustomSignals // com.google.firebase.remoteconfig/customSignals|customSignals(kotlin.Function1<com.google.firebase.remoteconfig.CustomSignals.Builder,kotlin.Unit>){}[0]
 final fun com.google.firebase.remoteconfig/remoteConfigSettings(kotlin/Function1<com.google.firebase.remoteconfig/FirebaseRemoteConfigSettings.Builder, kotlin/Unit>): com.google.firebase.remoteconfig/FirebaseRemoteConfigSettings // com.google.firebase.remoteconfig/remoteConfigSettings|remoteConfigSettings(kotlin.Function1<com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings.Builder,kotlin.Unit>){}[0]
-final fun dev.gitlive.firebase.remoteconfig.externals/getBoolean(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): kotlin/Boolean // dev.gitlive.firebase.remoteconfig.externals/getBoolean|getBoolean(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
-final fun dev.gitlive.firebase.remoteconfig.externals/getRemoteConfig(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // dev.gitlive.firebase.remoteconfig.externals/getRemoteConfig|getRemoteConfig(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
-final fun dev.gitlive.firebase.remoteconfig.externals/getString(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): kotlin/String? // dev.gitlive.firebase.remoteconfig.externals/getString|getString(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
-final fun dev.gitlive.firebase.remoteconfig.externals/getValue(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): dev.gitlive.firebase.remoteconfig.externals/Value // dev.gitlive.firebase.remoteconfig.externals/getValue|getValue(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
-final fun dev.gitlive.firebase.remoteconfig.externals/onConfigUpdate(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, dev.gitlive.firebase.remoteconfig.externals/ConfigUpdateObserver): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.remoteconfig.externals/onConfigUpdate|onConfigUpdate(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;dev.gitlive.firebase.remoteconfig.externals.ConfigUpdateObserver){}[0]
 final inline fun <#A: reified kotlin/Any?> (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig).dev.gitlive.firebase.remoteconfig/get(kotlin/String): #A // dev.gitlive.firebase.remoteconfig/get|get@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig(kotlin.String){0§<kotlin.Any?>}[0]
 final suspend fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig).dev.gitlive.firebase.remoteconfig/fetch(kotlin/Long) // dev.gitlive.firebase.remoteconfig/fetch|fetch@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig(kotlin.Long){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.remoteconfig/ios // dev.gitlive.firebase.remoteconfig/ios|@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig{}ios[0]
+    final fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig).<get-ios>(): swiftPMImport.dev.gitlive.firebase.config/FIRRemoteConfig // dev.gitlive.firebase.remoteconfig/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig(){}[0]
+
+// Targets: [apple]
+final fun (platform.Foundation/NSData).dev.gitlive.firebase.remoteconfig/toByteArray(): kotlin/ByteArray // dev.gitlive.firebase.remoteconfig/toByteArray|toByteArray@platform.Foundation.NSData(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.remoteconfig/js // dev.gitlive.firebase.remoteconfig/js|@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfigValue{}js[0]
+    final fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfigValue).<get-js>(): dev.gitlive.firebase.remoteconfig.externals/Value // dev.gitlive.firebase.remoteconfig/js.<get-js>|<get-js>@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfigValue(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.remoteconfig/js // dev.gitlive.firebase.remoteconfig/js|@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig{}js[0]
+    final fun (dev.gitlive.firebase.remoteconfig/FirebaseRemoteConfig).<get-js>(): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // dev.gitlive.firebase.remoteconfig/js.<get-js>|<get-js>@dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig(){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.remoteconfig.externals/getBoolean(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): kotlin/Boolean // dev.gitlive.firebase.remoteconfig.externals/getBoolean|getBoolean(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.remoteconfig.externals/getRemoteConfig(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.remoteconfig.externals/RemoteConfig // dev.gitlive.firebase.remoteconfig.externals/getRemoteConfig|getRemoteConfig(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.remoteconfig.externals/getString(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): kotlin/String? // dev.gitlive.firebase.remoteconfig.externals/getString|getString(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.remoteconfig.externals/getValue(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, kotlin/String): dev.gitlive.firebase.remoteconfig.externals/Value // dev.gitlive.firebase.remoteconfig.externals/getValue|getValue(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.remoteconfig.externals/onConfigUpdate(dev.gitlive.firebase.remoteconfig.externals/RemoteConfig, dev.gitlive.firebase.remoteconfig.externals/ConfigUpdateObserver): kotlin/Function0<kotlin/Unit> // dev.gitlive.firebase.remoteconfig.externals/onConfigUpdate|onConfigUpdate(dev.gitlive.firebase.remoteconfig.externals.RemoteConfig;dev.gitlive.firebase.remoteconfig.externals.ConfigUpdateObserver){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.remoteconfig.externals/ConfigUpdate { // dev.gitlive.firebase.remoteconfig.externals/ConfigUpdate|null[0]

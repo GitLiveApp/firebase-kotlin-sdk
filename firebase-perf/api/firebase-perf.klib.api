@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [js, wasmJs]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, tvosArm64, tvosSimulatorArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -40,13 +41,21 @@ final class com.google.firebase.perf.metrics/HttpMetric { // com.google.firebase
         final val MAX_TRACE_NAME_LENGTH // com.google.firebase.perf.metrics/HttpMetric.Companion.MAX_TRACE_NAME_LENGTH|{}MAX_TRACE_NAME_LENGTH[0]
             final fun <get-MAX_TRACE_NAME_LENGTH>(): kotlin/Int // com.google.firebase.perf.metrics/HttpMetric.Companion.MAX_TRACE_NAME_LENGTH.<get-MAX_TRACE_NAME_LENGTH>|<get-MAX_TRACE_NAME_LENGTH>(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.perf.metrics/HttpMetric.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.perf/FIRHTTPMetric? // com.google.firebase.perf.metrics/HttpMetric.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [apple]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.perf.metrics/HttpMetric.equals|equals(kotlin.Any?){}[0]
+
+    // Targets: [apple]
+    final fun hashCode(): kotlin/Int // com.google.firebase.perf.metrics/HttpMetric.hashCode|hashCode(){}[0]
 }
 
 final class com.google.firebase.perf.metrics/Trace { // com.google.firebase.perf.metrics/Trace|null[0]
     final val attributes // com.google.firebase.perf.metrics/Trace.attributes|{}attributes[0]
         final fun <get-attributes>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.google.firebase.perf.metrics/Trace.attributes.<get-attributes>|<get-attributes>(){}[0]
-    final val js // com.google.firebase.perf.metrics/Trace.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.perf.externals/PerformanceTrace // com.google.firebase.perf.metrics/Trace.js.<get-js>|<get-js>(){}[0]
 
     final fun describeContents(): kotlin/Int // com.google.firebase.perf.metrics/Trace.describeContents|describeContents(){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.perf.metrics/Trace.equals|equals(kotlin.Any?){}[0]
@@ -74,12 +83,17 @@ final class com.google.firebase.perf.metrics/Trace { // com.google.firebase.perf
         final val MAX_TRACE_NAME_LENGTH // com.google.firebase.perf.metrics/Trace.Companion.MAX_TRACE_NAME_LENGTH|{}MAX_TRACE_NAME_LENGTH[0]
             final fun <get-MAX_TRACE_NAME_LENGTH>(): kotlin/Int // com.google.firebase.perf.metrics/Trace.Companion.MAX_TRACE_NAME_LENGTH.<get-MAX_TRACE_NAME_LENGTH>|<get-MAX_TRACE_NAME_LENGTH>(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.perf.metrics/Trace.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.perf/FIRTrace? // com.google.firebase.perf.metrics/Trace.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.perf.metrics/Trace.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.perf.externals/PerformanceTrace // com.google.firebase.perf.metrics/Trace.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.perf/FirebasePerformance { // com.google.firebase.perf/FirebasePerformance|null[0]
-    final val js // com.google.firebase.perf/FirebasePerformance.js|{}js[0]
-        final fun <get-js>(): dev.gitlive.firebase.perf.externals/FirebasePerformance // com.google.firebase.perf/FirebasePerformance.js.<get-js>|<get-js>(){}[0]
-
     final var isPerformanceCollectionEnabled // com.google.firebase.perf/FirebasePerformance.isPerformanceCollectionEnabled|{}isPerformanceCollectionEnabled[0]
         final fun <get-isPerformanceCollectionEnabled>(): kotlin/Boolean // com.google.firebase.perf/FirebasePerformance.isPerformanceCollectionEnabled.<get-isPerformanceCollectionEnabled>|<get-isPerformanceCollectionEnabled>(){}[0]
         final fun <set-isPerformanceCollectionEnabled>(kotlin/Boolean) // com.google.firebase.perf/FirebasePerformance.isPerformanceCollectionEnabled.<set-isPerformanceCollectionEnabled>|<set-isPerformanceCollectionEnabled>(kotlin.Boolean){}[0]
@@ -123,6 +137,14 @@ final class com.google.firebase.perf/FirebasePerformance { // com.google.firebas
         final fun getInstance(): com.google.firebase.perf/FirebasePerformance // com.google.firebase.perf/FirebasePerformance.Companion.getInstance|getInstance(){}[0]
         final fun startTrace(kotlin/String): com.google.firebase.perf.metrics/Trace // com.google.firebase.perf/FirebasePerformance.Companion.startTrace|startTrace(kotlin.String){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.perf/FirebasePerformance.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.perf/FIRPerformance // com.google.firebase.perf/FirebasePerformance.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.perf/FirebasePerformance.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.perf.externals/FirebasePerformance // com.google.firebase.perf/FirebasePerformance.js.<get-js>|<get-js>(){}[0]
 }
 
 final class dev.gitlive.firebase.perf.metrics/Trace { // dev.gitlive.firebase.perf.metrics/Trace|null[0]
@@ -162,21 +184,41 @@ open class dev.gitlive.firebase.perf/FirebasePerformanceException : com.google.f
 
 final val com.google.firebase.perf/performance // com.google.firebase.perf/performance|@com.google.firebase.Firebase{}performance[0]
     final fun (com.google.firebase/Firebase).<get-performance>(): com.google.firebase.perf/FirebasePerformance // com.google.firebase.perf/performance.<get-performance>|<get-performance>@com.google.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.perf.metrics/js // dev.gitlive.firebase.perf.metrics/js|@dev.gitlive.firebase.perf.metrics.Trace{}js[0]
-    final fun (dev.gitlive.firebase.perf.metrics/Trace).<get-js>(): dev.gitlive.firebase.perf.externals/PerformanceTrace // dev.gitlive.firebase.perf.metrics/js.<get-js>|<get-js>@dev.gitlive.firebase.perf.metrics.Trace(){}[0]
-final val dev.gitlive.firebase.perf/js // dev.gitlive.firebase.perf/js|@dev.gitlive.firebase.perf.FirebasePerformance{}js[0]
-    final fun (dev.gitlive.firebase.perf/FirebasePerformance).<get-js>(): dev.gitlive.firebase.perf.externals/FirebasePerformance // dev.gitlive.firebase.perf/js.<get-js>|<get-js>@dev.gitlive.firebase.perf.FirebasePerformance(){}[0]
 final val dev.gitlive.firebase.perf/performance // dev.gitlive.firebase.perf/performance|@dev.gitlive.firebase.Firebase{}performance[0]
     final fun (dev.gitlive.firebase/Firebase).<get-performance>(): dev.gitlive.firebase.perf/FirebasePerformance // dev.gitlive.firebase.perf/performance.<get-performance>|<get-performance>@dev.gitlive.firebase.Firebase(){}[0]
 
-final fun (dev.gitlive.firebase.perf/FirebasePerformance).dev.gitlive.firebase.perf/isInstrumentationEnabled(): kotlin/Boolean // dev.gitlive.firebase.perf/isInstrumentationEnabled|isInstrumentationEnabled@dev.gitlive.firebase.perf.FirebasePerformance(){}[0]
-final fun (dev.gitlive.firebase.perf/FirebasePerformance).dev.gitlive.firebase.perf/setInstrumentationEnabled(kotlin/Boolean) // dev.gitlive.firebase.perf/setInstrumentationEnabled|setInstrumentationEnabled@dev.gitlive.firebase.perf.FirebasePerformance(kotlin.Boolean){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.perf/performance(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.perf/FirebasePerformance // dev.gitlive.firebase.perf/performance|performance@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
-final fun dev.gitlive.firebase.perf.externals/getPerformance(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.perf.externals/FirebasePerformance // dev.gitlive.firebase.perf.externals/getPerformance|getPerformance(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
-final fun dev.gitlive.firebase.perf.externals/trace(dev.gitlive.firebase.perf.externals/FirebasePerformance, kotlin/String): dev.gitlive.firebase.perf.externals/PerformanceTrace // dev.gitlive.firebase.perf.externals/trace|trace(dev.gitlive.firebase.perf.externals.FirebasePerformance;kotlin.String){}[0]
 final inline fun (com.google.firebase.perf.metrics/HttpMetric).com.google.firebase.perf/trace(kotlin/Function1<com.google.firebase.perf.metrics/HttpMetric, kotlin/Unit>) // com.google.firebase.perf/trace|trace@com.google.firebase.perf.metrics.HttpMetric(kotlin.Function1<com.google.firebase.perf.metrics.HttpMetric,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (com.google.firebase.perf.metrics/Trace).com.google.firebase.perf/trace(kotlin/Function1<com.google.firebase.perf.metrics/Trace, #A>): #A // com.google.firebase.perf/trace|trace@com.google.firebase.perf.metrics.Trace(kotlin.Function1<com.google.firebase.perf.metrics.Trace,0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> com.google.firebase.perf/trace(kotlin/String, kotlin/Function1<com.google.firebase.perf.metrics/Trace, #A>): #A // com.google.firebase.perf/trace|trace(kotlin.String;kotlin.Function1<com.google.firebase.perf.metrics.Trace,0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.perf.metrics/ios // dev.gitlive.firebase.perf.metrics/ios|@dev.gitlive.firebase.perf.metrics.Trace{}ios[0]
+    final fun (dev.gitlive.firebase.perf.metrics/Trace).<get-ios>(): swiftPMImport.dev.gitlive.firebase.perf/FIRTrace? // dev.gitlive.firebase.perf.metrics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.perf.metrics.Trace(){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.perf/ios // dev.gitlive.firebase.perf/ios|@dev.gitlive.firebase.perf.FirebasePerformance{}ios[0]
+    final fun (dev.gitlive.firebase.perf/FirebasePerformance).<get-ios>(): swiftPMImport.dev.gitlive.firebase.perf/FIRPerformance // dev.gitlive.firebase.perf/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.perf.FirebasePerformance(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.perf.metrics/js // dev.gitlive.firebase.perf.metrics/js|@dev.gitlive.firebase.perf.metrics.Trace{}js[0]
+    final fun (dev.gitlive.firebase.perf.metrics/Trace).<get-js>(): dev.gitlive.firebase.perf.externals/PerformanceTrace // dev.gitlive.firebase.perf.metrics/js.<get-js>|<get-js>@dev.gitlive.firebase.perf.metrics.Trace(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.perf/js // dev.gitlive.firebase.perf/js|@dev.gitlive.firebase.perf.FirebasePerformance{}js[0]
+    final fun (dev.gitlive.firebase.perf/FirebasePerformance).<get-js>(): dev.gitlive.firebase.perf.externals/FirebasePerformance // dev.gitlive.firebase.perf/js.<get-js>|<get-js>@dev.gitlive.firebase.perf.FirebasePerformance(){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.perf/FirebasePerformance).dev.gitlive.firebase.perf/isInstrumentationEnabled(): kotlin/Boolean // dev.gitlive.firebase.perf/isInstrumentationEnabled|isInstrumentationEnabled@dev.gitlive.firebase.perf.FirebasePerformance(){}[0]
+
+// Targets: [js, wasmJs]
+final fun (dev.gitlive.firebase.perf/FirebasePerformance).dev.gitlive.firebase.perf/setInstrumentationEnabled(kotlin/Boolean) // dev.gitlive.firebase.perf/setInstrumentationEnabled|setInstrumentationEnabled@dev.gitlive.firebase.perf.FirebasePerformance(kotlin.Boolean){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.perf.externals/getPerformance(dev.gitlive.firebase.externals/FirebaseApp? = ...): dev.gitlive.firebase.perf.externals/FirebasePerformance // dev.gitlive.firebase.perf.externals/getPerformance|getPerformance(dev.gitlive.firebase.externals.FirebaseApp?){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase.perf.externals/trace(dev.gitlive.firebase.perf.externals/FirebasePerformance, kotlin/String): dev.gitlive.firebase.perf.externals/PerformanceTrace // dev.gitlive.firebase.perf.externals/trace|trace(dev.gitlive.firebase.perf.externals.FirebasePerformance;kotlin.String){}[0]
 
 // Targets: [js]
 abstract interface dev.gitlive.firebase.perf.externals/FirebasePerformance { // dev.gitlive.firebase.perf.externals/FirebasePerformance|null[0]
