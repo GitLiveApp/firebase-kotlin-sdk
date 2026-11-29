@@ -36,10 +36,11 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 ```
 
 The klib dump (`api/<module>.klib.api`, binary-compatibility-validator's experimental klib validation) covers every non-JVM
-target in one file. On Linux only the JS and Wasm targets build, so `apiDump` there keeps the Apple declarations the committed
-file already has (and writes an empty file for an Apple-only module such as firebase-crashlytics); the "Lint and API Checks"
-workflow runs `klibApiDump` on macOS and commits the complete dump, so a locally regenerated dump is a draft the workflow
-finishes. A declaration restricted to some targets appears under its own `// Targets: [...]` line.
+target in one file. On Linux only the JS and Wasm targets build (`kotlin.native.enableKlibsCrossCompilation=false` in
+gradle.properties tells binary-compatibility-validator so), so `apiCheck` there validates those two against the committed dump,
+and `apiDump` leaves the klib dumps alone (the root build script disables `klibApiDump` off macOS, as the inferred dump is
+wrong): the "Lint and API Checks" workflow runs `klibApiDump` on macOS and commits the result, so a klib API change made on
+Linux gets its dump from that workflow, or from a Mac. A declaration restricted to some targets appears under its own `// Targets: [...]` line.
 
 ## Key Versions (gradle/libs.versions.toml)
 
