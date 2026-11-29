@@ -189,6 +189,14 @@ kotlin {
                 }
             }
         }
+
+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets, as firebase-java-sdk
+        // ports the Android messaging API (whose operations are unsupported on the JVM).
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmMain") {
+                kotlin.srcDir("src/androidMain/kotlin")
+            }
+        }
     }
 }
 
@@ -199,9 +207,7 @@ stripHeaderStubs(
             attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
         }?.files ?: files()
     }),
-    jvmReferenceJars = files(),
-    // firebase-java-sdk has no Cloud Messaging: the JVM actuals are real code, not stubs.
-    jvmStubs = false,
+    jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
 )
 
 registerAndroidSourceCompat("firebase-messaging/api.txt")

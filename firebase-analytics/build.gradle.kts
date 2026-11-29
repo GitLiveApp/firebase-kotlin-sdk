@@ -188,8 +188,16 @@ kotlin {
             }
         }
 
+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets, as firebase-java-sdk
+        // ports the Android analytics API (as a no-op).
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmMain") {
+                kotlin.srcDir("src/androidMain/kotlin")
+            }
+        }
+
         // The test written against the com.google.firebase.analytics API is shared by every test target but the JVM, where
-        // analytics is a no-op (it asserts on what the platform SDK receives).
+        // firebase-java-sdk's analytics is a no-op (it asserts on what the platform SDK receives).
         val androidSdkCompatTest = "src/androidSdkCompatTest/kotlin"
         if (supportedPlatforms.contains(TargetPlatform.Js) || supportedPlatforms.contains(TargetPlatform.WasmJs) || supportedPlatforms.supportsApple()) {
             getByName("nonJvmTest") { kotlin.srcDir(androidSdkCompatTest) }
@@ -201,9 +209,8 @@ kotlin {
     }
 }
 
-// android.os.Bundle and the com.google.firebase.analytics classes are header stubs on Android (verified against the platform and
-// the Analytics SDK). firebase-java-sdk has no analytics, so the JVM ships the module's own no-op implementation of the
-// com.google.firebase.analytics classes and only stubs android.os.Bundle (verified against firebase-java-sdk's).
+// android.os.Bundle and the com.google.firebase.analytics classes are header stubs: verified against the platform and the
+// Analytics SDK on Android, and against firebase-java-sdk (whose analytics is a no-op) on the JVM.
 stripHeaderStubs(
     packageDirs = listOf("com/google/firebase", "android/os"),
     androidReferenceJars = files({
@@ -214,7 +221,6 @@ stripHeaderStubs(
         dependencies + files(android.bootClasspath)
     }),
     jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
-    jvmKeepClasses = listOf("com/google/firebase/analytics/"),
 )
 // firebase-analytics is not open source, so its api.txt is generated from the published classes rather than downloaded.
 registerAndroidSourceCompat(

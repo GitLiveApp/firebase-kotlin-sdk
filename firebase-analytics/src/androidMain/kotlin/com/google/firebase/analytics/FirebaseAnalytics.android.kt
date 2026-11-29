@@ -15,7 +15,8 @@ import kotlin.jvm.JvmStatic
 
 /*
  * Header stub for com.google.firebase:firebase-analytics (see buildSrc utils/HeaderStubs.kt): compiled against, verified
- * to match the real class, and deleted from the output so the real SDK binds at runtime.
+ * to match the real class (the Android SDK's, or firebase-java-sdk's no-op on the JVM), and deleted from the output so
+ * the real SDK binds at runtime.
  */
 public actual class FirebaseAnalytics private constructor() {
     internal actual val native: NativeAnalytics get() = stub()

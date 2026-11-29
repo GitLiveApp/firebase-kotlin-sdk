@@ -5,6 +5,11 @@
 package dev.gitlive.firebase.analytics.internal
 
 import android.os.Bundle
+import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.FirebaseAnalytics
+
+/** A [FirebaseAnalytics] over the platform client of [app]; repeated lookups are equal as on Android, as it compares the client. */
+internal actual fun compatAnalytics(app: FirebaseApp?): FirebaseAnalytics = FirebaseAnalytics.create(nativeAnalytics(app))
 
 /** The bundle's values as the platform SDK takes them: nested bundles as maps and bundle arrays as lists. */
 internal fun Bundle.toParameters(): Map<String, Any?> = map.mapValues { (_, value) -> value.toParameter() }

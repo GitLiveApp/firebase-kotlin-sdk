@@ -7,8 +7,9 @@ package com.google.firebase.messaging
 import dev.gitlive.firebase.messaging.WRITE_TO_PARCEL_ANDROID_ONLY
 import android.net.Uri
 /*
- * firebase-java-sdk has no Cloud Messaging and the Apple and JS SDKs deliver messages through their own APIs, so off
- * Android a RemoteMessage is a plain value built with RemoteMessage.Builder.
+ * On Android and the JVM RemoteMessage is a header stub for the SDK's class (firebase-java-sdk's on the JVM); the Apple
+ * and JS SDKs deliver messages through their own APIs, so there a RemoteMessage is a plain value built with
+ * RemoteMessage.Builder.
  */
 
 public actual class RemoteMessage internal constructor(
