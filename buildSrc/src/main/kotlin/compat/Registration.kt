@@ -11,7 +11,9 @@ import org.gradle.api.attributes.Attribute
  *   `androidSdk.apiRef` Gradle property) into `api/android-sdk/`, and generates the `api.txt` of the [generated] modules,
  *   which are not open source, from their published classes (see [AndroidSdkApiJarDumper]);
  * - `androidSourceCompatDump` writes `api/android-sdk-compat.txt` from `api/android/<module>.api`;
- * - `androidSourceCompatCheck` (part of `check`) fails if that report is out of date.
+ * - `androidSourceCompatCheck` (part of `check`) fails if that report is out of date;
+ * - `commonSourceCompatCheck` (part of `check`) fails if a member the report counts as available, or declares deprecated,
+ *   is not in the klib ABI dump `api/<module>.klib.api`, and so not visible to common code (see [CommonSourceCompat]).
  *
  * `api/android-sdk/exclusions.txt` may list members (`com.google.firebase.FirebaseApp#getApplicationContext`), single
  * overloads (`com.google.firebase.Timestamp#<init>(Date)`) or classes (`com.google.firebase.provider.*`) that are
@@ -71,7 +73,17 @@ fun Project.registerAndroidSourceCompat(vararg androidSdkApiFiles: String, gener
         configure(true)
         outputs.upToDateWhen { false }
     }
-    tasks.matching { it.name == "check" }.configureEach { dependsOn(check) }
+    val commonCheck = tasks.register("commonSourceCompatCheck", CommonSourceCompatTask::class.java) {
+        group = "api"
+        description = "Fails if a member api/android-sdk-compat.txt counts as available is not visible to common code (api/${project.name}.klib.api)"
+        moduleName.set(project.name)
+        reportFile.set(layout.projectDirectory.file("api/android-sdk-compat.txt"))
+        klibDump.set(layout.projectDirectory.file("api/${project.name}.klib.api"))
+        onlyIf("the module has a klib ABI dump") { klibDump.get().asFile.exists() }
+        outputs.upToDateWhen { false }
+        mustRunAfter(check, tasks.matching { it.name == "androidSourceCompatDump" || it.name == "klibApiDump" || it.name == "apiDump" })
+    }
+    tasks.matching { it.name == "check" }.configureEach { dependsOn(check, commonCheck) }
 }
 
 /**
