@@ -29,6 +29,25 @@ buildscript {
     }
 }
 
+apiValidation {
+    @OptIn(kotlinx.validation.ExperimentalBCVApi::class)
+    klib {
+        enabled = true
+    }
+}
+
+// The klib dump covers the Apple targets, which only a macOS host builds (every module's Apple klib imports Firebase through a
+// SwiftPM cinterop). Elsewhere binary-compatibility-validator would infer them from the committed dump, which comes out wrong
+// (a JS-only declaration is promoted to common) and is impossible for an Apple-only module such as firebase-crashlytics, so on
+// other hosts the klib dump tasks are disabled: apiDump leaves the committed klib dumps as they are and the Lint and API Checks
+// workflow, which runs on macOS, maintains them. klibApiCheck still runs here over the targets this host builds (see
+// kotlin.native.enableKlibsCrossCompilation in gradle.properties).
+if (!System.getProperty("os.name").startsWith("Mac")) {
+    gradle.taskGraph.whenReady {
+        allTasks.filter { it.name == "klibApiDump" || it.name == "klibApiMergeInferred" || it.name.endsWith("ApiInfer") }.forEach { it.enabled = false }
+    }
+}
+
 val compileSdkVersion by extra(34)
 val targetSdkVersion by extra(34)
 val minSdkVersion by extra(23)

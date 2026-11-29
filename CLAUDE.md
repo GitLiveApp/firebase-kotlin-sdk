@@ -19,9 +19,9 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 ./gradlew formatKotlin
 
 # API compatibility
-./gradlew apiDump         # update .api files after public API changes
+./gradlew apiDump         # update the .api files after public API changes: api/android/ and api/jvm/ (JVM ABI) and api/<module>.klib.api (the merged non-JVM ABI)
 ./gradlew apiCheck        # validate no breaking changes
-./gradlew :<module>:androidSourceCompatDump   # modules with api/android-sdk/ (firebase-app, firebase-installations): regenerate api/android-sdk-compat.txt, checked by `check`
+./gradlew :<module>:androidSourceCompatDump   # modules with api/android-sdk/: regenerate api/android-sdk-compat.txt, checked by `check`
 
 # Tests by platform
 ./gradlew jvmTest
@@ -34,6 +34,13 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 # Publish locally
 ./gradlew publishToMavenLocal
 ```
+
+The klib dump (`api/<module>.klib.api`, binary-compatibility-validator's experimental klib validation) covers every non-JVM
+target in one file. On Linux only the JS and Wasm targets build (`kotlin.native.enableKlibsCrossCompilation=false` in
+gradle.properties tells binary-compatibility-validator so), so `apiCheck` there validates those two against the committed dump,
+and `apiDump` leaves the klib dumps alone (the root build script disables `klibApiDump` off macOS, as the inferred dump is
+wrong): the "Lint and API Checks" workflow runs `klibApiDump` on macOS and commits the result, so a klib API change made on
+Linux gets its dump from that workflow, or from a Mac. A declaration restricted to some targets appears under its own `// Targets: [...]` line.
 
 ## Key Versions (gradle/libs.versions.toml)
 

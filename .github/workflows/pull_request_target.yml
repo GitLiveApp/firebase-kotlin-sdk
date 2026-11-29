@@ -62,8 +62,13 @@ jobs:
 
           api_dump_tasks=""
           for module in $changed_modules; do
-            if [ -d "$module/api/android" ] || find "$module/api" -maxdepth 1 -name '*.api' -print -quit | grep -q .; then
+            if [ -d "$module/api/android" ] || find "$module/api" -maxdepth 1 -name '*.api' ! -name '*.klib.api' -print -quit | grep -q .; then
               api_dump_tasks="$api_dump_tasks :${module}:androidApiDump"
+            fi
+            # The klib dump merges every non-JVM target; this job runs on macOS so the Apple targets are dumped rather than
+            # inferred from the committed file.
+            if find "$module/api" -maxdepth 1 -name '*.klib.api' -print -quit | grep -q .; then
+              api_dump_tasks="$api_dump_tasks :${module}:klibApiDump"
             fi
             if [ -d "$module/api/jvm" ]; then
               api_dump_tasks="$api_dump_tasks :${module}:jvmApiDump"
