@@ -8,12 +8,5 @@
 
 package dev.gitlive.firebase.perf.metrics
 
-import dev.gitlive.firebase.perf.session.PerfSession
-
 /** The underlying Firebase Android SDK object. */
 public val Trace.android: com.google.firebase.perf.metrics.Trace get() = compat
-
-/** Android-only: associates this trace with a [PerfSession]. */
-public fun Trace.updateSession(session: PerfSession) {
-    compat.updateSession(session.android)
-}

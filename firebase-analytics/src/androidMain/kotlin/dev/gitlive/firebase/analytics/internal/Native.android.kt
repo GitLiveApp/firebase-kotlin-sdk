@@ -11,7 +11,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
 import dev.gitlive.firebase.analytics.stub
 
-/** Unused on Android, where [FirebaseAnalytics] is a header stub for the real class. */
+/** Unused on Android and the JVM, where [FirebaseAnalytics] is a header stub for the real class. */
 internal actual class NativeAnalytics {
     actual fun logEvent(name: String, params: Bundle?): Unit = stub()
     actual fun setDefaultEventParameters(parameters: Bundle?): Unit = stub()
@@ -28,7 +28,7 @@ internal actual class NativeAnalytics {
 
 internal actual fun nativeAnalytics(app: FirebaseApp?): NativeAnalytics = stub()
 
-/** Analytics is per process on Android; `Firebase.analytics` is the real SDK's `AnalyticsKt.getAnalytics`. */
+/** Analytics is per process on Android and the JVM; `Firebase.analytics` is the real SDK's `AnalyticsKt.getAnalytics`. */
 internal actual fun compatAnalytics(app: FirebaseApp?): FirebaseAnalytics = com.google.firebase.Firebase.analytics
 
 internal actual fun Map<String, Any?>.toBundle(): Bundle = Bundle().also { bundle ->

@@ -9,7 +9,8 @@ import dev.gitlive.firebase.analytics.stub
 /*
  * Header stub for android.os.Bundle (see buildSrc utils/HeaderStubs.kt): it only satisfies the `expect` declaration at
  * compile time and is deleted from the compilation output, so the platform class binds at runtime. Every member must
- * exist on the real class with the same JVM signature (verified by the build against the Android platform jar).
+ * exist on the real class with the same JVM signature (verified by the build against the Android platform jar, and
+ * against firebase-java-sdk's class on the JVM).
  */
 public actual class Bundle : Parcelable {
     public actual constructor()

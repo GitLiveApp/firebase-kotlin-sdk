@@ -15,7 +15,8 @@ import dev.gitlive.firebase.messaging.stub
 
 /*
  * Header stubs for com.google.firebase:firebase-messaging (see buildSrc utils/HeaderStubs.kt): compiled against,
- * verified to match the real classes, and deleted from the output so the real SDK binds at runtime.
+ * verified to match the real classes (the Android SDK's, or firebase-java-sdk's on the JVM, where every operation
+ * fails with UnsupportedOperationException), and deleted from the output so the real SDK binds at runtime.
  */
 
 public actual class FirebaseMessaging private constructor() {

@@ -4,4 +4,4 @@
 
 package dev.gitlive.firebase.analytics
 
-internal fun stub(): Nothing = throw UnsupportedOperationException("Header stub; the real Android class is used at runtime")
+internal fun stub(): Nothing = throw UnsupportedOperationException("Header stub; the real Firebase Android SDK class is used at runtime")

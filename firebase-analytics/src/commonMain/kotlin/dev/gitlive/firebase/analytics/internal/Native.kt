@@ -10,9 +10,9 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 
 /**
- * The platform analytics client behind [FirebaseAnalytics] on the platforms where that class is real code (Apple, JS
- * and the JVM, where it is a no-op as firebase-java-sdk has no analytics). On Android [FirebaseAnalytics] is a header
- * stub for the real class, so this is never used there.
+ * The platform analytics client behind [FirebaseAnalytics] on the platforms where that class is real code (Apple and
+ * JS). On Android and the JVM [FirebaseAnalytics] is a header stub for the real class (firebase-java-sdk's no-op on the
+ * JVM), so this is never used there.
  */
 internal expect class NativeAnalytics {
     fun logEvent(name: String, params: Bundle?)

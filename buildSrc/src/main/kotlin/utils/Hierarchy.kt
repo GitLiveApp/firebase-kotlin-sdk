@@ -12,8 +12,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
  * - `nonJvmMain` (js, wasmJs, apple): shared pure-Kotlin implementations of Android SDK types that Android/JVM get from
  *   the real Play Services classes (e.g. `com.google.android.gms.tasks.Task`).
  *
- * - `nonAndroidMain` (jvm, js, wasmJs, apple): shared pure-Kotlin implementations for modules that `firebase-java-sdk` does
- *   not provide at all, so the JVM gets real classes rather than header stubs (e.g. `FirebaseAnalytics`).
+ * - `nonAndroidMain` (jvm, js, wasmJs, apple): shared pure-Kotlin implementations for what `firebase-java-sdk` does not
+ *   provide, so the JVM gets real classes rather than header stubs (unused since firebase-java-sdk 0.8.3 ports every module).
  *
  * An API the JS SDK lacks is not split out into a source set: it is declared in common and its JS actual carries the
  * `@dev.gitlive.firebase.UnsupportedOnJs` marker.

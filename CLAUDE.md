@@ -19,9 +19,9 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 ./gradlew formatKotlin
 
 # API compatibility
-./gradlew apiDump         # update .api files after public API changes
+./gradlew apiDump         # update the .api files after public API changes: api/android/ and api/jvm/ (JVM ABI) and api/<module>.klib.api (the merged non-JVM ABI)
 ./gradlew apiCheck        # validate no breaking changes
-./gradlew :<module>:androidSourceCompatDump   # modules with api/android-sdk/ (firebase-app, firebase-installations): regenerate api/android-sdk-compat.txt, checked by `check`
+./gradlew :<module>:androidSourceCompatDump   # modules with api/android-sdk/: regenerate api/android-sdk-compat.txt, checked by `check`
 
 # Tests by platform
 ./gradlew jvmTest
@@ -35,9 +35,16 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 ./gradlew publishToMavenLocal
 ```
 
+The klib dump (`api/<module>.klib.api`, binary-compatibility-validator's experimental klib validation) covers every non-JVM
+target in one file. On Linux only the JS and Wasm targets build (`kotlin.native.enableKlibsCrossCompilation=false` in
+gradle.properties tells binary-compatibility-validator so), so `apiCheck` there validates those two against the committed dump,
+and `apiDump` leaves the klib dumps alone (the root build script disables `klibApiDump` off macOS, as the inferred dump is
+wrong): the "Lint and API Checks" workflow runs `klibApiDump` on macOS and commits the result, so a klib API change made on
+Linux gets its dump from that workflow, or from a Mac. A declaration restricted to some targets appears under its own `// Targets: [...]` line.
+
 ## Key Versions (gradle/libs.versions.toml)
 
-- Kotlin: 2.4.20 (2.4+ is required by the SwiftPM import used on Apple targets)
+- Kotlin: 2.4.21 (2.4+ is required by the SwiftPM import used on Apple targets)
 - Coroutines: 1.10.2
 - Serialization: 1.9.0
 - Firebase BOM: 34.18.0
@@ -66,7 +73,7 @@ Android, iOS (arm64, x64, simulatorArm64), macOS (arm64), tvOS (arm64, simulator
 ## Important Notes
 
 - iOS/macOS/tvOS consume the Firebase iOS SDK via Kotlin's Swift Package Manager integration (`swiftPMDependencies`, Kotlin 2.4+). Firebase is not bundled in the klibs; each module publishes its `firebase-ios-sdk` SwiftPM dependency as Maven metadata, which consumers inherit transitively. Because of that metadata, the Kotlin Gradle plugin fails consumers on the Kotlin CocoaPods plugin, or on direct integration without the generated linkage package in Xcode, until they migrate to SwiftPM integration. See `documentation/ios-firebase-linking.md`.
-- After changing `firebase-ios-sdk` in `gradle/libs.versions.toml`, run `rm -rf build/kotlin/swiftPMXcodeDumps` before building on macOS. Kotlin 2.4.20 keeps the SwiftPM xcodebuild state in shared folders under the root `build/kotlin/` and can reuse it after a version change, failing with "module.modulemap has been modified" (KT-88106, fix planned for Kotlin 2.5.0).
+- After changing `firebase-ios-sdk` in `gradle/libs.versions.toml`, run `rm -rf build/kotlin/swiftPMXcodeDumps` before building on macOS. Kotlin 2.4.20 and 2.4.21 keep the SwiftPM xcodebuild state in shared folders under the root `build/kotlin/` and can reuse it after a version change, failing with "module.modulemap has been modified" (KT-88106, fixed in Kotlin 2.5.0).
 - JS target uses Firebase Web SDK.
 - Binary compatibility is validated on every PR via the kotlinx binary compatibility validator — breaking changes require a major version bump.
 
@@ -75,7 +82,7 @@ Android, iOS (arm64, x64, simulatorArm64), macOS (arm64), tvOS (arm64, simulator
 Some platform code is hand-mirrored with **no compiler enforcement that the copies stay in sync**. A change to one side must be made to the other, in the same commit.
 
 - **`jsMain` ↔ `wasmJsMain`** (~3,900 / ~4,200 lines, all modules with a JS target) and **`jsTest` ↔ `wasmJsTest`**. Every JS change has to be made twice. `test-utils/src/wasmJsMain` additionally re-implements JS-value conversion a third time, because it cannot depend on `firebase-common`. The `com.google.firebase` actuals in `jsMain` (`*.js.kt`) are mirrored as `*.wasmJs.kt` in `wasmJsMain`; `nonJvmMain` is source compiled for js, wasmJs and apple alike, so it is shared rather than mirrored.
-- **`androidMain` ↔ `jvmMain`**, but **only** in `firebase-auth`, `firebase-analytics`, `firebase-crashlytics` and `firebase-messaging`. The other 10 modules share source physically via `kotlin.srcDir("src/androidMain/kotlin")` in their `jvmMain` source set, so drift there is impossible and no manual sync is needed.
+- **`androidMain` ↔ `jvmMain`**, but **only** in `firebase-auth` and `firebase-crashlytics`. The other 12 modules share source physically via `kotlin.srcDir("src/androidMain/kotlin")` in their `jvmMain` source set, so drift there is impossible and no manual sync is needed.
 
 `androidUnitTest` and `jvmTest` are **not** mirrors — those files are per-platform `actual` test config (test context, `@Ignore` aliasing) and are expected to differ.
 

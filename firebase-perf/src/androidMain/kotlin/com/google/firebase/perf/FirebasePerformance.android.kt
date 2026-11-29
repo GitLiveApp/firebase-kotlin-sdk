@@ -12,7 +12,8 @@ import kotlin.jvm.JvmField
 
 /*
  * Header stubs for com.google.firebase:firebase-perf (see buildSrc utils/HeaderStubs.kt): compiled against, verified
- * to match the real classes, and deleted from the output so the real SDK binds at runtime.
+ * to match the real classes (the Android SDK's, or firebase-java-sdk's in-memory ones on the JVM), and deleted from the
+ * output so the real SDK binds at runtime.
  */
 
 public actual class FirebasePerformance private constructor() {
