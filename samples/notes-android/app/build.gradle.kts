@@ -33,7 +33,7 @@ kotlin {
 
 dependencies {
     // KMP: implementation(project(":shared")) replaces the Firebase dependencies below, which move to
-    // shared/build.gradle.kts as `commonMain.dependencies { api("dev.gitlive:firebase-<module>:3.0.0-beta1") }`, one per
+    // shared/build.gradle.kts as `commonMain.dependencies { api("dev.gitlive:firebase-<module>:3.0.0-rc1") }`, one per
     // module, without the BoM: `api`, because the app keeps using Task, FirebaseUser and Task.await() through the shared
     // classes (or keep the app's direct dependencies below as well). On Android each Firebase Kotlin SDK module depends
     // on the same com.google.firebase:firebase-<module>, so the app's classpath is unchanged.
