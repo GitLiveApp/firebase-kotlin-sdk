@@ -16,9 +16,10 @@ let package = Package(
     .library(name: "FirebaseDataConnectObjC", targets: ["FirebaseDataConnectObjC"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/firebase/data-connect-ios-sdk.git", from: "11.12.6"),
+    // 11.12.7 is the first release that accepts firebase-ios-sdk 13 (on the Swift 6.2.3 toolchain Firebase 13 needs).
+    .package(url: "https://github.com/firebase/data-connect-ios-sdk.git", from: "11.12.8"),
     // FirebaseCore for FirebaseApp.app(name:); the version is the firebase-ios-sdk version of gradle/libs.versions.toml.
-    .package(url: "https://github.com/firebase/firebase-ios-sdk.git", from: "12.17.0"),
+    .package(url: "https://github.com/firebase/firebase-ios-sdk.git", from: "13.1.1"),
   ],
   targets: [
     .target(
