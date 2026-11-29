@@ -20,6 +20,7 @@ The following libraries are available for the various Firebase products.
 | [Cloud Firestore](https://firebase.google.com/docs/firestore)                   | [`dev.gitlive:firebase-firestore:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-firestore/3.0.0-beta1/pom)         | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-firestore/src/commonMain/kotlin/dev/gitlive/firebase/firestore/firestore.kt)            |
 | [Cloud Functions](https://firebase.google.com/docs/functions)                   | [`dev.gitlive:firebase-functions:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-functions/3.0.0-beta1/pom)         | [![93%](https://img.shields.io/badge/-93%25-green?style=flat-square)](/firebase-functions/src/commonMain/kotlin/dev/gitlive/firebase/functions/functions.kt)             |
 | [Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)             | [`dev.gitlive:firebase-messaging:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-messaging/3.0.0-beta1/pom)         | [![96%](https://img.shields.io/badge/-96%25-green?style=flat-square)](/firebase-messaging/src/commonMain/kotlin/dev/gitlive/firebase/messaging/messaging.kt)           |
+| [Data Connect](https://firebase.google.com/docs/data-connect)                   | [`dev.gitlive:firebase-dataconnect:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-dataconnect/3.0.0-beta1/pom)     | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-dataconnect/src/commonMain/kotlin/dev/gitlive/firebase/dataconnect/dataconnect.kt)             |
 | [Cloud Storage](https://firebase.google.com/docs/storage)                       | [`dev.gitlive:firebase-storage:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-storage/3.0.0-beta1/pom)             | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-storage/src/commonMain/kotlin/dev/gitlive/firebase/storage/storage.kt)                  |
 | [Installations](https://firebase.google.com/docs/projects/manage-installations) | [`dev.gitlive:firebase-installations:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-installations/3.0.0-beta1/pom) | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-installations/src/commonMain/kotlin/dev/gitlive/firebase/installations/installations.kt) |
 | [Remote Config](https://firebase.google.com/docs/remote-config)                 | [`dev.gitlive:firebase-config:3.0.0-beta1`](https://search.maven.org/artifact/dev.gitlive/firebase-config/3.0.0-beta1/pom)               | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-config/src/commonMain/kotlin/dev/gitlive/firebase/remoteconfig/FirebaseRemoteConfig.kt) |
@@ -128,7 +129,7 @@ val token = FirebaseInstallations.getInstance().getToken(false).await().token
 ```
 
 So far this layer covers `firebase-app` (`FirebaseApp`, `FirebaseOptions`, `Timestamp`, exceptions, `Task`, `Task.await()`),
-`firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-analytics`, `firebase-auth`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database` and `firebase-firestore`;
+`firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-analytics`, `firebase-auth`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database`, `firebase-firestore` and `firebase-dataconnect`;
 the other modules are migrated one by one. The Firestore pipeline API (`FirebaseFirestore.pipeline()` and the `com.google.firebase.firestore.pipeline`
 expressions, stages and options) is included, over the iOS SDK's pipeline bridge on Apple and the `firebase/firestore/pipelines` entry
 point on JS and wasmJs. A member marked `@unavailable` in a module's `api/android-sdk/exclusions.txt` (such as
@@ -161,19 +162,31 @@ reads (`@PropertyName` and `@Exclude` towards `@SerialName` and `@Transient`), a
 own annotation classes on Android. The stored name is the property's serial name: a property the Android SDK stored under its
 getter name (`isActive` as `active`) names it with `@SerialName("active")`.
 
-Across the twelve modules the `api/android-sdk-compat.txt` reports break the Android SDK's 2913 public members down as follows; 95.2% of them are
+`firebase-dataconnect` provides the whole `com.google.firebase.dataconnect` API of the Firebase Data Connect Android SDK
+(the one Firebase SDK built on kotlinx.serialization: `query(operationName, variables, dataDeserializer, variablesSerializer)`,
+`OptionalVariable`, `EnumValue`, `LocalDate`, `AnyValue` and the `serializers` package) on Android, iOS, tvOS and JS. On
+Android the Android SDK runs; on JS the Firebase JS SDK's `firebase/data-connect` (`CacheSettings.Storage.PERSISTENT`
+behaves like `MEMORY`, and `DataConnectSettings.host`/`sslEnabled` are ignored, as the JS SDK has no such settings); on
+Apple the Firebase iOS Data Connect SDK, through the small Objective-C wrapper package under `firebase-dataconnect/apple`
+that the Kotlin SwiftPM import builds (the SDK is Swift-only). There is no JVM target, as the Firebase Java SDK has no
+Data Connect. The
+`java.time.LocalDate` conversions, `JavaTimeLocalDateSerializer` and `UUIDSerializer` exist on Android only; common code
+uses `kotlinx.datetime.LocalDate` with `KotlinxDatetimeLocalDateSerializer` and `kotlin.uuid.Uuid` with
+`dev.gitlive.firebase.dataconnect.serializers.UuidSerializer`, which writes the same 32 hexadecimal digits.
+
+Across the thirteen modules the `api/android-sdk-compat.txt` reports break the Android SDK's 3113 public members down as follows; 95.5% of them are
 available in common code
 (the reports are regenerated by `./gradlew :<module>:androidSourceCompatDump` and checked by `check`):
 
 | Members of the Android SDK surface                                                                         | Count | Of all | Of the available |
 |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
-| Available with the same signature (`OK`)                                                                   |  2695 |  92.5% |        97.2% |
-| &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   4.1% |         4.3% |
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.8% |
-| Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.9% |         1.9% |
-| Available through an inherited member or a property (`MAP`)                                                |    25 |   0.9% |         0.9% |
+| Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
+| &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
+| Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
+| Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
 | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
-| Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   133 |   4.6% |              |
+| Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
 
 The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
 database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions

@@ -55,6 +55,12 @@ class CommonSourceCompatTest {
         final val com.google.firebase.auth/jsOnly // com.google.firebase.auth/jsOnly|{}jsOnly[0]
             final fun <get-jsOnly>(): kotlin/String // com.google.firebase.auth/jsOnly.<get-jsOnly>|<get-jsOnly>(){}[0]
         final fun com.google.firebase.auth/afterRestricted(): kotlin/Unit // com.google.firebase.auth/afterRestricted|afterRestricted(){}[0]
+        abstract interface <#A: kotlin/Any?> com.google.firebase.dataconnect/QueryRef { // com.google.firebase.dataconnect/QueryRef|null[0]
+            abstract suspend fun execute(): #A // com.google.firebase.dataconnect/QueryRef.execute|execute(){}[0]
+            abstract suspend fun execute(com.google.firebase.dataconnect/QueryRef.FetchPolicy): #A // com.google.firebase.dataconnect/QueryRef.execute|execute(com.google.firebase.dataconnect.QueryRef.FetchPolicy){}[0]
+        }
+        final fun (com.google.firebase.dataconnect/AnyValue.Companion).com.google.firebase.dataconnect/fromAny(kotlin/Any): com.google.firebase.dataconnect/AnyValue // com.google.firebase.dataconnect/fromAny|fromAny@com.google.firebase.dataconnect.AnyValue.Companion(kotlin.Any){}[0]
+        final fun (com.google.firebase.dataconnect/AnyValue.Companion).com.google.firebase.dataconnect/fromAny(kotlin/Any?): com.google.firebase.dataconnect/AnyValue? // com.google.firebase.dataconnect/fromAny|fromAny@com.google.firebase.dataconnect.AnyValue.Companion(kotlin.Any?){}[0]
     """.trimIndent()
 
     private val api = KlibApiParser.parse(dump)
@@ -75,6 +81,8 @@ class CommonSourceCompatTest {
         assertTrue("auth/1" in topLevel && "auth" in topLevel && "getAuth" in topLevel)
         assertTrue("afterRestricted/0" in topLevel, "parsing resumes after a target-restricted declaration")
         assertTrue(api.extends("com.google.firebase.auth/SignInTask", "com.google.android.gms.tasks/Task"))
+        assertEquals(2, api.overloads("com.google.firebase.dataconnect/*", "fromAny/1"), "the two fromAny overloads a @JvmName tells apart on the JVM")
+        assertEquals(1, api.overloads("com.google.firebase.auth/*", "auth/1"))
     }
 
     @Test
@@ -119,6 +127,14 @@ class CommonSourceCompatTest {
           OK    static String getJsOnly(Firebase)
         com.google.firebase.auth.Gone
           OK    Gone()
+        com.google.firebase.dataconnect.QueryRef
+          OK    suspend Object execute(Continuation)
+          OK    suspend Object execute(FetchPolicy, Continuation)
+          OK    Object executeBlocking(Continuation)
+        com.google.firebase.dataconnect.AnyValueKt
+          OK    static AnyValue fromAny(Companion, Object)
+          OK    static AnyValue fromNullableAny(Companion, Object)
+          OK    static AnyValue fromString(Companion, String)
     """.trimIndent()
 
     @Test
@@ -132,6 +148,8 @@ class CommonSourceCompatTest {
                 "OK  com.google.firebase.auth.ActionCodeSettings.Builder :: ActionCodeSettings.Builder setAndroidPackageName(String)",
                 "OK  com.google.firebase.auth.AuthKt :: static String getJsOnly(Firebase)",
                 "OK  com.google.firebase.auth.Gone :: Gone()  (class not in the klib dump)",
+                "OK  com.google.firebase.dataconnect.QueryRef :: Object executeBlocking(Continuation)",
+                "OK  com.google.firebase.dataconnect.AnyValueKt :: static AnyValue fromString(Companion, String)",
             ),
             missing,
         )

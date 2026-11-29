@@ -6,7 +6,7 @@ Kotlin-first multiplatform Firebase SDK maintained by GitLive. Wraps official Fi
 
 ## Module Structure
 
-- `firebase-app`, `firebase-auth`, `firebase-firestore`, `firebase-database`, `firebase-functions`, `firebase-analytics`, `firebase-storage`, `firebase-messaging`, `firebase-config`, `firebase-crashlytics`, `firebase-installations`, `firebase-perf` — Firebase service modules
+- `firebase-app`, `firebase-auth`, `firebase-firestore`, `firebase-database`, `firebase-functions`, `firebase-analytics`, `firebase-storage`, `firebase-messaging`, `firebase-config`, `firebase-crashlytics`, `firebase-installations`, `firebase-perf`, `firebase-dataconnect` — Firebase service modules
 - `firebase-common` / `firebase-common-internal` — Shared utilities
 - `test-utils` — Shared test helpers
 - `buildSrc` — Gradle build conventions

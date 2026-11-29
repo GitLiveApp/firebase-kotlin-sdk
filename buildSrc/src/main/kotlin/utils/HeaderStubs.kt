@@ -111,6 +111,7 @@ private fun File?.entries(): List<String> = this?.takeIf { it.exists() }?.readLi
 
 private class Member(val name: String, val descriptor: String, val access: Int) {
     val isStatic get() = access and Opcodes.ACC_STATIC != 0
+    val isSynthetic get() = access and Opcodes.ACC_SYNTHETIC != 0
     val signature get() = "$name$descriptor"
 
     /** The message of a `@kotlin.Deprecated` annotation with level `ERROR` or `HIDDEN`; such a member cannot be called. */
@@ -152,6 +153,13 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
     val hiddenFields = mutableSetOf<String>()
 
     /**
+     * Whether the class has a default-arguments constructor (a synthetic one with a bit mask and a trailing marker), i.e.
+     * a constructor with default values; Kotlin callers of such a constructor go through it, never through the no-arg
+     * convenience constructor the compiler emits for Java callers when every parameter has a default (see [verifyHeaderStubs]).
+     */
+    var hasDefaultArgumentsConstructor = false
+
+    /**
      * The uncallable deprecations of the class's properties, keyed by getter name: Kotlin keeps a property's annotations
      * on a synthetic `getFoo${'$'}annotations` method (in the `${'$'}DefaultImpls` class for an interface), not on the accessors.
      */
@@ -178,7 +186,12 @@ private class ClassMembers : ClassVisitor(Opcodes.ASM9) {
             // An inline function with a reified type parameter is synthetic (Java cannot call it) but is real Kotlin API:
             // it is dumped for the source-compatibility report, and not verified as it is inlined into its callers.
             if (access and Opcodes.ACC_BRIDGE == 0 && !name.contains('$') && name != "<init>") reifiedInlineMethods += Member(name, descriptor, access)
-            return null
+            // A constructor with an inline value class parameter (kotlin.time.Duration) is synthetic too, with a trailing
+            // marker parameter (unlike the default-arguments constructor, whose marker follows the bit mask): real API,
+            // kept for verification and the dump. The accessor of a private constructor has the same shape; the verifier
+            // drops it when the real class has no such constructor (see [verifyHeaderStubs]).
+            if (name == "<init>" && descriptor.isDefaultArgumentsConstructor) hasDefaultArgumentsConstructor = true
+            if (name != "<init>" || !descriptor.isInlineClassConstructor) return null
         }
         val member = Member(name, descriptor, access).also { methods += it }
         return object : MethodVisitor(Opcodes.ASM9) {
@@ -236,6 +249,13 @@ private fun readMembers(bytes: ByteArray): ClassMembers = ClassMembers().also { 
 private val kotlinOnlyMethods = setOf("getEntries")
 private val anonymousClass = Regex("""\$\d+(\$|$)""")
 
+/** The descriptor of a constructor with an inline value class parameter: it ends with a marker that no bit mask precedes. */
+private val String.isInlineClassConstructor: Boolean
+    get() = endsWith("Lkotlin/jvm/internal/DefaultConstructorMarker;)V") && !isDefaultArgumentsConstructor
+
+/** The descriptor of the synthetic constructor Kotlin calls when default arguments are used: a bit mask, then the marker. */
+private val String.isDefaultArgumentsConstructor: Boolean get() = endsWith("ILkotlin/jvm/internal/DefaultConstructorMarker;)V")
+
 /** Kotlin-generated names (`getX$module` of an internal member, `foo$default`, `access$bar`) that never exist on a Java class. */
 private val String.isKotlinMangled: Boolean get() = contains('$')
 
@@ -281,11 +301,20 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
                 problems += "${stub.name}: no such class on the compile classpath"
                 continue
             }
+            val privateConstructorAccessors = mutableListOf<Member>()
             for (member in stub.methods) {
                 if (member.name in kotlinOnlyMethods || member.name.isKotlinMangled || member.deprecation != null || "${stub.name}.${member.signature}" in tolerated) continue
                 val match = reals.firstNotNullOfOrNull { candidate -> candidate.methods.firstOrNull { it.signature == member.signature } }
                     ?: reals.firstNotNullOfOrNull { candidate -> candidate.methods.firstOrNull { it.isFluentSetterOf(member) } }
                 when {
+                    // Since Kotlin 2.4 a class whose constructor parameters all have defaults gets a no-arg constructor for
+                    // Java callers; an SDK compiled with an older Kotlin lacks it, and Kotlin callers never bind to it.
+                    match == null && member.signature == "<init>()V" && stub.hasDefaultArgumentsConstructor -> Unit
+                    // A synthetic constructor with a trailing marker is either an inline value class constructor, which the
+                    // real class has too, or the accessor of a private constructor (`private constructor()` of a stand-in),
+                    // which only this class's own code calls: not an API member, so left out of the dump. A stale inline
+                    // class constructor is caught by the source-compatibility report, where its member goes missing.
+                    match == null && member.isSynthetic -> privateConstructorAccessors += member
                     match == null -> problems += "${stub.name}.${member.signature} does not exist on the real class"
                     match.isStatic != member.isStatic -> problems += "${stub.name}.${member.signature} is ${if (match.isStatic) "static" else "not static"} on the real class"
                 }
@@ -298,6 +327,7 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
                     field.name in reals.first().hiddenFields -> problems += "${stub.name}.${field.name} is shadowed by a non-public field of the real class"
                 }
             }
+            stub.methods -= privateConstructorAccessors
         }
     } finally {
         zips.forEach { it.close() }

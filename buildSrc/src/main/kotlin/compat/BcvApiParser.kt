@@ -41,12 +41,18 @@ object BcvApiParser {
                 val name = match.groupValues[2]
                 // Compiler-generated members are skipped, except an inline function with a reified type parameter,
                 // which is synthetic (Java cannot call it) but is a real Kotlin API.
-                if (name.contains('$') || "synthetic" in modifiers && (name == "<init>" || "bridge" in modifiers)) return@let
-                val (params, returnType) = TypeNames.fromDescriptor(match.groupValues[3])
+                val (allParams, returnType) = TypeNames.fromDescriptor(match.groupValues[3])
+                // A member whose signature involves a Kotlin inline value class (kotlin.time.Duration, kotlin.Result) is
+                // mangled: the name gets a hash suffix and a constructor, which is synthetic, a trailing marker parameter
+                // (the default-arguments constructor has a bit mask before its marker). Metalava reports the source
+                // names, so the mangling is undone here.
+                val inlineClassConstructor = name == "<init>" && allParams.lastOrNull() == "kotlin.jvm.internal.DefaultConstructorMarker" && allParams.getOrNull(allParams.size - 2) != "int"
+                if (name.contains('$') || "synthetic" in modifiers && (name == "<init>" && !inlineClassConstructor || "bridge" in modifiers)) return@let
+                val params = if (inlineClassConstructor) allParams.dropLast(1) else allParams
                 members += if (name == "<init>") {
                     ApiMember(ApiMember.Kind.CONSTRUCTOR, "<init>", params, null, false, deprecation = deprecation)
                 } else {
-                    ApiMember(ApiMember.Kind.METHOD, name, params, returnType, "static" in modifiers, deprecation = deprecation)
+                    ApiMember(ApiMember.Kind.METHOD, name.substringBefore('-'), params, returnType, "static" in modifiers, deprecation = deprecation)
                 }
                 return@let
             }

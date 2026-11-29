@@ -7,8 +7,8 @@ private const val TASK_SCOPED_OVERLOADS = "the Executor and Activity overloads o
 private const val TASK_GET_RESULT_CLASS = "getResult(Class) is JVM-only (error-deprecated in com.google.android.gms.tasks.Task); use result or exception"
 /**
  * A line of a module's `api/android-sdk/exclusions.txt`: a class pattern, a `class#member` pattern, or a
- * `class#member(Type, Type)` pattern that selects one overload by the simple names of its parameter types
- * (constructors are `class#<init>(...)`). [uncountedStatus] is the report status of a member that is excluded from
+ * `class#member(Type, Type)` pattern that selects one overload by the simple, nested or fully qualified names of its
+ * parameter types (constructors are `class#<init>(...)`; `java.time.LocalDate` tells one `LocalDate` overload from another). [uncountedStatus] is the report status of a member that is excluded from
  * the count: `HIDE` when the comment contains `@hide` (hidden in the Android SDK), `PLAT` when it contains `@platform`
  * (the member's signature involves an Android/JVM-only type such as `Context`, `Parcel`, `Date` or `Instant`) and `UNAV`
  * when it contains `@unavailable` (the feature does not exist in the pinned iOS or JS SDK, such as the Firestore pipeline API).
@@ -22,7 +22,8 @@ data class Exclusion(val pattern: Regex, val uncountedStatus: String?) {
         listOf(className, className.replace('$', '.')).distinct().any { name ->
             pattern.matches("$name#${member.name}") ||
                 pattern.matches("$name#${member.name}(${member.parameters.joinToString(",") { it.simpleName() }})") ||
-                pattern.matches("$name#${member.name}(${member.parameters.joinToString(",") { it.nestedName() }})")
+                pattern.matches("$name#${member.name}(${member.parameters.joinToString(",") { it.nestedName() }})") ||
+                pattern.matches("$name#${member.name}(${member.parameters.joinToString(",") { it.replace('$', '.') }})")
         }
 
     /** `TaskSnapshot` for `com.google.firebase.storage.UploadTask$TaskSnapshot`. */

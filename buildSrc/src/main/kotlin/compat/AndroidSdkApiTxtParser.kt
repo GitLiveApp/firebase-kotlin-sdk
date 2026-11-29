@@ -67,11 +67,13 @@ object AndroidSdkApiTxtParser {
         rest = words.getOrElse(1) { "" }
         var isStatic = false
         var isFinal = false
+        var isSuspend = false
         while (true) {
             val modifier = rest.substringBefore(' ')
             if (modifier in setOf("static", "final", "abstract", "default", "synchronized", "native", "open", "inline", "operator", "infix", "suspend")) {
                 if (modifier == "static") isStatic = true
                 if (modifier == "final") isFinal = true
+                if (modifier == "suspend") isSuspend = true
                 rest = rest.substringAfter(' ').trim()
             } else {
                 break
@@ -94,7 +96,7 @@ object AndroidSdkApiTxtParser {
                 val name = beforeParen.substringAfterLast(' ')
                 val type = TypeNames.fromApiTxt(beforeParen.substringBeforeLast(' '))
                 val params = parseParameters(rest.substringAfter('(').substringBeforeLast(')'))
-                ApiMember(ApiMember.Kind.METHOD, name, params, type, isStatic, deprecated, typeVariableBounds = typeVariables)
+                ApiMember(ApiMember.Kind.METHOD, name, params, type, isStatic, deprecated, isSuspend = isSuspend, typeVariableBounds = typeVariables)
             }
             "field", "enum_constant" -> {
                 val declaration = rest.substringBefore('=').trim()

@@ -66,8 +66,9 @@ jobs:
               api_dump_tasks="$api_dump_tasks :${module}:androidApiDump"
             fi
             # The klib dump merges every non-JVM target; this job runs on macOS so the Apple targets are dumped rather than
-            # inferred from the committed file.
-            if find "$module/api" -maxdepth 1 -name '*.klib.api' -print -quit | grep -q .; then
+            # inferred from the committed file. Every module with BCV dumps gets one, so a new module's first dump is
+            # committed from here (klibApiDump is disabled off macOS, see the root build script).
+            if [ -d "$module/api/android" ] || [ -d "$module/api/jvm" ] || find "$module/api" -maxdepth 1 -name '*.api' -print -quit | grep -q .; then
               api_dump_tasks="$api_dump_tasks :${module}:klibApiDump"
             fi
             if [ -d "$module/api/jvm" ]; then

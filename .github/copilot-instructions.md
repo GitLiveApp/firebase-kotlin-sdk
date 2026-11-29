@@ -170,7 +170,7 @@ The SDK has two public API layers per module:
      is selected with `Class#member(Type, Type)`.
 2. **`dev.gitlive.firebase.*` (Kotlin-first layer)** — the existing API, implemented in `commonMain` *on top of* the
    `com.google.firebase` layer (suspend functions instead of `Task`, `Flow` instead of listeners, default arguments instead of
-   builders). New modules are migrated to this structure one at a time; `firebase-app`, `firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database` and `firebase-firestore` are the reference.
+   builders). New modules are migrated to this structure one at a time; `firebase-app`, `firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database`, `firebase-firestore` and `firebase-dataconnect` are the reference.
    `firebase-analytics` shows a closed-source Android module (its `api/android-sdk/*.api.txt` is generated from the published
    classes by `generateAndroidSdkApi*`), an `expect` class whose platform actuals share an internal `NativeAnalytics` expect
    (so the JS and wasmJs actuals can carry `@UnsupportedOnJs` on the session members the JS SDK lacks) and a header stub for a platform class (`android.os.Bundle`),
@@ -216,6 +216,13 @@ The SDK has two public API layers per module:
    header stubs deprecated towards them, as kotlinx.serialization cannot record the SDK's annotation classes, which app code
    compiles against on Android. On wasmJs the `dev.gitlive` wrapper's special-value serializers convert the JS SDK's classes
    themselves (`toCompatSpecialValue`), as a Kotlin value cannot be stored in the JS tree the decoders read.
+   `firebase-dataconnect` shows a module whose Android SDK API is already coroutine- and kotlinx-serialization-based, so it is
+   used as is from common code with almost no `dev.gitlive` layer: the `com.google.firebase.dataconnect` interfaces, value
+   types and serializers are plain common code (verified against the Android SDK and stripped on Android), and `nonAndroidMain`
+   implements them over an `expect class NativeDataConnect` that exchanges JSON with the platform SDK: the JS SDK's
+   `firebase/data-connect` on JS, and on Apple the Swift-only iOS SDK through the Objective-C wrapper Swift package in
+   `firebase-dataconnect/apple` (imported with `localSwiftPackage`). There is no JVM target (the Java SDK has no Data
+   Connect). Its `test/dataconnect` project runs in the Data Connect emulator.
 
 When adding to the `dev.gitlive` layer, keep matching class, function and parameter names from the Android SDK; the
 `com.google.firebase` layer takes the exact Android shape, the `dev.gitlive` layer the Kotlin-idiomatic one.
