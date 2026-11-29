@@ -120,6 +120,20 @@ class SourceCompatReportTest {
     }
 
     @Test
+    fun rendersSuspendFunctionsWithTheirModifier() {
+        val apiTxt = """
+            package com.google.firebase.dataconnect {
+              public interface QueryRef<Data, Variables> {
+                method public suspend Object? execute(kotlin.coroutines.Continuation<? super com.google.firebase.dataconnect.QueryResult<Data,Variables>>);
+              }
+            }
+        """.trimIndent()
+        val member = AndroidSdkApiTxtParser.parse(apiTxt).single().members.single()
+        assertTrue(member.isSuspend)
+        assertEquals("suspend Object execute(Continuation)", member.render("com.google.firebase.dataconnect.QueryRef"))
+    }
+
+    @Test
     fun undoesInlineClassMangling() {
         val dump = """
         public final class com/google/firebase/dataconnect/CacheSettings {

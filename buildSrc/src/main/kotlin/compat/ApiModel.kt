@@ -11,6 +11,8 @@ data class ApiMember(
     val type: String?,
     val isStatic: Boolean,
     val isDeprecated: Boolean = false,
+    /** A Kotlin `suspend` function (api.txt keeps the modifier): its JVM signature ends in the `Continuation` parameter the Kotlin signature does not have. */
+    val isSuspend: Boolean = false,
     /**
      * For this SDK's members: the message of a `DeprecationLevel.ERROR` deprecation. Such a member mirrors an Android-only
      * member so that common code using it fails to compile with a message naming the replacement.
@@ -35,7 +37,7 @@ data class ApiMember(
         val simpleClass = className.substringAfterLast('.').replace('$', '.')
         return when (kind) {
             Kind.CONSTRUCTOR -> "${simpleClass.substringAfterLast('.')}(${parameters.joinToString { it.simple() }})"
-            Kind.METHOD -> "${if (isStatic) "static " else ""}${type?.simple() ?: "void"} $name(${parameters.joinToString { it.simple() }})"
+            Kind.METHOD -> "${if (isStatic) "static " else ""}${if (isSuspend) "suspend " else ""}${type?.simple() ?: "void"} $name(${parameters.joinToString { it.simple() }})"
             Kind.FIELD -> "${if (isStatic) "static " else ""}${type?.simple()} $name"
         }
     }

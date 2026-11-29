@@ -85,7 +85,7 @@ com.google.firebase.dataconnect.FirebaseDataConnect
   OK    int hashCode()
   OK    MutationRef mutation(String, Variables, DeserializationStrategy, SerializationStrategy, Function1)
   OK    QueryRef query(String, Variables, DeserializationStrategy, SerializationStrategy, Function1)
-  OK    Object suspendingClose(Continuation)
+  OK    suspend Object suspendingClose(Continuation)
   OK    String toString()
   OK    void useEmulator(String, int)
 com.google.firebase.dataconnect.FirebaseDataConnect.CallerSdkType
@@ -127,7 +127,7 @@ com.google.firebase.dataconnect.LogLevel
   OK    static LogLevel WARN
 com.google.firebase.dataconnect.MutationRef
   OK    MutationRef copy(String, Variables, DeserializationStrategy, SerializationStrategy, CallerSdkType, SerializersModule, SerializersModule)
-  OK    Object execute(Continuation)
+  OK    suspend Object execute(Continuation)
   OK    MutationRef withDataDeserializer(DeserializationStrategy, SerializersModule)
   OK    MutationRef withVariablesSerializer(NewVariables, SerializationStrategy, SerializersModule)
 com.google.firebase.dataconnect.MutationResult
@@ -135,7 +135,7 @@ com.google.firebase.dataconnect.MutationResult
 com.google.firebase.dataconnect.OperationRef
   OK    OperationRef copy(String, Variables, DeserializationStrategy, SerializationStrategy, CallerSdkType, SerializersModule, SerializersModule)
   OK    boolean equals(Object)
-  OK    Object execute(Continuation)
+  OK    suspend Object execute(Continuation)
   OK    CallerSdkType getCallerSdkType()
   OK    FirebaseDataConnect getDataConnect()
   OK    DeserializationStrategy getDataDeserializer()
@@ -173,8 +173,8 @@ com.google.firebase.dataconnect.OptionalVariable.Value
   OK    T valueOrThrow()
 com.google.firebase.dataconnect.QueryRef
   OK    QueryRef copy(String, Variables, DeserializationStrategy, SerializationStrategy, CallerSdkType, SerializersModule, SerializersModule)
-  OK    Object execute(Continuation)
-  OK    Object execute(FetchPolicy, Continuation)
+  OK    suspend Object execute(Continuation)
+  OK    suspend Object execute(FetchPolicy, Continuation)
   OK    QuerySubscription subscribe()
   OK    QueryRef withDataDeserializer(DeserializationStrategy, SerializersModule)
   OK    QueryRef withVariablesSerializer(NewVariables, SerializationStrategy, SerializersModule)

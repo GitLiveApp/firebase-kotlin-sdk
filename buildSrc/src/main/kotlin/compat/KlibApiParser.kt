@@ -19,6 +19,9 @@ object KlibApiParser {
          * `getName`/`setName` of its accessors, and enum entries by name.
          */
         val members: MutableSet<String> = mutableSetOf()
+
+        /** How many functions share a `name/arity` key: two or more have the same erased JVM signature, so a `@JvmName` tells them apart. */
+        val overloads: MutableMap<String, Int> = mutableMapOf()
     }
 
     /** [targets] is the dump header's target list; [classes] has one entry per class, plus a pseudo-class per package (`<package>/` and an asterisk) for its top-level members. */
@@ -40,6 +43,17 @@ object KlibApiParser {
         }
 
         fun isTypealias(name: String): Boolean = classes[name]?.isTypealias == true
+
+        /** The number of functions of [name] and its supertypes with the member key [member] (`fromAny/1`). */
+        fun overloads(name: String, member: String): Int {
+            val seen = mutableSetOf<String>()
+            fun visit(current: String): Int {
+                val klass = classes[current] ?: return 0
+                if (!seen.add(current)) return 0
+                return (klass.overloads[member] ?: 0) + klass.supertypes.sumOf(::visit)
+            }
+            return visit(name)
+        }
 
         /** Whether some supertype of [name] (or the class itself) is [supertype], e.g. `com.google.android.gms.tasks/Task`. */
         fun extends(name: String, supertype: String): Boolean {
@@ -107,7 +121,7 @@ object KlibApiParser {
                     when {
                         name.startsWith("<get-") -> owner(classes, property).members += listOf(name.accessorName("get"), name.removeSurrounding("<get-", ">"))
                         name.startsWith("<set-") -> owner(classes, property).members += name.accessorName("set")
-                        else -> owner(classes, qualifiedName).members += "$name/${arity(signature)}"
+                        else -> owner(classes, qualifiedName).let { it.members += "$name/${arity(signature)}"; it.overloads.merge("$name/${arity(signature)}", 1, Int::plus) }
                     }
                 }
                 propertyKeyword.containsMatchIn(declaration) -> owner(classes, qualifiedName).members += qualifiedName.substringAfterLast('.').substringAfterLast('/')
@@ -115,7 +129,10 @@ object KlibApiParser {
         }
         // A companion's members are reached through the outer class in Java (static methods and constants).
         classes.keys.filter { it.endsWith(COMPANION) }.forEach { companion ->
-            classes[companion.removeSuffix(COMPANION)]?.members?.addAll(classes.getValue(companion).members)
+            classes[companion.removeSuffix(COMPANION)]?.let { outer ->
+                outer.members.addAll(classes.getValue(companion).members)
+                classes.getValue(companion).overloads.forEach { (member, count) -> outer.overloads.merge(member, count, Int::plus) }
+            }
         }
         return KlibApi(targets, classes)
     }

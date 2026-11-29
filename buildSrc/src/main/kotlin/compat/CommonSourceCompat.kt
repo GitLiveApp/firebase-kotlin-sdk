@@ -8,6 +8,11 @@ package compat
  * The report is produced from the Android compilation, which also sees the Android header stubs. A member only the Android
  * (and JVM) side declares would count as available there while a call from common code fails to resolve; this check is the
  * guard against that.
+ *
+ * The report shows the JVM view of a member, which the klib dump does not share in two cases: a `suspend` function (api.txt
+ * keeps the modifier) has a trailing `Continuation` parameter the Kotlin signature does not have, and a function whose JVM
+ * name a `@JvmName` sets apart from an overload with the same erased signature (`fromAny(Any)` and `fromAny(Any?)` become
+ * `fromAny` and `fromNullableAny`) is looked up under its Kotlin name, which is that sibling's.
  */
 object CommonSourceCompat {
 
@@ -27,8 +32,23 @@ object CommonSourceCompat {
     private val renderedMember = Regex("""^(?:(\S+)\s+)?([\w$<>]+)(?:\((.*)\))?$""")
     private val deprecatedNote = "[deprecated:"
 
+    /** A report row that counts as available or declares a deprecation, with the JVM view of the member taken apart. */
+    private class Row(val className: String, val status: String, val member: String) {
+        val isStatic = member.startsWith("static ")
+        val isSuspend = member.removePrefix("static ").startsWith("suspend ")
+        val parsed = renderedMember.matchEntire(member.removePrefix("static ").removePrefix("suspend "))
+        val returnType get() = parsed!!.groupValues[1]
+        val name get() = parsed!!.groupValues[2]
+        val parameters get() = parsed!!.groupValues[3]
+        val isConstructor get() = returnType.isEmpty() && member.contains('(')
+        val isField get() = !member.contains('(')
+
+        /** The Kotlin parameter count: a suspend function's trailing `Continuation` is the compiler's, not a parameter. */
+        val arity get() = if (isField || parameters.isBlank()) 0 else splitTopLevel(parameters).size - (if (isSuspend) 1 else 0)
+    }
+
     fun check(report: String, api: KlibApiParser.KlibApi): List<Missing> {
-        val missing = mutableListOf<Missing>()
+        val rows = mutableListOf<Row>()
         var className = ""
         for (line in report.lines()) {
             if (line.startsWith("#") || line.isBlank()) continue
@@ -39,27 +59,35 @@ object CommonSourceCompat {
             val (status, rendered) = reportMember.matchEntire(line)?.destructured ?: continue
             if (status == "MISS" || status == "HIDE") continue
             if (status != "OK" && status != "MAP" && deprecatedNote !in rendered) continue
-            val member = rendered.replace(Regex("""\s+\[.*$"""), "")
-            val (returnType, name, parameters) = renderedMember.matchEntire(member.replace("static ", ""))?.destructured ?: continue
-            val isConstructor = returnType.isEmpty() && member.contains('(')
-            val isField = !member.contains('(')
-            val arity = if (isField || parameters.isBlank()) 0 else splitTopLevel(parameters).size
-            var klibName = klibName(className)
+            val row = Row(className, status, rendered.replace(Regex("""\s+\[.*$"""), ""))
+            if (row.parsed != null) rows += row
+        }
+        val missing = mutableListOf<Missing>()
+        for (row in rows) {
+            var klibName = klibName(row.className)
             val facade = klibName.endsWith("Kt") && klibName !in api.classes
             if (facade) klibName = klibName.substringBefore('/') + "/*"
             val members = api.membersOf(klibName)
             if (members == null) {
-                missing += Missing(className, status, member, "class not in the klib dump")
+                missing += Missing(row.className, row.status, row.member, "class not in the klib dump")
                 continue
             }
             if (api.isTypealias(klibName)) continue
             val isTask = api.extends(klibName, TASK)
-            val visible = when {
-                isConstructor -> "<init>/$arity" in members
-                isField -> name in members || "get${name.replaceFirstChar(Char::uppercaseChar)}" in members || name == "INSTANCE" || (isTask && name in taskMembers)
-                else -> functionVisible(name, arity, members, facade, isTask)
+            fun visible(row: Row) = when {
+                row.isConstructor -> "<init>/${row.arity}" in members
+                row.isField -> row.name in members || "get${row.name.replaceFirstChar(Char::uppercaseChar)}" in members || row.name == "INSTANCE" || (isTask && row.name in taskMembers)
+                else -> functionVisible(row.name, row.arity, members, facade, isTask)
             }
-            if (!visible) missing += Missing(className, status, member)
+            // A @JvmName tells overloads with the same erased JVM signature apart: the Kotlin name is a sibling's (same class,
+            // parameters, static-ness and suspend-ness), under which the dump has two or more overloads of that arity.
+            fun overloadKeys(row: Row) = listOf("${row.name}/${row.arity}") + (if (facade && row.arity > 0) listOf("${row.name}/${row.arity - 1}") else emptyList())
+            fun jvmNameOfVisibleOverload(row: Row) = !row.isConstructor && !row.isField && rows.any { sibling ->
+                sibling !== row && sibling.className == row.className && sibling.name != row.name && sibling.isStatic == row.isStatic &&
+                    sibling.isSuspend == row.isSuspend && sibling.parameters == row.parameters && !sibling.isConstructor && !sibling.isField &&
+                    overloadKeys(sibling).any { api.overloads(klibName, it) >= 2 }
+            }
+            if (!visible(row) && !jvmNameOfVisibleOverload(row)) missing += Missing(row.className, row.status, row.member)
         }
         return missing
     }
