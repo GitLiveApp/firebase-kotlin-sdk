@@ -1,5 +1,8 @@
 $dokka.format:html-v1
 $dokka.linkExtension:html
+$dokka.location:android.os/Bundle/describeContents/#/PointingToDeclaration/firebase-analytics/android.os/-bundle/[jvm]describe-contents.html
+$dokka.location:android.os/Bundle/putParcelableArray/#kotlin.String?#kotlin.Array[android.os.Parcelable]?/PointingToDeclaration/firebase-analytics/android.os/-bundle/[jvm]put-parcelable-array.html
+$dokka.location:android.os/Bundle/writeToParcel/#android.os.Parcel#kotlin.Int/PointingToDeclaration/firebase-analytics/android.os/-bundle/[jvm]write-to-parcel.html
 $dokka.location:com.google.firebase.analytics/FirebaseAnalytics.ConsentStatus/entries/#/PointingToDeclaration/firebase-analytics/com.google.firebase.analytics/-firebase-analytics/-consent-status/[jvm]entries.html
 $dokka.location:com.google.firebase.analytics/FirebaseAnalytics.ConsentStatus/valueOf/#kotlin.String/PointingToDeclaration/firebase-analytics/com.google.firebase.analytics/-firebase-analytics/-consent-status/[wasm-js]value-of.html
 $dokka.location:com.google.firebase.analytics/FirebaseAnalytics.ConsentStatus/values/#/PointingToDeclaration/firebase-analytics/com.google.firebase.analytics/-firebase-analytics/-consent-status/[wasm-js]values.html
@@ -13,36 +16,16 @@ $dokka.location:com.google.firebase.auth//setApplicationVerifier/com.google.fire
 $dokka.location:com.google.firebase.auth/FirebaseAuth/equals/#kotlin.Any?/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[wasm-js]equals.html
 $dokka.location:com.google.firebase.auth/FirebaseAuth/hashCode/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.auth/FirebaseAuth/js/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[wasm-js]js.html
-$dokka.location:com.google.firebase.auth/FirebaseAuth/pendingAuthResult/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[jvm]pending-auth-result.html
-$dokka.location:com.google.firebase.auth/FirebaseAuth/startActivityForSignInWithProvider/#android.app.Activity#com.google.firebase.auth.FederatedAuthProvider/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[jvm]start-activity-for-sign-in-with-provider.html
 $dokka.location:com.google.firebase.auth/FirebaseAuth/toString/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth/[wasm-js]to-string.html
-$dokka.location:com.google.firebase.auth/FirebaseAuthSettings/forceRecaptchaFlowForTesting/#kotlin.Boolean/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth-settings/[jvm]force-recaptcha-flow-for-testing.html
-$dokka.location:com.google.firebase.auth/FirebaseAuthSettings/setAutoRetrievedSmsCodeForPhoneNumber/#kotlin.String#kotlin.String/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-auth-settings/[jvm]set-auto-retrieved-sms-code-for-phone-number.html
 $dokka.location:com.google.firebase.auth/FirebaseUser/equals/#kotlin.Any?/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[wasm-js]equals.html
 $dokka.location:com.google.firebase.auth/FirebaseUser/hashCode/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.auth/FirebaseUser/js/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[wasm-js]js.html
-$dokka.location:com.google.firebase.auth/FirebaseUser/startActivityForLinkWithProvider/#android.app.Activity#com.google.firebase.auth.FederatedAuthProvider/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[jvm]start-activity-for-link-with-provider.html
-$dokka.location:com.google.firebase.auth/FirebaseUser/startActivityForReauthenticateWithProvider/#android.app.Activity#com.google.firebase.auth.FederatedAuthProvider/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[jvm]start-activity-for-reauthenticate-with-provider.html
 $dokka.location:com.google.firebase.auth/FirebaseUser/toString/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-firebase-user/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.auth/OAuthProvider.Builder/scopes/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-o-auth-provider/-builder/[jvm]scopes.html
 $dokka.location:com.google.firebase.auth/OAuthProvider.CredentialBuilder/accessToken/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-o-auth-provider/-credential-builder/[jvm]access-token.html
 $dokka.location:com.google.firebase.auth/OAuthProvider.CredentialBuilder/idToken/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-o-auth-provider/-credential-builder/[jvm]id-token.html
-$dokka.location:com.google.firebase.auth/PhoneAuthOptions.Builder/setActivity/#android.app.Activity/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-phone-auth-options/-builder/[jvm]set-activity.html
-$dokka.location:com.google.firebase.auth/PhoneAuthOptions.Builder/setTimeout/#kotlin.Long?#java.util.concurrent.TimeUnit/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-phone-auth-options/-builder/[jvm]set-timeout.html
-$dokka.location:com.google.firebase.auth/PhoneAuthProvider/verifyPhoneNumber/#kotlin.String#kotlin.Long#java.util.concurrent.TimeUnit#android.app.Activity#com.google.firebase.auth.PhoneAuthProvider.OnVerificationStateChangedCallbacks#com.google.firebase.auth.PhoneAuthProvider.ForceResendingToken/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-phone-auth-provider/[jvm]verify-phone-number.html
-$dokka.location:com.google.firebase.auth/PhoneAuthProvider/verifyPhoneNumber/#kotlin.String#kotlin.Long#java.util.concurrent.TimeUnit#android.app.Activity#com.google.firebase.auth.PhoneAuthProvider.OnVerificationStateChangedCallbacks/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-phone-auth-provider/[jvm]verify-phone-number.html
-$dokka.location:com.google.firebase.auth/TotpSecret/codeIntervalSeconds/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]code-interval-seconds.html
-$dokka.location:com.google.firebase.auth/TotpSecret/codeLength/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]code-length.html
-$dokka.location:com.google.firebase.auth/TotpSecret/enrollmentCompletionDeadline/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]enrollment-completion-deadline.html
-$dokka.location:com.google.firebase.auth/TotpSecret/generateQrCodeUrl/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]generate-qr-code-url.html
-$dokka.location:com.google.firebase.auth/TotpSecret/hashAlgorithm/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]hash-algorithm.html
-$dokka.location:com.google.firebase.auth/TotpSecret/openInOtpApp/#kotlin.String#kotlin.String#android.app.Activity/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]open-in-otp-app.html
-$dokka.location:com.google.firebase.auth/TotpSecret/sessionInfo/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-totp-secret/[jvm]session-info.html
 $dokka.location:com.google.firebase.auth/UserProfileChangeRequest.Builder/displayName/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-user-profile-change-request/-builder/[jvm]display-name.html
 $dokka.location:com.google.firebase.auth/UserProfileChangeRequest.Builder/photoUri/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-user-profile-change-request/-builder/[jvm]photo-uri.html
-$dokka.location:com.google.firebase.database/DataSnapshot/database/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[wasm-js]database.html
-$dokka.location:com.google.firebase.database/DataSnapshot/getValue/#com.google.firebase.database.GenericTypeIndicator[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[jvm]get-value.html
-$dokka.location:com.google.firebase.database/DataSnapshot/getValue/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[jvm]get-value.html
 $dokka.location:com.google.firebase.database/DataSnapshot/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[wasm-js]js.html
 $dokka.location:com.google.firebase.database/DataSnapshot/toString/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.database/DatabaseReference/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-database-reference/[wasm-js]js.html
@@ -50,11 +33,8 @@ $dokka.location:com.google.firebase.database/FirebaseDatabase/equals/#kotlin.Any
 $dokka.location:com.google.firebase.database/FirebaseDatabase/hashCode/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-firebase-database/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.database/FirebaseDatabase/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-firebase-database/[wasm-js]js.html
 $dokka.location:com.google.firebase.database/FirebaseDatabase/toString/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-firebase-database/[wasm-js]to-string.html
-$dokka.location:com.google.firebase.database/MutableData/getValue/#com.google.firebase.database.GenericTypeIndicator[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-database/com.google.firebase.database/-mutable-data/[jvm]get-value.html
-$dokka.location:com.google.firebase.database/MutableData/getValue/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-database/com.google.firebase.database/-mutable-data/[jvm]get-value.html
 $dokka.location:com.google.firebase.database/MutableData/toString/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-mutable-data/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.database/OnDisconnect/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-on-disconnect/[wasm-js]js.html
-$dokka.location:com.google.firebase.database/OnDisconnect/ref/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-on-disconnect/[wasm-js]ref.html
 $dokka.location:com.google.firebase.database/Query/equals/#kotlin.Any?/PointingToDeclaration/firebase-database/com.google.firebase.database/-query/[wasm-js]equals.html
 $dokka.location:com.google.firebase.database/Query/hashCode/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-query/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.database/Query/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-query/[wasm-js]js.html
@@ -72,7 +52,6 @@ $dokka.location:com.google.firebase.firestore/DocumentChange/equals/#kotlin.Any?
 $dokka.location:com.google.firebase.firestore/DocumentChange/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-change/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.firestore/DocumentChange/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-change/[wasm-js]js.html
 $dokka.location:com.google.firebase.firestore/DocumentChange/toString/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-change/[wasm-js]to-string.html
-$dokka.location:com.google.firebase.firestore/DocumentReference/addSnapshotListener/#java.util.concurrent.Executor#com.google.firebase.firestore.MetadataChanges#com.google.firebase.firestore.EventListener[com.google.firebase.firestore.DocumentSnapshot]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-reference/[jvm]add-snapshot-listener.html
 $dokka.location:com.google.firebase.firestore/DocumentReference/equals/#kotlin.Any?/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-reference/[wasm-js]equals.html
 $dokka.location:com.google.firebase.firestore/DocumentReference/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-reference/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.firestore/DocumentReference/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-reference/[wasm-js]js.html
@@ -81,19 +60,11 @@ $dokka.location:com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBe
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior/valueOf/#kotlin.String/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/-server-timestamp-behavior/[wasm-js]value-of.html
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot.ServerTimestampBehavior/values/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/-server-timestamp-behavior/[wasm-js]values.html
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot/equals/#kotlin.Any?/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[wasm-js]equals.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/get/#com.google.firebase.firestore.FieldPath#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]#com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]get.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/get/#com.google.firebase.firestore.FieldPath#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]get.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/get/#kotlin.String#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]#com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]get.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/get/#kotlin.String#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]get.html
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[wasm-js]js.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/toObject/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]#com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]to-object.html
-$dokka.location:com.google.firebase.firestore/DocumentSnapshot/toObject/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[jvm]to-object.html
 $dokka.location:com.google.firebase.firestore/DocumentSnapshot/toString/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-document-snapshot/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.firestore/FirebaseFirestore/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-firebase-firestore/[wasm-js]js.html
 $dokka.location:com.google.firebase.firestore/FirebaseFirestore/toString/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-firebase-firestore/[wasm-js]to-string.html
-$dokka.location:com.google.firebase.firestore/LoadBundleTask/addOnProgressListener/#android.app.Activity#com.google.firebase.firestore.OnProgressListener[com.google.firebase.firestore.LoadBundleTaskProgress]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-load-bundle-task/[jvm]add-on-progress-listener.html
-$dokka.location:com.google.firebase.firestore/LoadBundleTask/addOnProgressListener/#java.util.concurrent.Executor#com.google.firebase.firestore.OnProgressListener[com.google.firebase.firestore.LoadBundleTaskProgress]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-load-bundle-task/[jvm]add-on-progress-listener.html
 $dokka.location:com.google.firebase.firestore/LoadBundleTaskProgress.TaskState/entries/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-load-bundle-task-progress/-task-state/[jvm]entries.html
 $dokka.location:com.google.firebase.firestore/LoadBundleTaskProgress.TaskState/valueOf/#kotlin.String/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-load-bundle-task-progress/-task-state/[non-jvm]value-of.html
 $dokka.location:com.google.firebase.firestore/LoadBundleTaskProgress.TaskState/values/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-load-bundle-task-progress/-task-state/[non-jvm]values.html
@@ -102,17 +73,12 @@ $dokka.location:com.google.firebase.firestore/PipelineResult/js/#/PointingToDecl
 $dokka.location:com.google.firebase.firestore/Query.Direction/entries/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/-direction/[jvm]entries.html
 $dokka.location:com.google.firebase.firestore/Query.Direction/valueOf/#kotlin.String/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/-direction/[wasm-js]value-of.html
 $dokka.location:com.google.firebase.firestore/Query.Direction/values/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/-direction/[wasm-js]values.html
-$dokka.location:com.google.firebase.firestore/Query/addSnapshotListener/#java.util.concurrent.Executor#com.google.firebase.firestore.MetadataChanges#com.google.firebase.firestore.EventListener[com.google.firebase.firestore.QuerySnapshot]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/[jvm]add-snapshot-listener.html
 $dokka.location:com.google.firebase.firestore/Query/equals/#kotlin.Any?/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/[wasm-js]equals.html
 $dokka.location:com.google.firebase.firestore/Query/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.firestore/Query/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query/[wasm-js]js.html
-$dokka.location:com.google.firebase.firestore/QueryDocumentSnapshot/toObject/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]#com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-document-snapshot/[jvm]to-object.html
-$dokka.location:com.google.firebase.firestore/QueryDocumentSnapshot/toObject/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-document-snapshot/[jvm]to-object.html
 $dokka.location:com.google.firebase.firestore/QuerySnapshot/equals/#kotlin.Any?/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[wasm-js]equals.html
 $dokka.location:com.google.firebase.firestore/QuerySnapshot/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.firestore/QuerySnapshot/js/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[wasm-js]js.html
-$dokka.location:com.google.firebase.firestore/QuerySnapshot/toObjects/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]#com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[jvm]to-objects.html
-$dokka.location:com.google.firebase.firestore/QuerySnapshot/toObjects/#java.lang.Class[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[jvm]to-objects.html
 $dokka.location:com.google.firebase.firestore/QuerySnapshot/toString/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-query-snapshot/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.firestore/SnapshotMetadata/equals/#kotlin.Any?/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-snapshot-metadata/[wasm-js]equals.html
 $dokka.location:com.google.firebase.firestore/SnapshotMetadata/hashCode/#/PointingToDeclaration/firebase-firestore/com.google.firebase.firestore/-snapshot-metadata/[wasm-js]hash-code.html
@@ -143,6 +109,8 @@ $dokka.location:com.google.firebase.perf.metrics/Trace/equals/#kotlin.Any?/Point
 $dokka.location:com.google.firebase.perf.metrics/Trace/hashCode/#/PointingToDeclaration/firebase-perf/com.google.firebase.perf.metrics/-trace/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.perf.metrics/Trace/js/#/PointingToDeclaration/firebase-perf/com.google.firebase.perf.metrics/-trace/[wasm-js]js.html
 $dokka.location:com.google.firebase.perf.metrics/Trace/toString/#/PointingToDeclaration/firebase-perf/com.google.firebase.perf.metrics/-trace/[wasm-js]to-string.html
+$dokka.location:com.google.firebase.perf.metrics/Trace/updateSession/#com.google.firebase.perf.session.PerfSession/PointingToDeclaration/firebase-perf/com.google.firebase.perf.metrics/-trace/[jvm]update-session.html
+$dokka.location:com.google.firebase.perf.session/PerfSession///PointingToDeclaration/firebase-perf/com.google.firebase.perf.session/[jvm]-perf-session/index.html
 $dokka.location:com.google.firebase.perf/FirebasePerformance/equals/#kotlin.Any?/PointingToDeclaration/firebase-perf/com.google.firebase.perf/-firebase-performance/[wasm-js]equals.html
 $dokka.location:com.google.firebase.perf/FirebasePerformance/hashCode/#/PointingToDeclaration/firebase-perf/com.google.firebase.perf/-firebase-performance/[wasm-js]hash-code.html
 $dokka.location:com.google.firebase.perf/FirebasePerformance/js/#/PointingToDeclaration/firebase-perf/com.google.firebase.perf/-firebase-performance/[wasm-js]js.html
@@ -202,6 +170,8 @@ $dokka.location:dev.gitlive.firebase.firestore//invoke/[Error type: Unresolved t
 $dokka.location:dev.gitlive.firebase.firestore//invoke/[Error type: Unresolved type for WriteBatch.Companion]#dev.gitlive.firebase.firestore.externals.WriteBatch/PointingToDeclaration/firebase-firestore/dev.gitlive.firebase.firestore/[wasm-js]invoke.html
 $dokka.location:dev.gitlive.firebase.firestore/FirebaseFirestoreSettings.Builder/callbackExecutor/#/PointingToDeclaration/firebase-firestore/dev.gitlive.firebase.firestore/-firebase-firestore-settings/-builder/[jvm]callback-executor.html
 $dokka.location:dev.gitlive.firebase.firestore/FirebaseFirestoreSettings/callbackExecutor/#/PointingToDeclaration/firebase-firestore/dev.gitlive.firebase.firestore/-firebase-firestore-settings/[jvm]callback-executor.html
+$dokka.location:dev.gitlive.firebase.perf.metrics//updateSession/[Error type: Unresolved type for Trace]#dev.gitlive.firebase.perf.session.PerfSession/PointingToDeclaration/firebase-perf/dev.gitlive.firebase.perf.metrics/[jvm]update-session.html
+$dokka.location:dev.gitlive.firebase.perf.session/PerfSession///PointingToDeclaration/firebase-perf/dev.gitlive.firebase.perf.session/[jvm]-perf-session/index.html
 $dokka.location:dev.gitlive.firebase.perf//isInstrumentationEnabled/[Error type: Unresolved type for FirebasePerformance]#/PointingToDeclaration/firebase-perf/dev.gitlive.firebase.perf/[wasm-js]is-instrumentation-enabled.html
 $dokka.location:dev.gitlive.firebase.perf//setInstrumentationEnabled/[Error type: Unresolved type for FirebasePerformance]#kotlin.Boolean/PointingToDeclaration/firebase-perf/dev.gitlive.firebase.perf/[wasm-js]set-instrumentation-enabled.html
 $dokka.location:dev.gitlive.firebase.storage/Data/data/#/PointingToDeclaration/firebase-storage/dev.gitlive.firebase.storage/-data/[wasm-js]data.html
@@ -212,20 +182,29 @@ com.google.firebase.analytics
 dev.gitlive.firebase.analytics
 dev.gitlive.firebase.analytics.externals
 module:firebase-app
+android.app
 android.content
+android.database
 android.net
+android.os
+com.google.android.gms.common.api
 com.google.android.gms.tasks
 com.google.firebase
+com.google.firebase.provider
 com.google.firebase.serialization
 dev.gitlive.firebase
 dev.gitlive.firebase.externals
 java.io
+java.lang
 java.net
 java.nio
 java.time
+java.time.temporal
 java.util
 java.util.concurrent
+kotlin
 kotlinx.coroutines.tasks
+org.json
 module:firebase-auth
 com.google.firebase.auth
 dev.gitlive.firebase.auth
@@ -242,16 +221,25 @@ com.google.firebase.database
 com.google.firebase.serialization
 dev.gitlive.firebase.database
 dev.gitlive.firebase.database.externals
+module:firebase-dataconnect
+com.google.firebase.dataconnect
+com.google.firebase.dataconnect.generated
+com.google.firebase.dataconnect.serializers
+dev.gitlive.firebase.dataconnect
+dev.gitlive.firebase.dataconnect.serializers
 module:firebase-firestore
 com.google.firebase.firestore
 com.google.firebase.firestore.pipeline
+com.google.firebase.firestore.pipeline.evaluation
 com.google.firebase.serialization
+com.google.firestore.v1
 dev.gitlive.firebase.firestore
 dev.gitlive.firebase.firestore.externals
 module:firebase-functions
 com.google.firebase.functions
 dev.gitlive.firebase.functions
 dev.gitlive.firebase.functions.externals
+org.reactivestreams
 module:firebase-installations
 com.google.firebase.installations
 com.google.firebase.installations.internal
@@ -264,6 +252,7 @@ dev.gitlive.firebase.messaging.externals
 module:firebase-perf
 com.google.firebase.perf
 com.google.firebase.perf.metrics
+com.google.firebase.perf.session
 dev.gitlive.firebase.perf
 dev.gitlive.firebase.perf.externals
 dev.gitlive.firebase.perf.metrics

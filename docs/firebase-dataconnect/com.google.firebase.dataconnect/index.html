@@ -1,0 +1,616 @@
+<!doctype html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>com.google.firebase.dataconnect</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg">    <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script>
+<script type="text/javascript" src="../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+    <div class="root">
+    <nav class="navigation theme-dark" id="navigation-wrapper">
+<a class="library-name--link" href="../../index.html">
+                    Firebase Kotlin SDK
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">3.0.0-rc1
+        </div>
+        <div class="navigation-controls">
+        <div class="filter-section filter-section_loading" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":firebase-dataconnect:dokkaHtmlPartial/androidMain">android</button>
+                <button class="platform-tag platform-selector common-like" data-active="" data-filter=":firebase-dataconnect:dokkaHtmlPartial/commonMain">common</button>
+                <button class="platform-tag platform-selector common-like" data-active="" data-filter=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">nonAndroid</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox">
+                    <div class="dropdown--header"><span>Platform filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close platform filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":firebase-dataconnect:dokkaHtmlPartial/androidMain" data-filter=":firebase-dataconnect:dokkaHtmlPartial/androidMain">
+                                <span class="checkbox--icon"></span>
+                                android
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filter=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-filter=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">
+                                <span class="checkbox--icon"></span>
+                                nonAndroid
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </div>
+                <a class="navigation-controls--btn navigation-controls--btn_homepage" id="homepage-link" href="https://github.com/GitLiveApp/firebase-kotlin-sdk"></a>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                    <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox">
+                        <div class="dropdown--header">
+                            <span>
+                                    Firebase Kotlin SDK
+                            </span>
+                            <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                                <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                            </button>
+                        </div>
+                        <div class="sidebar--inner" id="sideMenu"></div>
+                    </ul>
+                    <div class="dropdown--overlay"></div>
+                </div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="package" id="content" pageids="firebase-dataconnect::com.google.firebase.dataconnect////PointingToDeclaration//-606001823">
+  <div class="breadcrumbs"><a href="../index.html">firebase-dataconnect</a><span class="delimiter">/</span><span class="current">com.google.firebase.dataconnect</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="">Types</h2>
+        <div class="table"><a data-name="-1418790274%2FClasslikes%2F875243225" anchor-label="AnyValue" id="-1418790274%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-any-value/index.html"><span>Any</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1418790274%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span><span class="token punctuation">(</span><span>with<span class="token operator"> = </span><a href="../com.google.firebase.dataconnect.serializers/-any-value-serializer/index.html">AnyValueSerializer::class</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">class </span><a href="-any-value/index.html">AnyValue</a></div><div class="brief "><p class="paragraph">The value of a Data Connect <code class="lang-kotlin">Any</code> scalar: a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a>, a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a>, a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a>, a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of such values (or <code class="lang-kotlin">null</code>) or a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a> from <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> to such values (or <code class="lang-kotlin">null</code>). A <code class="lang-kotlin">null</code> scalar is represented by <code class="lang-kotlin">null</code> rather than by an <a href="-any-value/index.html">AnyValue</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1763616698%2FClasslikes%2F875243225" anchor-label="CacheSettings" id="1763616698%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cache-settings/index.html"><span>Cache</span><wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1763616698%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-cache-settings/index.html">CacheSettings</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>storage<span class="token operator">: </span><a href="-cache-settings/-storage/index.html">CacheSettings.Storage</a><span class="token operator"> = </span>Storage.PERSISTENT<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>maxAge<span class="token operator">: </span><span data-unresolved-link="/<Error class: unknown class>///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator"> = </span>Duration.ZERO</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The settings of the query result cache, see <a href="-data-connect-settings/cache-settings.html">DataConnectSettings.cacheSettings</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1710485680%2FClasslikes%2F875243225" anchor-label="ConnectorConfig" id="-1710485680%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-connector-config/index.html"><span>Connector</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1710485680%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>connector<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>location<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>serviceId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Identifies a Data Connect connector: the <a href="-connector-config/connector.html">connector</a> of the service <a href="-connector-config/service-id.html">serviceId</a> in the region <a href="-connector-config/location.html">location</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1954744492%2FClasslikes%2F875243225" anchor-label="DataConnectException" id="-1954744492%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-connect-exception/index.html"><span>Data</span><wbr><span>Connect</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1954744492%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="-data-connect-exception/index.html">DataConnectException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The base class of the exceptions thrown by Firebase Data Connect.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1528127031%2FClasslikes%2F875243225" anchor-label="DataConnectOperationException" id="1528127031%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-connect-operation-exception/index.html"><span>Data</span><wbr><span>Connect</span><wbr><span>Operation</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1528127031%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="-data-connect-operation-exception/index.html">DataConnectOperationException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>response<span class="token operator">: </span><a href="-data-connect-operation-failure-response/index.html">DataConnectOperationFailureResponse</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-data-connect-exception/index.html">DataConnectException</a></div><div class="brief "><p class="paragraph">Thrown when the execution of an operation fails: the server reported errors for it, or the data it returned could not be decoded. <a href="-data-connect-operation-exception/response.html">response</a> carries the errors, the raw data and the decoded data when decoding succeeded.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="491162203%2FClasslikes%2F875243225" anchor-label="DataConnectOperationFailureResponse" id="491162203%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-connect-operation-failure-response/index.html"><span>Data</span><wbr><span>Connect</span><wbr><span>Operation</span><wbr><span>Failure</span><wbr><span><span>Response</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="491162203%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-data-connect-operation-failure-response/index.html">DataConnectOperationFailureResponse</a><span class="token operator">&lt;</span><a href="-data-connect-operation-failure-response/index.html">Data</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The details of a failed operation, see <a href="-data-connect-operation-exception/response.html">DataConnectOperationException.response</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1071896395%2FClasslikes%2F875243225" anchor-label="DataConnectPathSegment" id="-1071896395%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-connect-path-segment/index.html"><span>Data</span><wbr><span>Connect</span><wbr><span>Path</span><wbr><span><span>Segment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1071896395%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-data-connect-path-segment/index.html">DataConnectPathSegment</a></div><div class="brief "><p class="paragraph">One segment of the path of a field in the data of an operation, see <a href="-data-connect-operation-failure-response/-error-info/path.html">DataConnectOperationFailureResponse.ErrorInfo.path</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="678761116%2FClasslikes%2F875243225" anchor-label="DataConnectSettings" id="678761116%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-connect-settings/index.html"><span>Data</span><wbr><span>Connect</span><wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="678761116%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-data-connect-settings/index.html">DataConnectSettings</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>host<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"firebasedataconnect.googleapis.com"</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>sslEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>cacheSettings<span class="token operator">: </span><a href="-cache-settings/index.html">CacheSettings</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The settings of a <a href="-firebase-data-connect/index.html">FirebaseDataConnect</a> instance: the <a href="-data-connect-settings/host.html">host</a> it connects to, whether over TLS, and its query cache.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-660591490%2FClasslikes%2F875243225" anchor-label="DataSource" id="-660591490%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-data-source/index.html"><span>Data</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-660591490%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-data-source/index.html">DataSource</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-data-source/index.html">DataSource</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Where a <a href="-query-result/index.html">QueryResult</a>'s data came from.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1472352785%2FClasslikes%2F875243225" anchor-label="EnumValue" id="-1472352785%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-enum-value/index.html"><span>Enum</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1472352785%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-enum-value/index.html">EnumValue</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-enum-value/index.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-enum-value/index.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The value of a Data Connect enum field: <a href="-enum-value/-known/index.html">Known</a> when the server's value is one of the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a> constants this code was compiled with, <a href="-enum-value/-unknown/index.html">Unknown</a> (carrying the string) when the enum gained a value since. Serialized by <a href="../com.google.firebase.dataconnect.serializers/-enum-value-serializer/index.html">com.google.firebase.dataconnect.serializers.EnumValueSerializer</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1741938734%2FClasslikes%2F875243225" anchor-label="ExperimentalFirebaseDataConnect" id="1741938734%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-experimental-firebase-data-connect/index.html"><span>Experimental</span><wbr><span>Firebase</span><wbr><span>Data</span><wbr><span><span>Connect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1741938734%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">annotation class </span><a href="-experimental-firebase-data-connect/index.html">ExperimentalFirebaseDataConnect</a></div><div class="brief "><p class="paragraph">Marks a Firebase Data Connect declaration as experimental, as the Firebase Android SDK does: its signature and/or semantics may change in backwards-incompatible ways at any time without notice, up to and including complete removal.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-921157594%2FClasslikes%2F875243225" anchor-label="FirebaseDataConnect" id="-921157594%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-firebase-data-connect/index.html"><span>Firebase</span><wbr><span>Data</span><wbr><span><span>Connect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-921157594%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-firebase-data-connect/index.html">FirebaseDataConnect</a></div><div class="brief "><p class="paragraph">The entry point of Firebase Data Connect: creates <a href="-query-ref/index.html">QueryRef</a>s and <a href="-mutation-ref/index.html">MutationRef</a>s for the operations of the connector <a href="-firebase-data-connect/config.html">config</a> of <a href="-firebase-data-connect/app.html">app</a>. Obtained with <a href="get-instance.html">FirebaseDataConnect.Companion.getInstance</a>; one instance exists per app and connector until it is <a href="-firebase-data-connect/close.html">close</a>d.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="304308550%2FClasslikes%2F875243225" anchor-label="LocalDate" id="304308550%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date/index.html"><span>Local</span><wbr><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="304308550%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span><span class="token punctuation">(</span><span>with<span class="token operator"> = </span><a href="../com.google.firebase.dataconnect.serializers/-local-date-serializer/index.html">LocalDateSerializer::class</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">class </span><a href="-local-date/index.html">LocalDate</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>month<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A calendar date without a time zone, the Kotlin form of the Data Connect <code class="lang-kotlin">Date</code> scalar. <a href="-local-date/month.html">month</a> and <a href="-local-date/day.html">day</a> are 1-based; the values are not validated, so that dates from a server can be represented as sent.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1575904477%2FClasslikes%2F875243225" anchor-label="LogLevel" id="-1575904477%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-log-level/index.html"><span>Log</span><wbr><span><span>Level</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1575904477%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-log-level/index.html">LogLevel</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-log-level/index.html">LogLevel</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">How much Firebase Data Connect logs, see <a href="log-level.html">FirebaseDataConnect.Companion.logLevel</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1488661643%2FClasslikes%2F875243225" anchor-label="MutationRef" id="-1488661643%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutation-ref/index.html"><span>Mutation</span><wbr><span><span>Ref</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1488661643%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-mutation-ref/index.html">MutationRef</a><span class="token operator">&lt;</span><a href="-mutation-ref/index.html">Data</a><span class="token punctuation">, </span><a href="-mutation-ref/index.html">Variables</a><span class="token operator">&gt;</span> : <a href="-operation-ref/index.html">OperationRef</a><span class="token operator">&lt;</span><a href="-mutation-ref/index.html">Data</a><span class="token punctuation">, </span><a href="-mutation-ref/index.html">Variables</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A reference to a mutation, see <a href="-firebase-data-connect/mutation.html">FirebaseDataConnect.mutation</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-326805795%2FClasslikes%2F875243225" anchor-label="MutationResult" id="-326805795%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutation-result/index.html"><span>Mutation</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-326805795%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-mutation-result/index.html">MutationResult</a><span class="token operator">&lt;</span><a href="-mutation-result/index.html">Data</a><span class="token punctuation">, </span><a href="-mutation-result/index.html">Variables</a><span class="token operator">&gt;</span> : <a href="-operation-result/index.html">OperationResult</a><span class="token operator">&lt;</span><a href="-mutation-result/index.html">Data</a><span class="token punctuation">, </span><a href="-mutation-result/index.html">Variables</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The result of executing a <a href="-mutation-ref/index.html">MutationRef</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2128405353%2FClasslikes%2F875243225" anchor-label="OperationRef" id="-2128405353%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-operation-ref/index.html"><span>Operation</span><wbr><span><span>Ref</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2128405353%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-operation-ref/index.html">OperationRef</a><span class="token operator">&lt;</span><a href="-operation-ref/index.html">Data</a><span class="token punctuation">, </span><a href="-operation-ref/index.html">Variables</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A reference to an operation of a connector with a fixed set of <a href="-operation-ref/variables.html">variables</a>: <a href="-operation-ref/execute.html">execute</a> sends it and decodes its data. A reference is immutable; <a href="-operation-ref/copy.html">copy</a>, <a href="-operation-ref/with-variables-serializer.html">withVariablesSerializer</a> and <a href="-operation-ref/with-data-deserializer.html">withDataDeserializer</a> derive new ones.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2133189243%2FClasslikes%2F875243225" anchor-label="OperationResult" id="2133189243%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-operation-result/index.html"><span>Operation</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2133189243%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-operation-result/index.html">OperationResult</a><span class="token operator">&lt;</span><a href="-operation-result/index.html">Data</a><span class="token punctuation">, </span><a href="-operation-result/index.html">Variables</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The result of executing an <a href="-operation-ref/index.html">OperationRef</a>: the decoded <a href="-operation-result/data.html">data</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-665913017%2FClasslikes%2F875243225" anchor-label="OptionalVariable" id="-665913017%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-optional-variable/index.html"><span>Optional</span><wbr><span><span>Variable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-665913017%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span><span class="token punctuation">(</span><span>with<span class="token operator"> = </span><a href="-optional-variable/-serializer/index.html">OptionalVariable.Serializer::class</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-optional-variable/index.html">OptionalVariable</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-optional-variable/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A variable of an operation that may be left undefined, which is distinct from <code class="lang-kotlin">null</code>: an <a href="-optional-variable/-undefined/index.html">Undefined</a> variable is not sent to the server at all (and takes the operation's default), a <a href="-optional-variable/-value/index.html">Value</a> is sent even when it holds <code class="lang-kotlin">null</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1980068488%2FClasslikes%2F875243225" anchor-label="QueryRef" id="-1980068488%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-query-ref/index.html"><span>Query</span><wbr><span><span>Ref</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1980068488%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-query-ref/index.html">QueryRef</a><span class="token operator">&lt;</span><a href="-query-ref/index.html">Data</a><span class="token punctuation">, </span><a href="-query-ref/index.html">Variables</a><span class="token operator">&gt;</span> : <a href="-operation-ref/index.html">OperationRef</a><span class="token operator">&lt;</span><a href="-query-ref/index.html">Data</a><span class="token punctuation">, </span><a href="-query-ref/index.html">Variables</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A reference to a query, see <a href="-firebase-data-connect/query.html">FirebaseDataConnect.query</a>; its results can be cached and <a href="-query-ref/subscribe.html">subscribe</a>d to.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1715386874%2FClasslikes%2F875243225" anchor-label="QueryResult" id="1715386874%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-query-result/index.html"><span>Query</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1715386874%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-query-result/index.html">QueryResult</a><span class="token operator">&lt;</span><a href="-query-result/index.html">Data</a><span class="token punctuation">, </span><a href="-query-result/index.html">Variables</a><span class="token operator">&gt;</span> : <a href="-operation-result/index.html">OperationResult</a><span class="token operator">&lt;</span><a href="-query-result/index.html">Data</a><span class="token punctuation">, </span><a href="-query-result/index.html">Variables</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The result of executing a <a href="-query-ref/index.html">QueryRef</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-143999878%2FClasslikes%2F875243225" anchor-label="QuerySubscription" id="-143999878%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-query-subscription/index.html"><span>Query</span><wbr><span><span>Subscription</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-143999878%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-query-subscription/index.html">QuerySubscription</a><span class="token operator">&lt;</span><a href="-query-subscription/index.html">Data</a><span class="token punctuation">, </span><a href="-query-subscription/index.html">Variables</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A subscription to the results of a <a href="-query-subscription/query.html">query</a>: <a href="-query-subscription/flow.html">flow</a> emits the cached result, if any, when collected, then the result of every execution of an equivalent query (same operation and variables) on the same <a href="-firebase-data-connect/index.html">FirebaseDataConnect</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1115012125%2FClasslikes%2F875243225" anchor-label="QuerySubscriptionResult" id="1115012125%2FClasslikes%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-query-subscription-result/index.html"><span>Query</span><wbr><span>Subscription</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1115012125%2FClasslikes%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-query-subscription-result/index.html">QuerySubscriptionResult</a><span class="token operator">&lt;</span><a href="-query-subscription-result/index.html">Data</a><span class="token punctuation">, </span><a href="-query-subscription-result/index.html">Variables</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">One emission of <a href="-query-subscription/flow.html">QuerySubscription.flow</a>: the <a href="-query-subscription-result/result.html">result</a> of an execution, successful or not.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="1677865482%2FProperties%2F-606001823" anchor-label="logLevel" id="1677865482%2FProperties%2F-606001823" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="log-level.html"><span>log</span><wbr><span><span>Level</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1677865482%2FProperties%2F-606001823"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/androidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/androidMain" data-active="" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/androidMain">android</button><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/androidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-firebase-data-connect/-companion/index.html#-1264753368%2FMain%2F-1207665695">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="log-level.html">logLevel</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-log-level/index.html">LogLevel</a><span class="token operator">&gt;</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="log-level.html">logLevel</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="-log-level/index.html">LogLevel</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The log level of every instance; set it to change it.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="log-level.html">logLevel</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="-log-level/index.html">LogLevel</a><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="1095013991%2FFunctions%2F875243225" anchor-label="copy" id="1095013991%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1095013991%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cache-settings/index.html">CacheSettings</a><span class="token punctuation">.</span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">storage<span class="token operator">: </span><a href="-cache-settings/-storage/index.html">CacheSettings.Storage</a><span class="token operator"> = </span>this.storage<span class="token punctuation">, </span></span><span class="parameter ">maxAge<span class="token operator">: </span><span data-unresolved-link="/<Error class: unknown class>///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator"> = </span>this.maxAge</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cache-settings/index.html">CacheSettings</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-data-connect-settings/index.html">DataConnectSettings</a><span class="token punctuation">.</span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">host<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>this.host<span class="token punctuation">, </span></span><span class="parameter ">sslEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>this.sslEnabled</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-data-connect-settings/index.html">DataConnectSettings</a><span class="token punctuation">.</span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">host<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>this.host<span class="token punctuation">, </span></span><span class="parameter ">sslEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>this.sslEnabled<span class="token punctuation">, </span></span><span class="parameter ">cacheSettings<span class="token operator">: </span><a href="-cache-settings/index.html">CacheSettings</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a></div><div class="brief "><p class="paragraph">A copy of these settings with the given values replaced.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">.</span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">connector<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>this.connector<span class="token punctuation">, </span></span><span class="parameter ">location<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>this.location<span class="token punctuation">, </span></span><span class="parameter ">serviceId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>this.serviceId</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-connector-config/index.html">ConnectorConfig</a></div><div class="brief "><p class="paragraph">A copy of this config with the given values replaced.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-local-date/index.html">LocalDate</a><span class="token punctuation">.</span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>this.year<span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>this.month<span class="token punctuation">, </span></span><span class="parameter ">day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>this.day</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-local-date/index.html">LocalDate</a></div><div class="brief "><p class="paragraph">A copy of this date with the given values replaced.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="469157732%2FFunctions%2F875243225" anchor-label="decode" id="469157732%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode.html"><span><span>decode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="469157732%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="decode.html">T</a><span class="token operator">&gt; </span><a href="-any-value/index.html">AnyValue</a><span class="token punctuation">.</span><a href="decode.html"><span class="token function">decode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode.html">T</a></div><div class="brief "><p class="paragraph">Decodes this value with the serializer of <a href="decode.html">T</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="decode.html">T</a><span class="token operator">&gt; </span><a href="-any-value/index.html">AnyValue</a><span class="token punctuation">.</span><a href="decode.html"><span class="token function">decode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">deserializer<span class="token operator">: </span><span data-unresolved-link="kotlinx.serialization/DeserializationStrategy///PointingToDeclaration/">DeserializationStrategy</span><span class="token operator">&lt;</span><a href="decode.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">serializersModule<span class="token operator">: </span><span data-unresolved-link="kotlinx.serialization.modules/SerializersModule///PointingToDeclaration/">SerializersModule</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode.html">T</a></div><div class="brief "><p class="paragraph">Decodes this value with <a href="decode.html">deserializer</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="54287828%2FFunctions%2F875243225" anchor-label="encode" id="54287828%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="encode.html"><span><span>encode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="54287828%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="encode.html">T</a><span class="token operator">&gt; </span><a href="-any-value/-companion/index.html">AnyValue.Companion</a><span class="token punctuation">.</span><a href="encode.html"><span class="token function">encode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="encode.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-any-value/index.html">AnyValue</a></div><div class="brief "><p class="paragraph">Encodes <a href="encode.html">value</a> with the serializer of <a href="encode.html">T</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="encode.html">T</a><span class="token operator">&gt; </span><a href="-any-value/-companion/index.html">AnyValue.Companion</a><span class="token punctuation">.</span><a href="encode.html"><span class="token function">encode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="encode.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">serializer<span class="token operator">: </span><span data-unresolved-link="kotlinx.serialization/SerializationStrategy///PointingToDeclaration/">SerializationStrategy</span><span class="token operator">&lt;</span><a href="encode.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">serializersModule<span class="token operator">: </span><span data-unresolved-link="kotlinx.serialization.modules/SerializersModule///PointingToDeclaration/">SerializersModule</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-any-value/index.html">AnyValue</a></div><div class="brief "><p class="paragraph">Encodes <a href="encode.html">value</a> with <a href="encode.html">serializer</a>; a <code class="lang-kotlin">null</code> result is an error, as <a href="-any-value/index.html">AnyValue</a> never holds <code class="lang-kotlin">null</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1020073225%2FFunctions%2F875243225" anchor-label="fromAny" id="-1020073225%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="from-any.html"><span>from</span><wbr><span><span>Any</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1020073225%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-any-value/-companion/index.html">AnyValue.Companion</a><span class="token punctuation">.</span><a href="from-any.html"><span class="token function">fromAny</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-any-value/index.html">AnyValue</a></div><div class="brief "><p class="paragraph">Wraps a plain value; throws IllegalArgumentException for a type that an <code class="lang-kotlin">Any</code> scalar cannot hold.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-any-value/-companion/index.html">AnyValue.Companion</a><span class="token punctuation">.</span><a href="from-any.html"><span class="token function">fromAny</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-any-value/index.html">AnyValue</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph"><a href="from-any.html">fromAny</a> for a nullable value: <code class="lang-kotlin">null</code> for <code class="lang-kotlin">null</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="832955153%2FFunctions%2F-606001823" anchor-label="getInstance" id="832955153%2FFunctions%2F-606001823" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain,:firebase-dataconnect:dokkaHtmlPartial/androidMain,:firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-instance.html"><span>get</span><wbr><span><span>Instance</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="832955153%2FFunctions%2F-606001823"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/androidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/androidMain" data-active="" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/androidMain">android</button><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain" data-toggle=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/androidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html#-1264753368%2FMain%2F-1207665695">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-data-connect-settings/index.html">DataConnectSettings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-firebase-data-connect/index.html">FirebaseDataConnect</a></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html#-1264753368%2FMain%2F-1207665695">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">app<span class="token operator">: </span><a href="../../firebase-app/com.google.firebase/-firebase-app/index.html">FirebaseApp</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-data-connect-settings/index.html">DataConnectSettings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../firebase-dataconnect/com.google.firebase.dataconnect/-firebase-data-connect/index.html">FirebaseDataConnect</a></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a><span class="token operator"> = </span>DataConnectSettings()</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-firebase-data-connect/index.html">FirebaseDataConnect</a></div><div class="brief "><p class="paragraph">The instance for the default app and <a href="get-instance.html">config</a>, see <a href="get-instance.html">getInstance</a>.</p></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">app<span class="token operator">: </span><span data-unresolved-link="/<Error class: unknown class>///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a><span class="token operator"> = </span>DataConnectSettings()</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-firebase-data-connect/index.html">FirebaseDataConnect</a></div><div class="brief "><p class="paragraph">The instance for <a href="get-instance.html">app</a> and <a href="get-instance.html">config</a>, created with <a href="get-instance.html">settings</a> if it does not exist yet. Throws IllegalArgumentException if an instance for the same app and connector exists with different settings.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-firebase-data-connect/index.html">FirebaseDataConnect</a></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-firebase-data-connect/-companion/index.html">FirebaseDataConnect.Companion</a><span class="token punctuation">.</span><a href="get-instance.html"><span class="token function">getInstance</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">app<span class="token operator">: </span><span data-unresolved-link="/<Error class: unknown class>///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-connector-config/index.html">ConnectorConfig</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="-data-connect-settings/index.html">DataConnectSettings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-firebase-data-connect/index.html">FirebaseDataConnect</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="181328005%2FFunctions%2F875243225" anchor-label="toDataConnectLocalDate" id="181328005%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-data-connect-local-date.html"><span>to</span><wbr><span>Data</span><wbr><span>Connect</span><wbr><span>Local</span><wbr><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="181328005%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="kotlinx.datetime/LocalDate///PointingToDeclaration/">LocalDate</span><span class="token punctuation">.</span><a href="to-data-connect-local-date.html"><span class="token function">toDataConnectLocalDate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-local-date/index.html">LocalDate</a></div><div class="brief "><p class="paragraph">This <code class="lang-kotlin">kotlinx.datetime.LocalDate</code> as a Data Connect <a href="-local-date/index.html">LocalDate</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2044972279%2FFunctions%2F875243225" anchor-label="toKotlinxLocalDate" id="-2044972279%2FFunctions%2F875243225" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain"></a>
+          <div class="table-row" data-filterable-current=":firebase-dataconnect:dokkaHtmlPartial/commonMain" data-filterable-set=":firebase-dataconnect:dokkaHtmlPartial/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-kotlinx-local-date.html"><span>to</span><wbr><span>Kotlinx</span><wbr><span>Local</span><wbr><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2044972279%2FFunctions%2F875243225"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":firebase-dataconnect:dokkaHtmlPartial/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-local-date/index.html">LocalDate</a><span class="token punctuation">.</span><a href="to-kotlinx-local-date.html"><span class="token function">toKotlinxLocalDate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/LocalDate///PointingToDeclaration/">LocalDate</span></div><div class="brief "><p class="paragraph">This date as a <code class="lang-kotlin">kotlinx.datetime.LocalDate</code>, which validates it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+        <span>© 2024 GitLive Ltd.</span>
+        <span class="pull-right">
+            <span>Generated by </span>
+            <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                <span>dokka</span>
+            </a>
+        </span>
+    </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
