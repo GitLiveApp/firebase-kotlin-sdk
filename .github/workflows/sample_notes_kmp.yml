@@ -1,10 +1,19 @@
 # Runs the ported Firebase Notes sample (samples/notes-kmp) against the Firebase emulators on every platform the shared
 # module targets: the Android app and shared flow on a Gradle managed emulator, the shared flow on an iOS simulator, in
-# headless Chrome for JS and Wasm, and on the JVM. Manual only: the sample is a standalone Gradle build.
+# headless Chrome for JS and Wasm, and on the JVM. It runs on pull requests that touch the sample, and by hand.
 name: Sample Notes KMP
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'samples/notes-kmp/**'
+      - '.github/workflows/sample_notes_kmp.yml'
+      - '.github/actions/sample_emulators/**'
+
+concurrency:
+  group: sample-notes-kmp-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   android:
