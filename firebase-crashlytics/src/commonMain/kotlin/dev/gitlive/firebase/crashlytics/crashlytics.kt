@@ -4,6 +4,9 @@
 
 @file:JvmName("CrashlyticsKt")
 @file:JvmMultifileClass
+// The wrapper delegates to the com.google.firebase.crashlytics layer, which is a no-op on JS and Wasm (there is no
+// Crashlytics JS SDK) and says so with @UnsupportedOnJs on every member; the wrapper's own documentation says the same.
+@file:OptIn(UnsupportedOnJs::class)
 
 package dev.gitlive.firebase.crashlytics
 
@@ -14,6 +17,7 @@ import com.google.firebase.crashlytics.CustomKeysAndValues
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.FirebaseApp
 import dev.gitlive.firebase.FirebaseException
+import dev.gitlive.firebase.UnsupportedOnJs
 import com.google.firebase.Firebase as CompatFirebase
 import com.google.firebase.crashlytics.FirebaseCrashlytics as CompatFirebaseCrashlytics
 import com.google.firebase.crashlytics.crashlytics as compatCrashlytics
@@ -37,6 +41,9 @@ public fun Firebase.crashlytics(app: FirebaseApp): FirebaseCrashlytics = crashly
  * errors, and ANRs captured and reported to Firebase Crashlytics.
  *
  * By default, Firebase Crashlytics is automatically initialized.
+ *
+ * Reports are sent from Android and Apple. Crashlytics has no client for the JVM, JS or Wasm, where every call is accepted
+ * and dropped (recorded exceptions and log messages go to the platform log) so that shared code compiles and runs everywhere.
  *
  * Call [Firebase.crashlytics] to get the singleton instance of
  * [FirebaseCrashlytics].

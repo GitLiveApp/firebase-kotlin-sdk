@@ -1,9 +1,4 @@
-<h1 align="left">Firebase Kotlin SDK <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/gitliveapp/firebase-kotlin-sdk?style=flat-square"> <a href="https://git.live"><img src="https://img.shields.io/endpoint?style=flatsquare&url=https%3A%2F%2Fapp.git.live%2Fbadge%3Forg%3DGitLiveApp%26repo%3Dfirebase-kotlin-sdk"></a></h1>
-<img align="left" width="75px" src="https://avatars2.githubusercontent.com/u/42865805?s=200&v=4"> 
-  <b>Built and maintained with 🧡 by <a href="https://git.live">GitLive</a></b><br/>
-  <i>Development teams merge faster with GitLive</i><br/>
-<br/>
-<br/>
+<h1 align="left">Firebase Kotlin SDK <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/gitliveapp/firebase-kotlin-sdk?style=flat-square"></h1>
 The Firebase Kotlin SDK is a Kotlin Multiplatform SDK for Firebase, enabling you to use Firebase directly from your common source targeting 
 <strong>iOS</strong>, <strong>Android</strong>, <strong>Desktop</strong> or <strong>Web</strong>, enabling the use of 
 Firebase as a backend for <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a>, for example.
@@ -14,18 +9,18 @@ The following libraries are available for the various Firebase products.
 
 | Service or Product	                                                             | Gradle Dependency                                                                                                              | API Coverage                                                                                                                                                             |
 |---------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Analytics](https://firebase.google.com/docs/analytics)                         | [`dev.gitlive:firebase-analytics:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-analytics/3.0.0-rc1/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-analytics/src/commonMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt)             |
-| [Authentication](https://firebase.google.com/docs/auth)                         | [`dev.gitlive:firebase-auth:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-auth/3.0.0-rc1/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-auth/src/commonMain/kotlin/dev/gitlive/firebase/auth/auth.kt)                            |
-| [Realtime Database](https://firebase.google.com/docs/database)                  | [`dev.gitlive:firebase-database:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-database/3.0.0-rc1/pom)           | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-database/src/commonMain/kotlin/dev/gitlive/firebase/database/database.kt)               |
-| [Cloud Firestore](https://firebase.google.com/docs/firestore)                   | [`dev.gitlive:firebase-firestore:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-firestore/3.0.0-rc1/pom)         | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-firestore/src/commonMain/kotlin/dev/gitlive/firebase/firestore/firestore.kt)            |
-| [Cloud Functions](https://firebase.google.com/docs/functions)                   | [`dev.gitlive:firebase-functions:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-functions/3.0.0-rc1/pom)         | [![93%](https://img.shields.io/badge/-93%25-green?style=flat-square)](/firebase-functions/src/commonMain/kotlin/dev/gitlive/firebase/functions/functions.kt)             |
-| [Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)             | [`dev.gitlive:firebase-messaging:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-messaging/3.0.0-rc1/pom)         | [![96%](https://img.shields.io/badge/-96%25-green?style=flat-square)](/firebase-messaging/src/commonMain/kotlin/dev/gitlive/firebase/messaging/messaging.kt)           |
-| [Data Connect](https://firebase.google.com/docs/data-connect)                   | [`dev.gitlive:firebase-dataconnect:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-dataconnect/3.0.0-rc1/pom)     | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-dataconnect/src/commonMain/kotlin/dev/gitlive/firebase/dataconnect/dataconnect.kt)             |
-| [Cloud Storage](https://firebase.google.com/docs/storage)                       | [`dev.gitlive:firebase-storage:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-storage/3.0.0-rc1/pom)             | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-storage/src/commonMain/kotlin/dev/gitlive/firebase/storage/storage.kt)                  |
-| [Installations](https://firebase.google.com/docs/projects/manage-installations) | [`dev.gitlive:firebase-installations:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-installations/3.0.0-rc1/pom) | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-installations/src/commonMain/kotlin/dev/gitlive/firebase/installations/installations.kt) |
-| [Remote Config](https://firebase.google.com/docs/remote-config)                 | [`dev.gitlive:firebase-config:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-config/3.0.0-rc1/pom)               | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-config/src/commonMain/kotlin/dev/gitlive/firebase/remoteconfig/FirebaseRemoteConfig.kt) |
-| [Performance](https://firebase.google.com/docs/perf-mon)                        | [`dev.gitlive:firebase-perf:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-perf/3.0.0-rc1/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-perf/src/commonMain/kotlin/dev/gitlive/firebase/perf/performance.kt)                      |
-| [Crashlytics](https://firebase.google.com/docs/crashlytics)                     | [`dev.gitlive:firebase-crashlytics:3.0.0-rc1`](https://search.maven.org/artifact/dev.gitlive/firebase-crashlytics/3.0.0-rc1/pom)     | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-crashlytics/src/commonMain/kotlin/dev/gitlive/firebase/crashlytics/crashlytics.kt)       |
+| [Analytics](https://firebase.google.com/docs/analytics)                         | [`dev.gitlive:firebase-analytics:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-analytics/3.0.0/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-analytics/src/commonMain/kotlin/dev/gitlive/firebase/analytics/analytics.kt)             |
+| [Authentication](https://firebase.google.com/docs/auth)                         | [`dev.gitlive:firebase-auth:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-auth/3.0.0/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-auth/src/commonMain/kotlin/dev/gitlive/firebase/auth/auth.kt)                            |
+| [Realtime Database](https://firebase.google.com/docs/database)                  | [`dev.gitlive:firebase-database:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-database/3.0.0/pom)           | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-database/src/commonMain/kotlin/dev/gitlive/firebase/database/database.kt)               |
+| [Cloud Firestore](https://firebase.google.com/docs/firestore)                   | [`dev.gitlive:firebase-firestore:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-firestore/3.0.0/pom)         | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-firestore/src/commonMain/kotlin/dev/gitlive/firebase/firestore/firestore.kt)            |
+| [Cloud Functions](https://firebase.google.com/docs/functions)                   | [`dev.gitlive:firebase-functions:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-functions/3.0.0/pom)         | [![93%](https://img.shields.io/badge/-93%25-green?style=flat-square)](/firebase-functions/src/commonMain/kotlin/dev/gitlive/firebase/functions/functions.kt)             |
+| [Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)             | [`dev.gitlive:firebase-messaging:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-messaging/3.0.0/pom)         | [![96%](https://img.shields.io/badge/-96%25-green?style=flat-square)](/firebase-messaging/src/commonMain/kotlin/dev/gitlive/firebase/messaging/messaging.kt)           |
+| [Data Connect](https://firebase.google.com/docs/data-connect)                   | [`dev.gitlive:firebase-dataconnect:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-dataconnect/3.0.0/pom)     | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-dataconnect/src/commonMain/kotlin/dev/gitlive/firebase/dataconnect/dataconnect.kt)             |
+| [Cloud Storage](https://firebase.google.com/docs/storage)                       | [`dev.gitlive:firebase-storage:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-storage/3.0.0/pom)             | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-storage/src/commonMain/kotlin/dev/gitlive/firebase/storage/storage.kt)                  |
+| [Installations](https://firebase.google.com/docs/projects/manage-installations) | [`dev.gitlive:firebase-installations:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-installations/3.0.0/pom) | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-installations/src/commonMain/kotlin/dev/gitlive/firebase/installations/installations.kt) |
+| [Remote Config](https://firebase.google.com/docs/remote-config)                 | [`dev.gitlive:firebase-config:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-config/3.0.0/pom)               | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-config/src/commonMain/kotlin/dev/gitlive/firebase/remoteconfig/FirebaseRemoteConfig.kt) |
+| [Performance](https://firebase.google.com/docs/perf-mon)                        | [`dev.gitlive:firebase-perf:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-perf/3.0.0/pom)                   | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-perf/src/commonMain/kotlin/dev/gitlive/firebase/perf/performance.kt)                      |
+| [Crashlytics](https://firebase.google.com/docs/crashlytics)                     | [`dev.gitlive:firebase-crashlytics:3.0.0`](https://search.maven.org/artifact/dev.gitlive/firebase-crashlytics/3.0.0/pom)     | [![100%](https://img.shields.io/badge/-100%25-green?style=flat-square)](/firebase-crashlytics/src/commonMain/kotlin/dev/gitlive/firebase/crashlytics/crashlytics.kt)       |
 
 Is the Firebase library or API you need missing? [Create an issue](https://github.com/GitLiveApp/firebase-kotlin-sdk/issues/new?labels=API+coverage&template=increase-api-coverage.md&title=Add+%5Bclass+name%5D.%5Bfunction+name%5D+to+%5Blibrary+name%5D+for+%5Bplatform+names%5D) to request additional API coverage or be awesome and [submit a PR](https://github.com/GitLiveApp/firebase-kotlin-sdk/fork)
 
@@ -128,52 +123,6 @@ FirebaseInstallations.getInstance().getId()
 val token = FirebaseInstallations.getInstance().getToken(false).await().token
 ```
 
-So far this layer covers `firebase-app` (`FirebaseApp`, `FirebaseOptions`, `Timestamp`, exceptions, `Task`, `Task.await()`),
-`firebase-installations`, `firebase-crashlytics`, `firebase-config`, `firebase-functions`, `firebase-analytics`, `firebase-auth`, `firebase-perf`, `firebase-messaging`, `firebase-storage`, `firebase-database`, `firebase-firestore` and `firebase-dataconnect`;
-the other modules are migrated one by one. The Firestore pipeline API (`FirebaseFirestore.pipeline()` and the `com.google.firebase.firestore.pipeline`
-expressions, stages and options) is included, over the iOS SDK's pipeline bridge on Apple and the `firebase/firestore/pipelines` entry
-point on JS and wasmJs. A member marked `@unavailable` in a module's `api/android-sdk/exclusions.txt` (such as
-Play Games sign-in) does not exist in the pinned iOS or JS SDK and is left out of the coverage count; it is still declared, with an
-error-level deprecation that says so, so a call from common code fails with that message rather than as an unresolved reference. The same goes for a
-member marked `@platform`, whose signature involves an Android or JVM type (`Activity`, `Executor`, `Parcel`, `JSONObject`, `Class`, `Date`, ...): it is declared
-through an error-deprecated stand-in for the type, so that nothing public in the Android SDK's `api.txt` is unresolved in common code except what the SDK hides from
-apps (`@hide`). `firebase-analytics` also provides the subset of `android.os.Bundle` that events are built
-from (`putString`, `putLong`, `putDouble`, nested bundles and the `items` array), so
-`logEvent(FirebaseAnalytics.Event.PURCHASE) { param(FirebaseAnalytics.Param.VALUE, 9.99) }` and
-`logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as Google Analytics has no
-client for the JVM and the [Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk)'s implementation drops what it receives; on JS and wasmJs the session timeout,
-session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
-into a shared module, including the compiler-guided replacement of the Android-only members, see
-[Migrating from the Firebase Android SDK](documentation/migrate-from-android.md). Custom classes are mapped by
-`com.google.firebase.serialization.FirebaseFormat` on every platform, Android included: a model class needs `@Serializable`
-(and, for Cloud Firestore, `@Contextual` on `Timestamp`, `GeoPoint`, `VectorValue`, `DocumentReference` and `Blob` properties), and the format
-applies the Android SDK's Realtime Database or Cloud Firestore rules (the number handling, and the format's own `@ServerTimestamp`,
-`@DocumentId`, `@IgnoreExtraProperties` and `@ThrowOnExtraProperties` in `com.google.firebase.serialization`) through the class's
-serializer, with kotlinx.serialization's `@SerialName` and `@Transient` naming and excluding properties. The Android SDK's
-reflective members (`setValue(Any?)`, `updateChildren(Map)` and `MutableData.value`'s setter on the database, `set(Any)`,
-`update(Map)` and `add(Any)` on Firestore, the reified `getValue<T>()`, `values<T>()`, `toObject<T>()`, `toObjects<T>()`,
-`getField<T>()` and `dataObjects<T>()` in common code, and the `Class`- and `GenericTypeIndicator`-taking reads, declared through an
-error-deprecated stand-in for `java.lang.Class`) are
-deprecated with an error towards the `setData`/`updateData`/`addData` extensions and the reified reads of the same names in
-`com.google.firebase.serialization`, which plain values and maps work through too; `setData` maps the value with its static type,
-so a generic class maps as well, and the reads keep the SDK's names but need that import, as in the SDK's own package a call
-resolves to the SDK's reflective extension on Android. The SDK's mapping annotations are deprecated towards the ones the format
-reads (`@PropertyName` and `@Exclude` towards `@SerialName` and `@Transient`), as kotlinx.serialization cannot record the SDK's
-own annotation classes on Android. The stored name is the property's serial name: a property the Android SDK stored under its
-getter name (`isActive` as `active`) names it with `@SerialName("active")`.
-
-`firebase-dataconnect` provides the whole `com.google.firebase.dataconnect` API of the Firebase Data Connect Android SDK
-(the one Firebase SDK built on kotlinx.serialization: `query(operationName, variables, dataDeserializer, variablesSerializer)`,
-`OptionalVariable`, `EnumValue`, `LocalDate`, `AnyValue` and the `serializers` package) on Android, iOS, tvOS and JS. On
-Android the Android SDK runs; on JS the Firebase JS SDK's `firebase/data-connect` (`CacheSettings.Storage.PERSISTENT`
-behaves like `MEMORY`, and `DataConnectSettings.host`/`sslEnabled` are ignored, as the JS SDK has no such settings); on
-Apple the Firebase iOS Data Connect SDK, through the small Objective-C wrapper package under `firebase-dataconnect/apple`
-that the Kotlin SwiftPM import builds (the SDK is Swift-only). There is no JVM target, as the Firebase Java SDK has no
-Data Connect. The
-`java.time.LocalDate` conversions, `JavaTimeLocalDateSerializer` and `UUIDSerializer` exist on Android only; common code
-uses `kotlinx.datetime.LocalDate` with `KotlinxDatetimeLocalDateSerializer` and `kotlin.uuid.Uuid` with
-`dev.gitlive.firebase.dataconnect.serializers.UuidSerializer`, which writes the same 32 hexadecimal digits.
-
 Across the thirteen modules the `api/android-sdk-compat.txt` reports break the Android SDK's 3113 public members down as follows; 95.5% of them are
 available in common code
 (the reports are regenerated by `./gradlew :<module>:androidSourceCompatDump` and checked by `check`):
@@ -182,13 +131,14 @@ available in common code
 |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
 | Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
 | &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
 | Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
 | Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
 | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
 | Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
 
-The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
+The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
+custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
 database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions
 and auto-init flag, the `URL`- and `String`-taking `newHttpMetric` on perf, and the storage download retry time and
 file-path uploads and downloads; they compile in common code and carry an opt-in warning until the caller accepts that they
@@ -216,7 +166,7 @@ On iOS the SDK binds to the official [Firebase iOS SDK](https://github.com/fireb
 
 Requires a minimum deployment target of **iOS 15 / tvOS 15 / macOS 12**. iOS and tvOS come from `firebase-ios-sdk` 13; macOS 12 is the minimum Kotlin/Native builds for. The Apple targets are `iosArm64`, `iosX64`, `iosSimulatorArm64`, `macosArm64`, `tvosArm64` and `tvosSimulatorArm64`. There are no Intel `macosX64` or `tvosX64` targets, which Kotlin deprecated in 2.3.20 and removes in 2.5.20; apps that still build them need the 2.x releases.
 
-**Recommended (Swift Package Manager, automatic).** Consume the SDK via Maven as usual (e.g. `implementation("dev.gitlive:firebase-auth:<version>")`) and integrate your shared framework into Xcode using [direct integration](https://kotlinlang.org/docs/multiplatform/multiplatform-direct-integration.html) (the `embedAndSignAppleFrameworkForXcode` build phase). The Kotlin Gradle plugin resolves the inherited `firebase-ios-sdk` dependency, generates the Swift package, and links it for you (including for iOS/macOS/tvOS tests). Requires **Kotlin 2.4+** and **Xcode 26.2+**; Xcode 27 needs Kotlin 2.4.20+ in your build ([KT-87196](https://youtrack.jetbrains.com/issue/KT-87196)). Note: the [remote / SwiftPM-export](https://kotlinlang.org/docs/multiplatform/multiplatform-spm-export.html) method (packaging your shared module as its own Swift package) needs Kotlin 2.4.20+ ([KT-84420](https://youtrack.jetbrains.com/issue/KT-84420)), is experimental, and hasn't been verified end to end with this SDK; see [documentation/ios-firebase-linking.md](documentation/ios-firebase-linking.md).
+Consume the SDK via Maven as usual (e.g. `implementation("dev.gitlive:firebase-auth:<version>")`) and integrate your shared framework into Xcode using [direct integration](https://kotlinlang.org/docs/multiplatform/multiplatform-direct-integration.html) (the `embedAndSignAppleFrameworkForXcode` build phase). The Kotlin Gradle plugin resolves the inherited `firebase-ios-sdk` dependency, generates the Swift package, and links it for you (including for iOS/macOS/tvOS tests). Requires **Kotlin 2.4+** and **Xcode 26.2+**; Xcode 27 needs Kotlin 2.4.20+ in your build ([KT-87196](https://youtrack.jetbrains.com/issue/KT-87196)). Note: the [remote / SwiftPM-export](https://kotlinlang.org/docs/multiplatform/multiplatform-spm-export.html) method (packaging your shared module as its own Swift package) needs Kotlin 2.4.20+ ([KT-84420](https://youtrack.jetbrains.com/issue/KT-84420)), is experimental, and hasn't been verified end to end with this SDK; see [documentation/ios-firebase-linking.md](documentation/ios-firebase-linking.md).
 
 To add Firebase products this SDK doesn't use, or to require a newer `firebase-ios-sdk`, declare your own `swiftPMDependencies` in your shared module. The Kotlin Gradle plugin merges them with the inherited ones. The first argument is the package URL, and `from(...)` accepts that version up to the next major:
 
@@ -231,15 +181,6 @@ kotlin {
     }
 }
 ```
-
-**CocoaPods, or linking Firebase yourself.** Because each module publishes its `firebase-ios-sdk` dependency, the Kotlin Gradle plugin fails the two integrations in which you added Firebase to Xcode yourself:
-
-- The Kotlin CocoaPods plugin: `syncFramework` fails in `checkSwiftPMDependencies` with "You are using CocoaPods integration with SwiftPM dependencies".
-- Direct integration when your Xcode project doesn't include the generated linkage package: the build fails with "SwiftPM linkage package not integrated into Xcode project".
-
-Both errors print the command that switches your Xcode project over (the `integrateEmbedAndSign` and `integrateLinkagePackage` tasks); see Kotlin's [CocoaPods to SwiftPM migration guide](https://kotl.in/cocoapods-to-swiftpm-migration). Then remove the Firebase pods from your Podfile, because linking Firebase through both CocoaPods and SwiftPM duplicates its symbols.
-
-See [documentation/ios-firebase-linking.md](documentation/ios-firebase-linking.md) for how the transitive metadata works and the product → Clang-module mapping.
 
 #### Crashlytics on iOS
 
@@ -583,17 +524,5 @@ This library uses the [Intellij Kotlin code style](https://www.jetbrains.com/hel
 
 `./gradlew formatKotlin` to format to the proper style
 `./gradlew lintKotlin` to validate the correct style is used
-
-### Compatibility with the official [Firebase Android SDK](https://github.com/firebase/firebase-android-sdk)
-
-When this project began, the official Firebase Android SDK was a pure java library and the separate Kotlin extensions (KTX) module consisted of only a few extensions providing some syntactic sugar, for example `Firebase.firestore` instead of `Firebase.getInstance(),` which we naturally copied for the Firebase Kotlin SDK.
-
-But with the majority of the Android SDK being designed for Java, the Kotlin SDK was primarily guided by our [Kotlin-first design](https://github.com/GitLiveApp/firebase-kotlin-sdk/?tab=readme-ov-file#kotlin-first-design) principles.
-
-More recently, with the official SDK for Android providing better support for Kotlin and the inclusion of the new Kotlin-friendly features direct in the main modules, the API differences between the official SDK and this project are likely to start to blur. Therefore, in particular for developers porting android code to multiplatform, one of our goals going forward will be API compatibility with the Android SDK where possible.
-
-For contributors this means following these points when adding new code to the public API of this project:
-- **Match the [Android SDKs API](https://firebase.google.com/docs/reference/kotlin/packages).** When adding new API coverage use the Android SDK as the guide on what the public API should be in regard to naming, parameters etc. The goal here is *source compatibility*: the `com.google.firebase` layer (see [Using the Firebase Android SDK API from common code](#using-the-firebase-android-sdk-api-from-common-code)) takes the exact Android shape so code consuming the Android SDK compiles *as is*, and the `dev.gitlive` layer keeps the same names with Kotlin-first shapes. Run `./gradlew :<module>:androidSourceCompatDump` to see which Android SDK members a module still lacks.
-- **Follow our [Kotlin-first design](https://github.com/GitLiveApp/firebase-kotlin-sdk/?tab=readme-ov-file#kotlin-first-design) principles when needed.** If the API you are adding coverage for is new, and it's Kotlin-first in the Android SDK, then you can simply just match the Android SDKs API as described in the first point, but if it's an older Java-first API then ideally we would include an identical API for API compatibility *plus* a Kotlin-first overload. A good example for this is where the Builder pattern is employed in the Android SDK, here we can follow [this Kotlin-first design principle](https://github.com/GitLiveApp/firebase-kotlin-sdk/?tab=readme-ov-file#default-arguments) and provide both methods, one taking the options created with the builder and an overload with default arguments to avoid the builder boilerplate for developers not porting an existing android code base.
 
 And finally, please remember that this is an open source project, all the project maintainers are **volunteers**, they are **not paid to maintain** this project, and they have **their own jobs**, so please be **patient** when waiting for a response to your issue or PR. Any form of abuse or harassment will not be tolerated and will result in being reported to GitHub.
