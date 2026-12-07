@@ -53,6 +53,20 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: '26.4.1'
+      - name: Boot an iOS simulator
+        run: |
+          set -euo pipefail
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devices = json.load(sys.stdin)['devices']
+          for runtime, entries in devices.items():
+              if 'iOS' in runtime and entries:
+                  print(entries[0]['udid']); break
+          else:
+              sys.exit('No available iOS simulator')
+          ")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
       - uses: ./.github/actions/sample_emulators
       - name: Run the shared flow on the simulator
         working-directory: samples/notes-kmp

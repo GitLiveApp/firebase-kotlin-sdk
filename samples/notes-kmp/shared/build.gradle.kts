@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTargetWithSimulatorTests
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 import com.android.build.api.dsl.ManagedVirtualDevice
 
 plugins {
@@ -80,6 +81,18 @@ kotlin {
             )
         }
     }
+}
+
+// A test executable spawned in the simulator's standalone mode has no keychain (SecItemAdd fails with errSecNotAvailable,
+// -25291), and Firebase Auth keeps the signed-in user there, so the tests attach to a booted simulator instead, as the
+// Firebase Kotlin SDK's own auth tests do. CI boots one; locally `open -a Simulator` brings up the default device.
+tasks.register<Exec>("launchIosSimulator") {
+    commandLine("open", "-a", "Simulator")
+}
+tasks.withType<KotlinNativeSimulatorTest>().configureEach {
+    dependsOn("launchIosSimulator")
+    standalone.set(false)
+    device.set("booted")
 }
 
 android {
