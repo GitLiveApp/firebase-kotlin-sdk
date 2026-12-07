@@ -189,6 +189,11 @@ kotlin {
             getByName("jvmMain") {
                 kotlin.srcDir("src/androidMain/kotlin")
             }
+            getByName("jvmTest") {
+                dependencies {
+                    implementation(kotlin("test-junit"))
+                }
+            }
         }
     }
 }
