@@ -19,35 +19,10 @@ import platform.Foundation.NSDefaultRunLoopMode
 import platform.Foundation.NSRunLoop
 import platform.Foundation.create
 import platform.Foundation.runMode
-import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.usePinned
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
 actual val platformName: String = "iOS"
-
-/**
- * Diagnostic: Firebase Auth keeps the user in the data-protection keychain, which the simulator grants only to a binary
- * with keychain entitlements. Prints the bundle identifier the process has and the result of a direct keychain write,
- * with and without the data-protection flag, so a keychain failure in the flow can be read.
- */
-@OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-private fun probeKeychain() {
-    println("[iOS] bundle identifier: ${platform.Foundation.NSBundle.mainBundle.bundleIdentifier}")
-    for (dataProtection in listOf(false, true)) {
-        val data = "x".encodeToByteArray().let { bytes ->
-            bytes.usePinned { platform.Foundation.NSData.create(bytes = it.addressOf(0), length = bytes.size.toULong()) }
-        }
-        // The Security framework's key constants, as their string values.
-        val query = mutableMapOf<Any?, Any?>("class" to "genp", "acct" to "notes-probe", "svce" to "notes-probe", "v_Data" to data)
-        if (dataProtection) query["nleg"] = true
-        val dictionary = platform.Foundation.CFBridgingRetain(query) as platform.CoreFoundation.CFDictionaryRef
-        platform.Security.SecItemDelete(dictionary)
-        val status = platform.Security.SecItemAdd(dictionary, null)
-        platform.CoreFoundation.CFRelease(dictionary)
-        println("[iOS] SecItemAdd(dataProtection=$dataProtection) = $status")
-    }
-}
 
 // The simulator shares the Mac's network, so the emulators are on localhost.
 private const val HOST = "127.0.0.1"
@@ -56,7 +31,6 @@ actual val testContext: Context = Context()
 
 actual fun initializeFirebaseForTests() {
     if (FirebaseApp.getApps(testContext).isNotEmpty()) return
-    probeKeychain()
     FirebaseApp.initializeApp(
         testContext,
         FirebaseOptions.Builder()
