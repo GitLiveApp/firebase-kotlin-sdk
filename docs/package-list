@@ -26,6 +26,8 @@ $dokka.location:com.google.firebase.auth/OAuthProvider.CredentialBuilder/accessT
 $dokka.location:com.google.firebase.auth/OAuthProvider.CredentialBuilder/idToken/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-o-auth-provider/-credential-builder/[jvm]id-token.html
 $dokka.location:com.google.firebase.auth/UserProfileChangeRequest.Builder/displayName/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-user-profile-change-request/-builder/[jvm]display-name.html
 $dokka.location:com.google.firebase.auth/UserProfileChangeRequest.Builder/photoUri/#/PointingToDeclaration/firebase-auth/com.google.firebase.auth/-user-profile-change-request/-builder/[jvm]photo-uri.html
+$dokka.location:com.google.firebase.crashlytics/CustomKeysAndValues/toString/#/PointingToDeclaration/firebase-crashlytics/com.google.firebase.crashlytics/-custom-keys-and-values/[wasm-js]to-string.html
+$dokka.location:com.google.firebase.crashlytics/FirebaseCrashlytics/toString/#/PointingToDeclaration/firebase-crashlytics/com.google.firebase.crashlytics/-firebase-crashlytics/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.database/DataSnapshot/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[wasm-js]js.html
 $dokka.location:com.google.firebase.database/DataSnapshot/toString/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-data-snapshot/[wasm-js]to-string.html
 $dokka.location:com.google.firebase.database/DatabaseReference/js/#/PointingToDeclaration/firebase-database/com.google.firebase.database/-database-reference/[wasm-js]js.html
