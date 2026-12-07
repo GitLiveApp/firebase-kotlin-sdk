@@ -1,5 +1,6 @@
 // Klib ABI Dump
-// Targets: [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -23,16 +24,12 @@ final class com.google.firebase.crashlytics/CustomKeysAndValues { // com.google.
 }
 
 final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.firebase.crashlytics/FirebaseCrashlytics|null[0]
-    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
-        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
     final val isCrashlyticsCollectionEnabled // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled|{}isCrashlyticsCollectionEnabled[0]
         final fun <get-isCrashlyticsCollectionEnabled>(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled.<get-isCrashlyticsCollectionEnabled>|<get-isCrashlyticsCollectionEnabled>(){}[0]
 
     final fun checkForUnsentReports(): com.google.android.gms.tasks/Task<kotlin/Boolean> // com.google.firebase.crashlytics/FirebaseCrashlytics.checkForUnsentReports|checkForUnsentReports(){}[0]
     final fun deleteUnsentReports() // com.google.firebase.crashlytics/FirebaseCrashlytics.deleteUnsentReports|deleteUnsentReports(){}[0]
     final fun didCrashOnPreviousExecution(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.didCrashOnPreviousExecution|didCrashOnPreviousExecution(){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
     final fun log(kotlin/String) // com.google.firebase.crashlytics/FirebaseCrashlytics.log|log(kotlin.String){}[0]
     final fun recordException(kotlin/Throwable) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable){}[0]
     final fun recordException(kotlin/Throwable, com.google.firebase.crashlytics/CustomKeysAndValues) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable;com.google.firebase.crashlytics.CustomKeysAndValues){}[0]
@@ -52,6 +49,16 @@ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.
     final object Companion { // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion|null[0]
         final fun getInstance(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion.getInstance|getInstance(){}[0]
     }
+
+    // Targets: [apple]
+    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
+
+    // Targets: [apple]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
+
+    // Targets: [apple]
+    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
 }
 
 final class com.google.firebase.crashlytics/KeyValueBuilder { // com.google.firebase.crashlytics/KeyValueBuilder|null[0]
@@ -95,11 +102,13 @@ final val com.google.firebase.crashlytics/crashlytics // com.google.firebase.cra
     final fun (com.google.firebase/Firebase).<get-crashlytics>(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@com.google.firebase.Firebase(){}[0]
 final val dev.gitlive.firebase.crashlytics/crashlytics // dev.gitlive.firebase.crashlytics/crashlytics|@dev.gitlive.firebase.Firebase{}crashlytics[0]
     final fun (dev.gitlive.firebase/Firebase).<get-crashlytics>(): dev.gitlive.firebase.crashlytics/FirebaseCrashlytics // dev.gitlive.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@dev.gitlive.firebase.Firebase(){}[0]
-final val dev.gitlive.firebase.crashlytics/ios // dev.gitlive.firebase.crashlytics/ios|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}ios[0]
-    final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // dev.gitlive.firebase.crashlytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
 
 final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).com.google.firebase.crashlytics/recordException(kotlin/Throwable, kotlin/Function1<com.google.firebase.crashlytics/KeyValueBuilder, kotlin/Unit>) // com.google.firebase.crashlytics/recordException|recordException@com.google.firebase.crashlytics.FirebaseCrashlytics(kotlin.Throwable;kotlin.Function1<com.google.firebase.crashlytics.KeyValueBuilder,kotlin.Unit>){}[0]
 final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).com.google.firebase.crashlytics/setCustomKeys(kotlin/Function1<com.google.firebase.crashlytics/KeyValueBuilder, kotlin/Unit>) // com.google.firebase.crashlytics/setCustomKeys|setCustomKeys@com.google.firebase.crashlytics.FirebaseCrashlytics(kotlin.Function1<com.google.firebase.crashlytics.KeyValueBuilder,kotlin.Unit>){}[0]
 final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).dev.gitlive.firebase.crashlytics/recordException(kotlin/Throwable, kotlin.collections/Map<kotlin/String, kotlin/Any>) // dev.gitlive.firebase.crashlytics/recordException|recordException@com.google.firebase.crashlytics.FirebaseCrashlytics(kotlin.Throwable;kotlin.collections.Map<kotlin.String,kotlin.Any>){}[0]
 final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).dev.gitlive.firebase.crashlytics/setCustomKeys(kotlin.collections/Map<kotlin/String, kotlin/Any>) // dev.gitlive.firebase.crashlytics/setCustomKeys|setCustomKeys@com.google.firebase.crashlytics.FirebaseCrashlytics(kotlin.collections.Map<kotlin.String,kotlin.Any>){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.crashlytics/crashlytics(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.crashlytics/FirebaseCrashlytics // dev.gitlive.firebase.crashlytics/crashlytics|crashlytics@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.crashlytics/ios // dev.gitlive.firebase.crashlytics/ios|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}ios[0]
+    final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // dev.gitlive.firebase.crashlytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
