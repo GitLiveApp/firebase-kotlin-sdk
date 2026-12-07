@@ -212,6 +212,12 @@ stripHeaderStubs(
 
 registerAndroidSourceCompat("firebase-messaging/api.txt")
 
+// getMessaging() needs a browser (a secure context with service worker and push support), so the suite over a real
+// instance runs in the browser only; the wasmJs target's Node run keeps the suites over a bare object.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>().matching { it.name == "wasmJsNodeTest" }.configureEach {
+    filter.excludeTestsMatching("dev.gitlive.firebase.messaging.WasmJsFirebaseMessagingTest")
+}
+
 // FirebaseMessaging stores its tokens in the keychain, which the simulator only grants to a binary with a keychain
 // access group, so the tests that configure a Firebase app link with the entitlements (as the auth tests do). It also
 // keys the keychain items by the main bundle's identifier, which a bare test executable lacks (FIRMessaging crashes
