@@ -84,7 +84,9 @@ kotlin {
         }
     }
 
-    // jvm()
+    if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+        jvm()
+    }
 
     if (supportedPlatforms.contains(TargetPlatform.Ios)) {
         iosArm64()
@@ -110,6 +112,33 @@ kotlin {
                 products = listOf(product("FirebaseCrashlytics")),
                 importedClangModules = listOf("FirebaseCrashlytics"),
             )
+        }
+    }
+
+    if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+        wasmJs {
+            nodejs()
+            browser {
+                testTask {
+                    useKarma {
+                        useChromeHeadless()
+                    }
+                }
+            }
+        }
+    }
+
+    if (supportedPlatforms.contains(TargetPlatform.Js)) {
+        js(IR) {
+            useCommonJs()
+            browser {
+                testTask {
+                    useKarma {
+                        useChromeHeadless()
+                    }
+                }
+            }
         }
     }
 
@@ -154,8 +183,13 @@ kotlin {
             }
         }
 
-//        getByName("jvmMain") {
-//        }
+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets: firebase-java-sdk
+        // ports the Android Crashlytics API as a no-op, so the stubs are stripped on both and bind to its classes.
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmMain") {
+                kotlin.srcDir("src/androidMain/kotlin")
+            }
+        }
     }
 }
 

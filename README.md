@@ -142,7 +142,9 @@ from (`putString`, `putLong`, `putDouble`, nested bundles and the `items` array)
 `logEvent(FirebaseAnalytics.Event.PURCHASE) { param(FirebaseAnalytics.Param.VALUE, 9.99) }` and
 `logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as Google Analytics has no
 client for the JVM and the [Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk)'s implementation drops what it receives; on JS and wasmJs the session timeout,
-session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
+session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. Crashlytics has no client for the JVM, JS or wasmJs
+at all: `firebase-crashlytics` still publishes those targets, with the Firebase Java SDK's no-op on the JVM and the module's own no-op on JS and wasmJs, so a shared module
+that uses it compiles everywhere and reports from Android and Apple; every `FirebaseCrashlytics` member carries `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
 into a shared module, including the compiler-guided replacement of the Android-only members, see
 [Migrating from the Firebase Android SDK](documentation/migrate-from-android.md). Custom classes are mapped by
 `com.google.firebase.serialization.FirebaseFormat` on every platform, Android included: a model class needs `@Serializable`
@@ -182,13 +184,14 @@ available in common code
 |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
 | Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
 | &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
 | Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
 | Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
 | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
 | Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
 
-The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
+The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
+custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
 database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions
 and auto-init flag, the `URL`- and `String`-taking `newHttpMetric` on perf, and the storage download retry time and
 file-path uploads and downloads; they compile in common code and carry an opt-in warning until the caller accepts that they

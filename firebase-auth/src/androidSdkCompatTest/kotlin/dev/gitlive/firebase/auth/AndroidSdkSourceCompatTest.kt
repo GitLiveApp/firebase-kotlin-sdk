@@ -95,7 +95,7 @@ class AndroidSdkSourceCompatTest {
         assertEquals(auth, dev.gitlive.firebase.Firebase.auth.compat)
         assertEquals(dev.gitlive.firebase.Firebase.app.compat, auth.app)
         assertNotNull(auth.firebaseAuthSettings)
-        auth.setLanguageCode("fr")
+        auth.languageCode = "fr" // the Java setter as Kotlin property syntax; firebase-java-sdk declares it as a property
         assertEquals("fr", auth.languageCode)
         auth.useAppLanguage()
         assertNull(auth.tenantId)

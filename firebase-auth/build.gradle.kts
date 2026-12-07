@@ -204,12 +204,15 @@ kotlin {
             project.extensions.getByType<SourceSetContainer>().getByName("jvmMain").java.srcDir("src/jvmMain/java")
         }
 
-        // The test written against the com.google.firebase.auth API is shared by every test target but the JVM: tests compile
-        // against firebase-java-sdk's own classes (the header stubs are stripped), whose Kotlin shapes differ in places from the
-        // Android SDK's Java ones (listener interfaces are not `fun interface`s, `setLanguageCode` is a property setter).
+        // The test written against the com.google.firebase.auth API is shared by every test target. On the JVM it compiles
+        // against firebase-java-sdk's own classes (the header stubs are stripped), whose listener interfaces are `fun interface`s
+        // since 0.8.4 so the SAM constructors compile, and whose `languageCode` is a Kotlin property (the test uses property syntax).
         val androidSdkCompatTest = "src/androidSdkCompatTest/kotlin"
         if (supportedPlatforms.contains(TargetPlatform.Js) || supportedPlatforms.contains(TargetPlatform.WasmJs) || supportedPlatforms.supportsApple()) {
             getByName("nonJvmTest") { kotlin.srcDir(androidSdkCompatTest) }
+        }
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmTest") { kotlin.srcDir(androidSdkCompatTest) }
         }
 
         if (supportedPlatforms.contains(TargetPlatform.Android)) {
