@@ -1,3 +1,6 @@
+@file:JsModule("firebase/messaging")
+@file:JsNonModule
+
 package dev.gitlive.firebase.messaging.externals
 
 import dev.gitlive.firebase.externals.FirebaseApp

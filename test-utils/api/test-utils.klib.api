@@ -1,0 +1,22 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.gitlive:test-utils>
+final val dev.gitlive.firebase/runBlockingTestBlocks // dev.gitlive.firebase/runBlockingTestBlocks|{}runBlockingTestBlocks[0]
+    final fun <get-runBlockingTestBlocks>(): kotlin/Boolean // dev.gitlive.firebase/runBlockingTestBlocks.<get-runBlockingTestBlocks>|<get-runBlockingTestBlocks>(){}[0]
+
+final fun dev.gitlive.firebase/nativeAssertEquals(kotlin/Any?, kotlin/Any?) // dev.gitlive.firebase/nativeAssertEquals|nativeAssertEquals(kotlin.Any?;kotlin.Any?){}[0]
+final fun dev.gitlive.firebase/nativeListOf(kotlin/Array<out kotlin/Any?>...): kotlin/Any // dev.gitlive.firebase/nativeListOf|nativeListOf(kotlin.Array<out|kotlin.Any?>...){}[0]
+final fun dev.gitlive.firebase/nativeMapOf(kotlin/Array<out kotlin/Pair<kotlin/Any, kotlin/Any?>>...): kotlin/Any // dev.gitlive.firebase/nativeMapOf|nativeMapOf(kotlin.Array<out|kotlin.Pair<kotlin.Any,kotlin.Any?>>...){}[0]
+final fun dev.gitlive.firebase/runBlockingTest(kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, kotlin/Unit>) // dev.gitlive.firebase/runBlockingTest|runBlockingTest(kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,kotlin.Unit>){}[0]
+
+// Targets: [apple]
+final fun dev.gitlive.firebase/runTest(kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, kotlin/Unit>) // dev.gitlive.firebase/runTest|runTest(kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,kotlin.Unit>){}[0]
+
+// Targets: [js, wasmJs]
+final fun dev.gitlive.firebase/runTest(kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, kotlin/Unit>): kotlinx.coroutines.test.internal/JsPromiseInterfaceForTesting // dev.gitlive.firebase/runTest|runTest(kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,kotlin.Unit>){}[0]

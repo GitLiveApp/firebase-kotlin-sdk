@@ -7,6 +7,7 @@ include(
     "firebase-config",
     "firebase-crashlytics",
     "firebase-database",
+    "firebase-dataconnect",
     "firebase-firestore",
     "firebase-functions",
     "firebase-installations",
@@ -24,6 +25,9 @@ pluginManagement {
         gradlePluginPortal()
         maven { url = uri("https://plugins.gradle.org/m2/") }
     }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 dependencyResolutionManagement {
