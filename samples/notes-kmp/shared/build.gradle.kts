@@ -43,7 +43,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            val firebase = "3.0.0-rc1"
+            val firebase = "3.0.0"
             api("dev.gitlive:firebase-analytics:$firebase")
             api("dev.gitlive:firebase-auth:$firebase")
             api("dev.gitlive:firebase-config:$firebase")
@@ -56,7 +56,7 @@ kotlin {
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }
         matching { it.name == "crashlyticsMain" }.configureEach {
-            dependencies { api("dev.gitlive:firebase-crashlytics:3.0.0-rc1") }
+            dependencies { api("dev.gitlive:firebase-crashlytics:3.0.0") }
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
