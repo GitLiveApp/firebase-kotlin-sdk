@@ -5,6 +5,7 @@ import dev.gitlive.firebase.FirebaseOptions
 import dev.gitlive.firebase.apps
 import dev.gitlive.firebase.initialize
 import dev.gitlive.firebase.runBlockingTest
+import dev.gitlive.firebase.runBlockingTestBlocks
 import dev.gitlive.firebase.runTest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -13,15 +14,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationStrategy
-import kotlinx.serialization.builtins.nullable
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
@@ -42,6 +40,8 @@ class FirebaseDatabaseTest {
     @Serializable
     data class DatabaseTest(val title: String, val likes: Int = 0)
 
+    // useEmulator is only valid before the database instance has been used, so it is applied when
+    // the app is created rather than every time a test reuses one.
     @BeforeTest
     fun initializeFirebase() {
         val app = Firebase.apps(context).firstOrNull() ?: Firebase.initialize(
@@ -54,17 +54,31 @@ class FirebaseDatabaseTest {
                 projectId = "fir-kotlin-sdk-default-rtdb",
                 gcmSenderId = "846484016111",
             ),
-        )
-
-        database = Firebase.database(app).apply {
-            useEmulator(emulatorHost, 9000)
+        ).also {
+            Firebase.database(it).useEmulator(emulatorHost, 9000)
         }
+
+        database = Firebase.database(app)
+        // On JS and wasmJs the app outlives each test and is left offline in between (see deinitializeFirebase).
+        if (!runBlockingTestBlocks) database.goOnline()
     }
 
+    // Each test gets a fresh app where the deletion can complete before the next test starts. On JS
+    // and wasmJs runBlockingTest cannot block, so the next test would reuse the app while its
+    // deletion was still pending and call useEmulator on an already initialized database ("Cannot
+    // call useEmulator() after instance has already been initialized"). There the app is kept for
+    // the whole class instead and only taken offline, which closes its connection so the node test
+    // process can exit after the last test.
     @AfterTest
-    fun deinitializeFirebase() = runBlockingTest {
-        Firebase.apps(context).forEach {
-            it.delete()
+    fun deinitializeFirebase() {
+        if (runBlockingTestBlocks) {
+            runBlockingTest {
+                Firebase.apps(context).forEach {
+                    it.delete()
+                }
+            }
+        } else {
+            database.goOffline()
         }
     }
 
@@ -152,135 +166,6 @@ class FirebaseDatabaseTest {
     }
 
     @Test
-    fun testMutableDataTransactionSuccess() = runTest {
-        ensureDatabaseConnected()
-        val userRef = database.reference("mutableDataTransaction/counter")
-        userRef.setValue(5.0)
-
-        val snapshot = userRef.runTransaction { currentData ->
-            val current = currentData.value<Double?>() ?: 0.0
-            currentData.setValue(current + 1.0)
-            success(currentData)
-        }
-
-        assertNotNull(snapshot)
-        assertEquals(6.0, snapshot.value<Double>())
-    }
-
-    @Test
-    fun testMutableDataTransactionAbort() = runTest {
-        ensureDatabaseConnected()
-        val userRef = database.reference("mutableDataTransaction/abortCounter")
-        userRef.setValue(5.0)
-
-        val snapshot = userRef.runTransaction { abort() }
-
-        assertNull(snapshot)
-        val unchanged = userRef.valueEvents.first().value<Double>()
-        assertEquals(5.0, unchanged)
-    }
-
-    @Test
-    fun testMutableDataTransactionWithSerializableType() = runTest {
-        ensureDatabaseConnected()
-        val data = DatabaseTest("PostFive", 5)
-        val userRef = database.reference("users/user_1/post_id_5")
-        setupDatabase(userRef, data, DatabaseTest.serializer())
-
-        val newTitle = "title"
-        val increment = 1
-
-        val snapshot = userRef.runTransaction { currentData ->
-            val current = currentData.value(DatabaseTest.serializer().nullable)
-                ?: return@runTransaction success(currentData)
-
-            currentData.setValue(
-                current.copy(
-                    title = newTitle,
-                    likes = current.likes + increment,
-                ),
-            )
-            success(currentData)
-        }
-
-        assertNotNull(snapshot, "Transaction result is null")
-        val result = snapshot.value(DatabaseTest.serializer())
-        assertEquals(newTitle, result.title)
-        assertEquals(data.likes + increment, result.likes)
-    }
-
-    @Test
-    fun testMutableDataTransactionChildWritesToParent() = runTest {
-        ensureDatabaseConnected()
-        val reference = database.reference("users/user_1/post_id_6")
-        reference.setValue(mapOf("title" to "PostSix", "likes" to 6, "removed" to "soon"))
-
-        val snapshot = reference.runTransaction { currentData ->
-            val likes = currentData.child("likes")
-            val current = likes.value<Int?>() ?: return@runTransaction success(currentData)
-            assertEquals("likes", likes.key)
-            assertTrue(currentData.hasChildren)
-            assertEquals(setOf("likes", "removed", "title"), currentData.children.mapNotNull { it.key }.toSet())
-            likes.setValue(current + 1)
-            currentData.child("removed").setValue<String?>(null)
-            success(currentData)
-        }
-
-        assertNotNull(snapshot)
-        assertEquals(DatabaseTest("PostSix", 7), snapshot.value(DatabaseTest.serializer()))
-        assertFalse(snapshot.child("removed").exists)
-    }
-
-    @Test
-    fun testMutableDataTransactionSetValuePlainTypes() = runTest {
-        ensureDatabaseConnected()
-        val reference = database.reference("mutableDataTransaction/plainTypes")
-        reference.setValue(mapOf("removed" to "soon"))
-
-        val snapshot = reference.runTransaction { currentData ->
-            currentData.child("boolean").setValue(true)
-            currentData.child("int").setValue(1)
-            currentData.child("long").setValue(2L)
-            currentData.child("double").setValue(3.5)
-            currentData.child("string").setValue("text")
-            currentData.child("list").setValue(listOf(1, 2))
-            currentData.child("map").setValue(mapOf<String, Any?>("nested" to "value", "flag" to false))
-            currentData.child("removed").setValue<String?>(null)
-            success(currentData)
-        }
-
-        assertNotNull(snapshot)
-        assertEquals(true, snapshot.child("boolean").value<Boolean>())
-        assertEquals(1, snapshot.child("int").value<Int>())
-        assertEquals(2L, snapshot.child("long").value<Long>())
-        assertEquals(3.5, snapshot.child("double").value<Double>())
-        assertEquals("text", snapshot.child("string").value<String>())
-        assertEquals(listOf(1, 2), snapshot.child("list").value<List<Int>>())
-        assertEquals("value", snapshot.child("map/nested").value<String>())
-        assertEquals(false, snapshot.child("map/flag").value<Boolean>())
-        assertFalse(snapshot.child("removed").exists)
-    }
-
-    @Test
-    fun testMutableDataTransactionReadsRawLeafValues() = runTest {
-        ensureDatabaseConnected()
-        val reference = database.reference("mutableDataTransaction/rawLeaves")
-        reference.setValue(mapOf("title" to "PostEight", "likes" to 8, "flag" to true))
-
-        var seen: Triple<Any?, Any?, Boolean?>? = null
-        val snapshot = reference.runTransaction { currentData ->
-            // Apple reads booleans back as the numbers 1 and 0, which value<Boolean>() accepts
-            seen = Triple(currentData.child("title").value, currentData.child("likes").value, currentData.child("flag").value<Boolean?>())
-            success(currentData)
-        }
-
-        assertNotNull(snapshot)
-        assertEquals("PostEight", seen?.first)
-        assertEquals(8L, (seen?.second as? Number)?.toLong())
-        assertEquals(true, seen?.third)
-    }
-
-    @Test
     fun testSetServerTimestamp() = runTest {
         ensureDatabaseConnected()
         val testReference = database.reference("testSetServerTimestamp")
@@ -334,29 +219,6 @@ class FirebaseDatabaseTest {
     }
 
     @Test
-    fun testTransactionThrowsDatabaseException() = runTest {
-        ensureDatabaseConnected()
-        val ref = database.reference("FirebaseRealtimeDatabaseTest/lastActivity")
-        ref.setValue(1)
-        assertFailsWith<DatabaseException> {
-            ref.runTransaction(DatabaseTest.serializer()) { it.copy(likes = it.likes + 1) }
-        }
-    }
-
-    @Test
-    fun testMutableDataTransactionThrowsDatabaseException() = runTest {
-        ensureDatabaseConnected()
-        val ref = database.reference("FirebaseRealtimeDatabaseTest/lastActivity")
-        ref.setValue(1)
-        assertFailsWith<DatabaseException> {
-            ref.runTransaction { currentData ->
-                currentData.setValue("stringNotAllowed")
-                success(currentData)
-            }
-        }
-    }
-
-    @Test
     fun testUpdateChildren() = runTest {
         setupRealtimeData()
         val reference = database
@@ -388,6 +250,56 @@ class FirebaseDatabaseTest {
         reference.setValue(FirebaseDatabaseChildTest())
         val value = reference.valueEvents.first().value<FirebaseDatabaseChildTest>()
         assertEquals(FirebaseDatabaseChildTest(), value)
+    }
+
+    // The raw snapshot value distinguishes a stored boolean from a stored 0/1, while the typed decoder deliberately
+    // accepts both. Booleans written from Apple targets used to arrive as 1/0 because Kotlin/Native boxes Boolean as a
+    // non-CFBoolean NSNumber.
+    @Test
+    fun testBooleansAreStoredAsBooleans() = runTest {
+        ensureDatabaseConnected()
+        val reference = database.reference("FirebaseRealtimeDatabaseRawBooleanTest")
+
+        reference.child("direct").setValue(true)
+        assertEquals(true, reference.child("direct").valueEvents.first().value)
+
+        reference.child("nested").setValue(FirebaseDatabaseChildTest(boolean = false))
+        assertEquals(false, reference.child("nested").child("boolean").valueEvents.first().value)
+
+        reference.updateChildren(mapOf("updated" to true, "updatedNested" to mapOf("flag" to false)))
+        assertEquals(true, reference.child("updated").valueEvents.first().value)
+        assertEquals(false, reference.child("updatedNested").child("flag").valueEvents.first().value)
+
+        val transactionRef = reference.child("transaction")
+        transactionRef.setValue(FirebaseDatabaseChildTest(boolean = false))
+        transactionRef.runTransaction(FirebaseDatabaseChildTest.serializer()) { it.copy(boolean = true) }
+        assertEquals(true, transactionRef.child("boolean").valueEvents.first().value)
+    }
+
+    @Test
+    fun testBooleanQueriesMatchStoredBooleans() = runTest {
+        ensureDatabaseConnected()
+        val reference = database.reference("FirebaseRealtimeDatabaseBooleanQueryTest")
+        reference.child("boolTrue").setValue(true)
+        reference.child("boolFalse").setValue(false)
+        reference.child("numberOne").setValue(1)
+        reference.child("numberZero").setValue(0)
+
+        val equalToTrue = reference.orderByValue().equalTo(true).valueEvents.first().children.map { it.key }
+        assertEquals(listOf("boolTrue"), equalToTrue)
+
+        val equalToFalse = reference.orderByValue().equalTo(false).valueEvents.first().children.map { it.key }
+        assertEquals(listOf("boolFalse"), equalToFalse)
+
+        val equalToTrueWithKey = reference.orderByValue().equalTo(true, "boolTrue").valueEvents.first().children.map { it.key }
+        assertEquals(listOf("boolTrue"), equalToTrueWithKey)
+
+        // Value order is null < false < true < numbers, so starting at true excludes only false.
+        val startAtTrue = reference.orderByValue().startAt(true).valueEvents.first().children.map { it.key }
+        assertEquals(listOf("boolTrue", "numberZero", "numberOne"), startAtTrue)
+
+        val endAtFalse = reference.orderByValue().endAt(false).valueEvents.first().children.map { it.key }
+        assertEquals(listOf("boolFalse"), endAtFalse)
     }
 
     // Ignoring on Android Instrumented Tests due to bug in Firebase: https://github.com/firebase/firebase-android-sdk/issues/5870

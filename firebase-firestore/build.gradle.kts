@@ -1,8 +1,11 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
+import compat.registerAndroidSourceCompat
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 import utils.TargetPlatform
+import utils.applyFirebaseHierarchy
+import utils.stripHeaderStubs
 import utils.supportsApple
 import utils.toTargetPlatforms
 
@@ -14,7 +17,6 @@ val supportedPlatforms = (project.property("firebase-firestore.supportedTargets"
 
 plugins {
     id("com.android.library")
-    kotlin("native.cocoapods")
     kotlin("multiplatform")
     kotlin("plugin.serialization")
     id("testOptionsConvention")
@@ -40,6 +42,7 @@ if (supportedPlatforms.contains(TargetPlatform.Android)) {
             targetCompatibility = JavaVersion.VERSION_17
         }
 
+        sourceSets.getByName("main").java.srcDir("src/androidMain/java")
         testOptions.configureTestOptions(project)
         packaging {
             resources.pickFirsts.add("META-INF/kotlinx-serialization-core.kotlin_module")
@@ -55,6 +58,7 @@ if (supportedPlatforms.contains(TargetPlatform.Android)) {
 
 kotlin {
     explicitApi()
+    applyFirebaseHierarchy()
 
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     compilerOptions {
@@ -94,38 +98,36 @@ kotlin {
     }
     if (supportedPlatforms.contains(TargetPlatform.Tvos)) {
         tvosArm64()
-        tvosX64()
         tvosSimulatorArm64()
     }
     if (supportedPlatforms.contains(TargetPlatform.Macos)) {
         macosArm64()
-        macosX64()
     }
     if (supportedPlatforms.supportsApple()) {
-        cocoapods {
-            if (supportedPlatforms.contains(TargetPlatform.Ios)) {
-                ios.deploymentTarget = libs.versions.ios.deploymentTarget.get()
-            }
-            if (supportedPlatforms.contains(TargetPlatform.Tvos)) {
-                tvos.deploymentTarget = libs.versions.tvos.deploymentTarget.get()
-            }
-            if (supportedPlatforms.contains(TargetPlatform.Macos)) {
-                osx.deploymentTarget = libs.versions.macos.deploymentTarget.get()
-            }
-            framework {
-                baseName = "FirebaseFirestore"
-            }
-            noPodspec()
-            // As of Firebase 10.17 Firestore has moved all ObjC headers to FirebaseFirestoreInternal and the kotlin cocoapods plugin does not handle this well
-            // Adding it manually seems to resolve the issue
-            pod("FirebaseFirestoreInternal") {
-                version = libs.versions.firebase.core.firestore.cocoapods.get()
-                extraOpts += listOf("-compiler-option", "-fmodules")
-            }
-            pod("FirebaseFirestore") {
-                version = libs.versions.firebase.core.firestore.cocoapods.get()
-                extraOpts += listOf("-compiler-option", "-fmodules")
-                useInteropBindingFrom("FirebaseFirestoreInternal")
+        swiftPMDependencies {
+            discoverClangModulesImplicitly = false
+            iosMinimumDeploymentTarget.set(libs.versions.ios.deploymentTarget.get())
+            tvosMinimumDeploymentTarget.set(libs.versions.tvos.deploymentTarget.get())
+            macosMinimumDeploymentTarget.set(libs.versions.macos.deploymentTarget.get())
+            swiftPackage(
+                url = url("https://github.com/firebase/firebase-ios-sdk.git"),
+                version = from(libs.versions.firebase.ios.sdk.get()),
+                products = listOf(product("FirebaseFirestore")),
+                importedClangModules = listOf("FirebaseFirestoreInternal"),
+            )
+        }
+    }
+
+    if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+        wasmJs {
+            nodejs()
+            browser {
+                testTask {
+                    useKarma {
+                        useChromeHeadless()
+                    }
+                }
             }
         }
     }
@@ -164,6 +166,9 @@ kotlin {
                 this.apiVersion = libs.versions.settings.api.get()
                 this.languageVersion = libs.versions.settings.language.get()
                 progressiveMode = true
+                if (name.lowercase().contains("wasm")) {
+                    optIn("kotlin.js.ExperimentalWasmJsInterop")
+                }
                 optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
                 optIn("kotlinx.serialization.InternalSerializationApi")
                 optIn("kotlinx.serialization.ExperimentalSerializationApi")
@@ -182,6 +187,8 @@ kotlin {
             dependencies {
                 api(project(":firebase-app"))
                 api(project(":firebase-common"))
+                // The multiplatform form of loadBundle(InputStream) takes a kotlinx-io RawSource.
+                api(libs.kotlinx.io.core)
                 implementation(project(":firebase-common-internal"))
             }
         }
@@ -200,14 +207,51 @@ kotlin {
             }
         }
 
+        if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
+            getByName("wasmJsMain") {
+                dependencies {
+                    implementation(libs.kotlinx.browser)
+                }
+            }
+        }
+
         if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
             getByName("jvmMain") {
                 kotlin.srcDir("src/androidMain/kotlin")
             }
+            project.extensions.getByType<SourceSetContainer>().getByName("jvmMain").java.srcDir("src/androidMain/java")
         }
-
     }
 }
+
+tasks.withType<JavaCompile>().configureEach {
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
+}
+
+stripHeaderStubs(
+    packageDirs = listOf("com/google/firebase", "com/google/firestore"),
+    androidReferenceJars = files({
+        configurations.findByName("releaseCompileClasspath")?.incoming?.artifactView {
+            attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
+        }?.files ?: files()
+    }),
+    jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
+    // Shipped: the static members this module's own code reaches through FirestoreStatics.java, and the format and its
+    // bindings the mapping entry points in com.google.firebase.serialization (kept below) inline against.
+    keepClasses = listOf(
+        "com/google/firebase/firestore/FirestoreInternalsKt.class",
+        "com/google/firebase/firestore/FirestoreStatics.class",
+        "com/google/firebase/firestore/FormatKt.class",
+        "com/google/firebase/firestore/FirestoreBindings.class",
+        // loadBundle(RawSource), the kotlinx-io counterpart of loadBundle(InputStream), and its Android/JVM actual.
+        "com/google/firebase/firestore/BundlesKt.class",
+        "com/google/firebase/firestore/Bundles_androidKt.class",
+    ),
+    keepPackageDirs = listOf("com/google/firebase/serialization"),
+)
+
+registerAndroidSourceCompat("firebase-firestore/api.txt")
 
 mavenPublishing {
     publishToMavenCentral(automaticRelease = true)

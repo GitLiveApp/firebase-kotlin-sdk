@@ -13,7 +13,6 @@ plugins {
     id("com.android.application") apply false // provided by buildSrc
     alias(libs.plugins.kotlinx.serialization) apply false
     id("org.jetbrains.kotlin.multiplatform") apply false // provided by buildSrc
-    id("org.jetbrains.kotlin.native.cocoapods") apply false // provided by buildSrc
     alias(libs.plugins.test.logger.plugin) apply false
     alias(libs.plugins.ben.manes.versions) apply false
     alias(libs.plugins.kotlinter) apply false
@@ -27,6 +26,25 @@ plugins {
 buildscript {
     dependencies {
         classpath(libs.dokka.base)
+    }
+}
+
+apiValidation {
+    @OptIn(kotlinx.validation.ExperimentalBCVApi::class)
+    klib {
+        enabled = true
+    }
+}
+
+// The klib dump covers the Apple targets, which only a macOS host builds (every module's Apple klib imports Firebase through a
+// SwiftPM cinterop). Elsewhere binary-compatibility-validator would infer them from the committed dump, which comes out wrong
+// (a JS-only declaration is promoted to common) and is impossible for an Apple-only module such as firebase-crashlytics, so on
+// other hosts the klib dump tasks are disabled: apiDump leaves the committed klib dumps as they are and the Lint and API Checks
+// workflow, which runs on macOS, maintains them. klibApiCheck still runs here over the targets this host builds (see
+// kotlin.native.enableKlibsCrossCompilation in gradle.properties).
+if (!System.getProperty("os.name").startsWith("Mac")) {
+    gradle.taskGraph.whenReady {
+        allTasks.filter { it.name == "klibApiDump" || it.name == "klibApiMergeInferred" || it.name.endsWith("ApiInfer") }.forEach { it.enabled = false }
     }
 }
 
@@ -132,14 +150,18 @@ subprojects {
             "androidMainApi"(platform(libs.firebase.bom))
             "commonTestImplementation"(kotlin("test-common"))
             "commonTestImplementation"(kotlin("test-annotations-common"))
+            // Modules without a JVM target (firebase-dataconnect: firebase-java-sdk has no Data Connect) have no jvm configurations.
+            val hasJvm = configurations.findByName("jvmMainApi") != null
             if (this@afterEvaluate.name != "firebase-crashlytics") {
-                "jvmMainApi"(libs.gitlive.firebase.java.sdk)
-                "jvmMainApi"(libs.kotlinx.coroutines.play.services) {
-                    exclude("com.google.android.gms")
+                if (hasJvm) {
+                    "jvmMainApi"(libs.gitlive.firebase.java.sdk)
+                    "jvmMainApi"(libs.kotlinx.coroutines.play.services) {
+                        exclude("com.google.android.gms")
+                    }
+                    "jvmTestImplementation"(kotlin("test-junit"))
+                    "jvmTestImplementation"(libs.junit)
                 }
                 "jsTestImplementation"(kotlin("test-js"))
-                "jvmTestImplementation"(kotlin("test-junit"))
-                "jvmTestImplementation"(libs.junit)
             }
             "androidInstrumentedTestImplementation"(kotlin("test-junit"))
             "androidUnitTestImplementation"(kotlin("test-junit"))
@@ -181,6 +203,7 @@ tasks.register("devRunAllTests") {
         val gradleTasks = mutableListOf<List<String>>()
         gradleTasks.addAll(EmulatorJobsMatrix().getJvmTestTaskList(rootProject = rootProject))
         gradleTasks.addAll(EmulatorJobsMatrix().getJsTestTaskList(rootProject = rootProject))
+        gradleTasks.addAll(EmulatorJobsMatrix().getWasmJsTestTaskList(rootProject = rootProject))
         gradleTasks.addAll(EmulatorJobsMatrix().getIosTestTaskList(rootProject = rootProject))
         gradleTasks.add(listOf("ciSdkManagerLicenses"))
         gradleTasks.addAll(EmulatorJobsMatrix().getEmulatorTaskList(rootProject = rootProject))

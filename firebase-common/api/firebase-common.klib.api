@@ -1,0 +1,119 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.gitlive:firebase-common>
+open annotation class dev.gitlive.firebase/FirebaseClassDiscriminator : kotlin/Annotation { // dev.gitlive.firebase/FirebaseClassDiscriminator|null[0]
+    constructor <init>(kotlin/String) // dev.gitlive.firebase/FirebaseClassDiscriminator.<init>|<init>(kotlin.String){}[0]
+
+    final val discriminator // dev.gitlive.firebase/FirebaseClassDiscriminator.discriminator|{}discriminator[0]
+        final fun <get-discriminator>(): kotlin/String // dev.gitlive.firebase/FirebaseClassDiscriminator.discriminator.<get-discriminator>|<get-discriminator>(){}[0]
+}
+
+abstract interface dev.gitlive.firebase/DecodeSettings : dev.gitlive.firebase/EncodeDecodeSettings { // dev.gitlive.firebase/DecodeSettings|null[0]
+    abstract interface Builder { // dev.gitlive.firebase/DecodeSettings.Builder|null[0]
+        abstract var serializersModule // dev.gitlive.firebase/DecodeSettings.Builder.serializersModule|{}serializersModule[0]
+            abstract fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase/DecodeSettings.Builder.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+            abstract fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule) // dev.gitlive.firebase/DecodeSettings.Builder.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule){}[0]
+    }
+}
+
+abstract interface dev.gitlive.firebase/EncodeDecodeSettingsBuilder : dev.gitlive.firebase/DecodeSettings.Builder, dev.gitlive.firebase/EncodeSettings.Builder // dev.gitlive.firebase/EncodeDecodeSettingsBuilder|null[0]
+
+abstract interface dev.gitlive.firebase/EncodeSettings : dev.gitlive.firebase/EncodeDecodeSettings { // dev.gitlive.firebase/EncodeSettings|null[0]
+    abstract val encodeDefaults // dev.gitlive.firebase/EncodeSettings.encodeDefaults|{}encodeDefaults[0]
+        abstract fun <get-encodeDefaults>(): kotlin/Boolean // dev.gitlive.firebase/EncodeSettings.encodeDefaults.<get-encodeDefaults>|<get-encodeDefaults>(){}[0]
+
+    abstract interface Builder { // dev.gitlive.firebase/EncodeSettings.Builder|null[0]
+        abstract var encodeDefaults // dev.gitlive.firebase/EncodeSettings.Builder.encodeDefaults|{}encodeDefaults[0]
+            abstract fun <get-encodeDefaults>(): kotlin/Boolean // dev.gitlive.firebase/EncodeSettings.Builder.encodeDefaults.<get-encodeDefaults>|<get-encodeDefaults>(){}[0]
+            abstract fun <set-encodeDefaults>(kotlin/Boolean) // dev.gitlive.firebase/EncodeSettings.Builder.encodeDefaults.<set-encodeDefaults>|<set-encodeDefaults>(kotlin.Boolean){}[0]
+        abstract var serializersModule // dev.gitlive.firebase/EncodeSettings.Builder.serializersModule|{}serializersModule[0]
+            abstract fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase/EncodeSettings.Builder.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+            abstract fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule) // dev.gitlive.firebase/EncodeSettings.Builder.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule){}[0]
+    }
+}
+
+abstract interface dev.gitlive.firebase/FirebaseDecoder : kotlinx.serialization.encoding/Decoder // dev.gitlive.firebase/FirebaseDecoder|null[0]
+
+abstract interface dev.gitlive.firebase/FirebaseEncoder : kotlinx.serialization.encoding/Encoder // dev.gitlive.firebase/FirebaseEncoder|null[0]
+
+sealed interface dev.gitlive.firebase/EncodeDecodeSettings { // dev.gitlive.firebase/EncodeDecodeSettings|null[0]
+    abstract val serializersModule // dev.gitlive.firebase/EncodeDecodeSettings.serializersModule|{}serializersModule[0]
+        abstract fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase/EncodeDecodeSettings.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+}
+
+// Targets: [wasmJs]
+final fun (kotlin.js/JsAny?).dev.gitlive.firebase.externals/toKotlin(): kotlin/Any? // dev.gitlive.firebase.externals/toKotlin|toKotlin@kotlin.js.JsAny?(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin.js/JsArray<kotlin.js/JsAny?>).dev.gitlive.firebase.externals/toKotlinList(): kotlin.collections/List<kotlin/Any?> // dev.gitlive.firebase.externals/toKotlinList|toKotlinList@kotlin.js.JsArray<kotlin.js.JsAny?>(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin.js/JsException).dev.gitlive.firebase.externals/errorCode(): kotlin/String? // dev.gitlive.firebase.externals/errorCode|errorCode@kotlin.js.JsException(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin.js/JsException).dev.gitlive.firebase.externals/stringifyThrownValue(): kotlin/String // dev.gitlive.firebase.externals/stringifyThrownValue|stringifyThrownValue@kotlin.js.JsException(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin.js/JsString).dev.gitlive.firebase.externals/toKotlinString(): kotlin/String // dev.gitlive.firebase.externals/toKotlinString|toKotlinString@kotlin.js.JsString(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin/Any?).dev.gitlive.firebase.externals/asJsAny(): kotlin.js/JsAny // dev.gitlive.firebase.externals/asJsAny|asJsAny@kotlin.Any?(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin/Any?).dev.gitlive.firebase.externals/asJsArray(): kotlin.js/JsArray<kotlin.js/JsAny?> // dev.gitlive.firebase.externals/asJsArray|asJsArray@kotlin.Any?(){}[0]
+
+// Targets: [wasmJs]
+final fun (kotlin/Any?).dev.gitlive.firebase.externals/toJs(): kotlin.js/JsAny? // dev.gitlive.firebase.externals/toJs|toJs@kotlin.Any?(){}[0]
+
+// Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?> (kotlin.js/JsArray<#A>).dev.gitlive.firebase.externals/toList(): kotlin.collections/List<#A> // dev.gitlive.firebase.externals/toList|toList@kotlin.js.JsArray<0:0>(){0§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsArrayOf(kotlin.collections/List<kotlin/Any?>): kotlin.js/JsArray<kotlin.js/JsAny?> // dev.gitlive.firebase.externals/jsArrayOf|jsArrayOf(kotlin.collections.List<kotlin.Any?>){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsContainsValue(kotlin.js/JsAny, kotlin/String): kotlin/Boolean // dev.gitlive.firebase.externals/jsContainsValue|jsContainsValue(kotlin.js.JsAny;kotlin.String){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsGet(kotlin.js/JsAny, kotlin/String): kotlin.js/JsAny? // dev.gitlive.firebase.externals/jsGet|jsGet(kotlin.js.JsAny;kotlin.String){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsIsArray(kotlin.js/JsAny): kotlin/Boolean // dev.gitlive.firebase.externals/jsIsArray|jsIsArray(kotlin.js.JsAny){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsObject(): kotlin.js/JsAny // dev.gitlive.firebase.externals/jsObject|jsObject(){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsObjectEntries(kotlin.js/JsAny): kotlin.js/JsArray<kotlin.js/JsArray<kotlin.js/JsAny?>> // dev.gitlive.firebase.externals/jsObjectEntries|jsObjectEntries(kotlin.js.JsAny){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsObjectKeys(kotlin.js/JsAny): kotlin.js/JsArray<kotlin.js/JsString> // dev.gitlive.firebase.externals/jsObjectKeys|jsObjectKeys(kotlin.js.JsAny){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsSet(kotlin.js/JsAny, kotlin/String, kotlin.js/JsAny?) // dev.gitlive.firebase.externals/jsSet|jsSet(kotlin.js.JsAny;kotlin.String;kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsTypeOf(kotlin.js/JsAny): kotlin/String // dev.gitlive.firebase.externals/jsTypeOf|jsTypeOf(kotlin.js.JsAny){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/json(kotlin/Array<out kotlin/Pair<kotlin/String, kotlin/Any?>>...): kotlin.js/JsAny // dev.gitlive.firebase.externals/json|json(kotlin.Array<out|kotlin.Pair<kotlin.String,kotlin.Any?>>...){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsonParse(kotlin/String): kotlin.js/JsAny? // dev.gitlive.firebase.externals/jsonParse|jsonParse(kotlin.String){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/jsonStringify(kotlin.js/JsAny?): kotlin/String // dev.gitlive.firebase.externals/jsonStringify|jsonStringify(kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.externals/parseDateStringToMillis(kotlin/String): kotlin/Double // dev.gitlive.firebase.externals/parseDateStringToMillis|parseDateStringToMillis(kotlin.String){}[0]
+
+// Targets: [wasmJs]
+final suspend fun (kotlin.js/Promise<*>).dev.gitlive.firebase.externals/awaitUnit() // dev.gitlive.firebase.externals/awaitUnit|awaitUnit@kotlin.js.Promise<*>(){}[0]
+
+// Targets: [wasmJs]
+final suspend fun <#A: kotlin.js/JsAny?> (kotlin.js/Promise<#A>).dev.gitlive.firebase.externals/awaitValue(): #A // dev.gitlive.firebase.externals/awaitValue|awaitValue@kotlin.js.Promise<0:0>(){0§<kotlin.js.JsAny?>}[0]

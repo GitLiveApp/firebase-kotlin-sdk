@@ -8,7 +8,7 @@ package dev.gitlive.firebase.auth
 
 import dev.gitlive.firebase.testContext
 
-actual val emulatorHost: String = "10.0.2.2"
+actual val emulatorHost: String = "localhost"
 
 actual val context: Any = testContext
 

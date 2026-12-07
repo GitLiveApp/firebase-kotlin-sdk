@@ -2,7 +2,11 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTargetWithSimulatorTests
+import compat.registerAndroidSourceCompat
 import utils.TargetPlatform
+import utils.applyFirebaseHierarchy
+import utils.stripHeaderStubs
 import utils.supportsApple
 import utils.toTargetPlatforms
 
@@ -15,7 +19,6 @@ val supportedPlatforms = (project.property("firebase-messaging.supportedTargets"
 plugins {
     id("com.android.library")
     kotlin("multiplatform")
-    kotlin("native.cocoapods")
     id("testOptionsConvention")
     alias(libs.plugins.publish)
 }
@@ -52,6 +55,7 @@ if (supportedPlatforms.contains(TargetPlatform.Android)) {
 
 kotlin {
     explicitApi()
+    applyFirebaseHierarchy()
 
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     compilerOptions {
@@ -85,36 +89,41 @@ kotlin {
 
     if (supportedPlatforms.contains(TargetPlatform.Ios)) {
         iosArm64()
-        iosX64()
-        iosSimulatorArm64()
+        iosX64().enableKeychainForTests()
+        iosSimulatorArm64().enableKeychainForTests()
     }
     if (supportedPlatforms.contains(TargetPlatform.Tvos)) {
         tvosArm64()
-        tvosX64()
-        tvosSimulatorArm64()
+        tvosSimulatorArm64().enableKeychainForTests()
     }
     if (supportedPlatforms.contains(TargetPlatform.Macos)) {
-        macosArm64()
-        macosX64()
+        macosArm64().embedInfoPlistForTests()
     }
     if (supportedPlatforms.supportsApple()) {
-        cocoapods {
-            if (supportedPlatforms.contains(TargetPlatform.Ios)) {
-                ios.deploymentTarget = libs.versions.ios.deploymentTarget.get()
-            }
-            if (supportedPlatforms.contains(TargetPlatform.Tvos)) {
-                tvos.deploymentTarget = libs.versions.tvos.deploymentTarget.get()
-            }
-            if (supportedPlatforms.contains(TargetPlatform.Macos)) {
-                osx.deploymentTarget = libs.versions.macos.deploymentTarget.get()
-            }
-            framework {
-                baseName = "FirebaseMessaging"
-            }
-            noPodspec()
-            pod("FirebaseMessaging") {
-                version = libs.versions.firebase.cocoapods.get()
-                extraOpts += listOf("-compiler-option", "-fmodules")
+        swiftPMDependencies {
+            discoverClangModulesImplicitly = false
+            iosMinimumDeploymentTarget.set(libs.versions.ios.deploymentTarget.get())
+            tvosMinimumDeploymentTarget.set(libs.versions.tvos.deploymentTarget.get())
+            macosMinimumDeploymentTarget.set(libs.versions.macos.deploymentTarget.get())
+            swiftPackage(
+                url = url("https://github.com/firebase/firebase-ios-sdk.git"),
+                version = from(libs.versions.firebase.ios.sdk.get()),
+                products = listOf(product("FirebaseMessaging")),
+                importedClangModules = listOf("FirebaseMessaging"),
+            )
+        }
+    }
+
+    if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+        wasmJs {
+            nodejs()
+            browser {
+                testTask {
+                    useKarma {
+                        useChromeHeadless()
+                    }
+                }
             }
         }
     }
@@ -145,6 +154,9 @@ kotlin {
                 this.apiVersion = libs.versions.settings.api.get()
                 this.languageVersion = libs.versions.settings.language.get()
                 progressiveMode = true
+                if (name.lowercase().contains("wasm")) {
+                    optIn("kotlin.js.ExperimentalWasmJsInterop")
+                }
                 optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
                 if (name.lowercase().contains("ios")
                     || name.lowercase().contains("apple")
@@ -177,6 +189,62 @@ kotlin {
                 }
             }
         }
+
+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets, as firebase-java-sdk
+        // ports the Android messaging API (whose operations are unsupported on the JVM).
+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
+            getByName("jvmMain") {
+                kotlin.srcDir("src/androidMain/kotlin")
+            }
+        }
+    }
+}
+
+stripHeaderStubs(
+    packageDirs = listOf("com/google/firebase"),
+    androidReferenceJars = files({
+        configurations.findByName("releaseCompileClasspath")?.incoming?.artifactView {
+            attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
+        }?.files ?: files()
+    }),
+    jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
+)
+
+registerAndroidSourceCompat("firebase-messaging/api.txt")
+
+// getMessaging() needs a browser (a secure context with service worker and push support), so the suite over a real
+// instance runs in the browser only; the wasmJs target's Node run keeps the suites over a bare object.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>().matching { it.name == "wasmJsNodeTest" }.configureEach {
+    filter.excludeTestsMatching("dev.gitlive.firebase.messaging.WasmJsFirebaseMessagingTest")
+}
+
+// FirebaseMessaging stores its tokens in the keychain, which the simulator only grants to a binary with a keychain
+// access group, so the tests that configure a Firebase app link with the entitlements (as the auth tests do). It also
+// keys the keychain items by the main bundle's identifier, which a bare test executable lacks (FIRMessaging crashes
+// inserting nil into its keychain query), so an Info.plist with a bundle identifier is embedded as well; it also turns the
+// notification-delegate swizzling off, which needs an app bundle (UNUserNotificationCenter has no bundle proxy for a bare executable).
+fun KotlinNativeTargetWithSimulatorTests.enableKeychainForTests() {
+    embedInfoPlistForTests()
+    testRuns.configureEach {
+        executionSource.binary.linkerOpts(
+            "-sectcreate",
+            "__TEXT",
+            "__entitlements",
+            file("$projectDir/src/commonTest/resources/entitlements.plist").absolutePath,
+        )
+    }
+}
+
+// The macOS test executable needs the bundle identifier too (FIRMessaging keys its token cache by it), but no keychain
+// access group: a macOS process can use the keychain without one.
+fun org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTargetWithTests<*>.embedInfoPlistForTests() {
+    testRuns.configureEach {
+        executionSource.binary.linkerOpts(
+            "-sectcreate",
+            "__TEXT",
+            "__info_plist",
+            file("$projectDir/src/commonTest/resources/Info.plist").absolutePath,
+        )
     }
 }
 

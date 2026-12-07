@@ -2,7 +2,7 @@ name: Lint and API Checks
 
 on:
   pull_request:
-    branches: [ master ]
+    branches: [ master, v3.0.0 ]
 
 concurrency:
   group: ci-lint-api-check-${{ github.head_ref }}
@@ -27,6 +27,11 @@ jobs:
 
       - name: Format Kotlin
         run: ./gradlew formatKotlin
+
+      # The metadata compilations of the shared source sets (common, nonJvm, apple, ...) only run when publishing (and for
+      # the docs), so check them all here, on macOS like the publish, rather than at release time.
+      - name: Compile the shared source sets' metadata
+        run: ./gradlew allMetadataJar
 
       - name: Update API files for changed modules
         env:
@@ -57,8 +62,14 @@ jobs:
 
           api_dump_tasks=""
           for module in $changed_modules; do
-            if [ -d "$module/api/android" ] || find "$module/api" -maxdepth 1 -name '*.api' -print -quit | grep -q .; then
+            if [ -d "$module/api/android" ] || find "$module/api" -maxdepth 1 -name '*.api' ! -name '*.klib.api' -print -quit | grep -q .; then
               api_dump_tasks="$api_dump_tasks :${module}:androidApiDump"
+            fi
+            # The klib dump merges every non-JVM target; this job runs on macOS so the Apple targets are dumped rather than
+            # inferred from the committed file. Every module with BCV dumps gets one, so a new module's first dump is
+            # committed from here (klibApiDump is disabled off macOS, see the root build script).
+            if [ -d "$module/api/android" ] || [ -d "$module/api/jvm" ] || find "$module/api" -maxdepth 1 -name '*.api' -print -quit | grep -q .; then
+              api_dump_tasks="$api_dump_tasks :${module}:klibApiDump"
             fi
             if [ -d "$module/api/jvm" ]; then
               api_dump_tasks="$api_dump_tasks :${module}:jvmApiDump"

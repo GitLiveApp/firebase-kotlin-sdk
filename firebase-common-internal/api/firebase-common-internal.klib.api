@@ -1,0 +1,204 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, tvosArm64, tvosSimulatorArm64, wasmJs]
+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64, tvosArm64, tvosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.gitlive:firebase-common-internal>
+sealed interface dev.gitlive.firebase.internal/EncodedObject // dev.gitlive.firebase.internal/EncodedObject|null[0]
+
+final class <#A: kotlin/Any?> dev.gitlive.firebase.internal/SpecialValueSerializer : kotlinx.serialization/KSerializer<#A> { // dev.gitlive.firebase.internal/SpecialValueSerializer|null[0]
+    constructor <init>(kotlin/String, kotlin/Function1<#A, kotlin/Any?>, kotlin/Function1<kotlin/Any?, #A>) // dev.gitlive.firebase.internal/SpecialValueSerializer.<init>|<init>(kotlin.String;kotlin.Function1<1:0,kotlin.Any?>;kotlin.Function1<kotlin.Any?,1:0>){}[0]
+
+    final val descriptor // dev.gitlive.firebase.internal/SpecialValueSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.gitlive.firebase.internal/SpecialValueSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): #A // dev.gitlive.firebase.internal/SpecialValueSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, #A) // dev.gitlive.firebase.internal/SpecialValueSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;1:0){}[0]
+}
+
+final class dev.gitlive.firebase.internal/DecodeSettingsImpl : dev.gitlive.firebase/DecodeSettings { // dev.gitlive.firebase.internal/DecodeSettingsImpl|null[0]
+    final val serializersModule // dev.gitlive.firebase.internal/DecodeSettingsImpl.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/DecodeSettingsImpl.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final class Builder : dev.gitlive.firebase/DecodeSettings.Builder { // dev.gitlive.firebase.internal/DecodeSettingsImpl.Builder|null[0]
+        constructor <init>() // dev.gitlive.firebase.internal/DecodeSettingsImpl.Builder.<init>|<init>(){}[0]
+
+        final var serializersModule // dev.gitlive.firebase.internal/DecodeSettingsImpl.Builder.serializersModule|{}serializersModule[0]
+            final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/DecodeSettingsImpl.Builder.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+            final fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule) // dev.gitlive.firebase.internal/DecodeSettingsImpl.Builder.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule){}[0]
+    }
+}
+
+final class dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl : dev.gitlive.firebase/EncodeDecodeSettingsBuilder { // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl|null[0]
+    constructor <init>() // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.<init>|<init>(){}[0]
+
+    final var encodeDefaults // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.encodeDefaults|{}encodeDefaults[0]
+        final fun <get-encodeDefaults>(): kotlin/Boolean // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.encodeDefaults.<get-encodeDefaults>|<get-encodeDefaults>(){}[0]
+        final fun <set-encodeDefaults>(kotlin/Boolean) // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.encodeDefaults.<set-encodeDefaults>|<set-encodeDefaults>(kotlin.Boolean){}[0]
+    final var serializersModule // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+        final fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule) // dev.gitlive.firebase.internal/EncodeDecodeSettingsBuilderImpl.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule){}[0]
+}
+
+final class dev.gitlive.firebase.internal/EncodeSettingsImpl : dev.gitlive.firebase/EncodeSettings { // dev.gitlive.firebase.internal/EncodeSettingsImpl|null[0]
+    final val encodeDefaults // dev.gitlive.firebase.internal/EncodeSettingsImpl.encodeDefaults|{}encodeDefaults[0]
+        final fun <get-encodeDefaults>(): kotlin/Boolean // dev.gitlive.firebase.internal/EncodeSettingsImpl.encodeDefaults.<get-encodeDefaults>|<get-encodeDefaults>(){}[0]
+    final val serializersModule // dev.gitlive.firebase.internal/EncodeSettingsImpl.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/EncodeSettingsImpl.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final fun component1(): kotlin/Boolean // dev.gitlive.firebase.internal/EncodeSettingsImpl.component1|component1(){}[0]
+    final fun component2(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/EncodeSettingsImpl.component2|component2(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase.internal/EncodeSettingsImpl.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.gitlive.firebase.internal/EncodeSettingsImpl.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.gitlive.firebase.internal/EncodeSettingsImpl.toString|toString(){}[0]
+
+    final class Builder : dev.gitlive.firebase/EncodeSettings.Builder { // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder|null[0]
+        constructor <init>() // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.<init>|<init>(){}[0]
+
+        final var encodeDefaults // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.encodeDefaults|{}encodeDefaults[0]
+            final fun <get-encodeDefaults>(): kotlin/Boolean // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.encodeDefaults.<get-encodeDefaults>|<get-encodeDefaults>(){}[0]
+            final fun <set-encodeDefaults>(kotlin/Boolean) // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.encodeDefaults.<set-encodeDefaults>|<set-encodeDefaults>(kotlin.Boolean){}[0]
+        final var serializersModule // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.serializersModule|{}serializersModule[0]
+            final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+            final fun <set-serializersModule>(kotlinx.serialization.modules/SerializersModule) // dev.gitlive.firebase.internal/EncodeSettingsImpl.Builder.serializersModule.<set-serializersModule>|<set-serializersModule>(kotlinx.serialization.modules.SerializersModule){}[0]
+    }
+}
+
+final class dev.gitlive.firebase.internal/FirebaseDecoderImpl : dev.gitlive.firebase/FirebaseDecoder { // dev.gitlive.firebase.internal/FirebaseDecoderImpl|null[0]
+    constructor <init>(kotlin/Any?) // dev.gitlive.firebase.internal/FirebaseDecoderImpl.<init>|<init>(kotlin.Any?){}[0]
+    constructor <init>(kotlin/Any?, dev.gitlive.firebase/DecodeSettings) // dev.gitlive.firebase.internal/FirebaseDecoderImpl.<init>|<init>(kotlin.Any?;dev.gitlive.firebase.DecodeSettings){}[0]
+
+    final val serializersModule // dev.gitlive.firebase.internal/FirebaseDecoderImpl.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/FirebaseDecoderImpl.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+    final val value // dev.gitlive.firebase.internal/FirebaseDecoderImpl.value|{}value[0]
+        final fun <get-value>(): kotlin/Any? // dev.gitlive.firebase.internal/FirebaseDecoderImpl.value.<get-value>|<get-value>(){}[0]
+
+    final fun <#A1: kotlin/Any?> decodeSerializableValue(kotlinx.serialization/DeserializationStrategy<#A1>): #A1 // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeSerializableValue|decodeSerializableValue(kotlinx.serialization.DeserializationStrategy<0:0>){0§<kotlin.Any?>}[0]
+    final fun beginStructure(kotlinx.serialization.descriptors/SerialDescriptor): kotlinx.serialization.encoding/CompositeDecoder // dev.gitlive.firebase.internal/FirebaseDecoderImpl.beginStructure|beginStructure(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+    final fun decodeBoolean(): kotlin/Boolean // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeBoolean|decodeBoolean(){}[0]
+    final fun decodeByte(): kotlin/Byte // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeByte|decodeByte(){}[0]
+    final fun decodeChar(): kotlin/Char // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeChar|decodeChar(){}[0]
+    final fun decodeDouble(): kotlin/Double // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeDouble|decodeDouble(){}[0]
+    final fun decodeEnum(kotlinx.serialization.descriptors/SerialDescriptor): kotlin/Int // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeEnum|decodeEnum(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+    final fun decodeFloat(): kotlin/Float // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeFloat|decodeFloat(){}[0]
+    final fun decodeInline(kotlinx.serialization.descriptors/SerialDescriptor): kotlinx.serialization.encoding/Decoder // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeInline|decodeInline(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+    final fun decodeInt(): kotlin/Int // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeInt|decodeInt(){}[0]
+    final fun decodeLong(): kotlin/Long // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeLong|decodeLong(){}[0]
+    final fun decodeNotNullMark(): kotlin/Boolean // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeNotNullMark|decodeNotNullMark(){}[0]
+    final fun decodeNull(): kotlin/Nothing? // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeNull|decodeNull(){}[0]
+    final fun decodeShort(): kotlin/Short // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeShort|decodeShort(){}[0]
+    final fun decodeString(): kotlin/String // dev.gitlive.firebase.internal/FirebaseDecoderImpl.decodeString|decodeString(){}[0]
+}
+
+final class dev.gitlive.firebase.internal/FirebaseEncoderImpl : dev.gitlive.firebase/FirebaseEncoder { // dev.gitlive.firebase.internal/FirebaseEncoderImpl|null[0]
+    constructor <init>(dev.gitlive.firebase/EncodeSettings) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.<init>|<init>(dev.gitlive.firebase.EncodeSettings){}[0]
+    constructor <init>(kotlin/Boolean) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val serializersModule // dev.gitlive.firebase.internal/FirebaseEncoderImpl.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // dev.gitlive.firebase.internal/FirebaseEncoderImpl.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final var value // dev.gitlive.firebase.internal/FirebaseEncoderImpl.value|{}value[0]
+        final fun <get-value>(): kotlin/Any? // dev.gitlive.firebase.internal/FirebaseEncoderImpl.value.<get-value>|<get-value>(){}[0]
+        final fun <set-value>(kotlin/Any?) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.value.<set-value>|<set-value>(kotlin.Any?){}[0]
+
+    final fun <#A1: kotlin/Any?> encodeSerializableValue(kotlinx.serialization/SerializationStrategy<#A1>, #A1) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeSerializableValue|encodeSerializableValue(kotlinx.serialization.SerializationStrategy<0:0>;0:0){0§<kotlin.Any?>}[0]
+    final fun beginStructure(kotlinx.serialization.descriptors/SerialDescriptor): kotlinx.serialization.encoding/CompositeEncoder // dev.gitlive.firebase.internal/FirebaseEncoderImpl.beginStructure|beginStructure(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+    final fun encodeBoolean(kotlin/Boolean) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeBoolean|encodeBoolean(kotlin.Boolean){}[0]
+    final fun encodeByte(kotlin/Byte) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeByte|encodeByte(kotlin.Byte){}[0]
+    final fun encodeChar(kotlin/Char) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeChar|encodeChar(kotlin.Char){}[0]
+    final fun encodeDouble(kotlin/Double) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeDouble|encodeDouble(kotlin.Double){}[0]
+    final fun encodeEnum(kotlinx.serialization.descriptors/SerialDescriptor, kotlin/Int) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeEnum|encodeEnum(kotlinx.serialization.descriptors.SerialDescriptor;kotlin.Int){}[0]
+    final fun encodeFloat(kotlin/Float) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeFloat|encodeFloat(kotlin.Float){}[0]
+    final fun encodeInline(kotlinx.serialization.descriptors/SerialDescriptor): kotlinx.serialization.encoding/Encoder // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeInline|encodeInline(kotlinx.serialization.descriptors.SerialDescriptor){}[0]
+    final fun encodeInt(kotlin/Int) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeInt|encodeInt(kotlin.Int){}[0]
+    final fun encodeLong(kotlin/Long) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeLong|encodeLong(kotlin.Long){}[0]
+    final fun encodeNotNullMark() // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeNotNullMark|encodeNotNullMark(){}[0]
+    final fun encodeNull() // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeNull|encodeNull(){}[0]
+    final fun encodeShort(kotlin/Short) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeShort|encodeShort(kotlin.Short){}[0]
+    final fun encodeString(kotlin/String) // dev.gitlive.firebase.internal/FirebaseEncoderImpl.encodeString|encodeString(kotlin.String){}[0]
+}
+
+final class dev.gitlive.firebase.internal/FirebaseListSerializer : kotlinx.serialization/KSerializer<kotlin.collections/Iterable<kotlin/Any?>> { // dev.gitlive.firebase.internal/FirebaseListSerializer|null[0]
+    constructor <init>() // dev.gitlive.firebase.internal/FirebaseListSerializer.<init>|<init>(){}[0]
+
+    final val descriptor // dev.gitlive.firebase.internal/FirebaseListSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.gitlive.firebase.internal/FirebaseListSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final var list // dev.gitlive.firebase.internal/FirebaseListSerializer.list|{}list[0]
+        final fun <get-list>(): kotlin.collections/List<kotlin/Any?> // dev.gitlive.firebase.internal/FirebaseListSerializer.list.<get-list>|<get-list>(){}[0]
+        final fun <set-list>(kotlin.collections/List<kotlin/Any?>) // dev.gitlive.firebase.internal/FirebaseListSerializer.list.<set-list>|<set-list>(kotlin.collections.List<kotlin.Any?>){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin.collections/List<kotlin/Any?> // dev.gitlive.firebase.internal/FirebaseListSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin.collections/Iterable<kotlin/Any?>) // dev.gitlive.firebase.internal/FirebaseListSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.collections.Iterable<kotlin.Any?>){}[0]
+}
+
+final class dev.gitlive.firebase.internal/FirebaseMapSerializer : kotlinx.serialization/KSerializer<kotlin.collections/Map<kotlin/String, kotlin/Any?>> { // dev.gitlive.firebase.internal/FirebaseMapSerializer|null[0]
+    constructor <init>() // dev.gitlive.firebase.internal/FirebaseMapSerializer.<init>|<init>(){}[0]
+
+    final val descriptor // dev.gitlive.firebase.internal/FirebaseMapSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.gitlive.firebase.internal/FirebaseMapSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final var keys // dev.gitlive.firebase.internal/FirebaseMapSerializer.keys|{}keys[0]
+        final fun <get-keys>(): kotlin.collections/List<kotlin/String> // dev.gitlive.firebase.internal/FirebaseMapSerializer.keys.<get-keys>|<get-keys>(){}[0]
+        final fun <set-keys>(kotlin.collections/List<kotlin/String>) // dev.gitlive.firebase.internal/FirebaseMapSerializer.keys.<set-keys>|<set-keys>(kotlin.collections.List<kotlin.String>){}[0]
+    final var map // dev.gitlive.firebase.internal/FirebaseMapSerializer.map|{}map[0]
+        final fun <get-map>(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // dev.gitlive.firebase.internal/FirebaseMapSerializer.map.<get-map>|<get-map>(){}[0]
+        final fun <set-map>(kotlin.collections/Map<kotlin/String, kotlin/Any?>) // dev.gitlive.firebase.internal/FirebaseMapSerializer.map.<set-map>|<set-map>(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin.collections/Map<kotlin/String, kotlin/Any?> // dev.gitlive.firebase.internal/FirebaseMapSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin.collections/Map<kotlin/String, kotlin/Any?>) // dev.gitlive.firebase.internal/FirebaseMapSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
+}
+
+final value class dev.gitlive.firebase.internal/EncodedObjectImpl : dev.gitlive.firebase.internal/EncodedObject { // dev.gitlive.firebase.internal/EncodedObjectImpl|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/Any?>) // dev.gitlive.firebase.internal/EncodedObjectImpl.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
+
+    final val raw // dev.gitlive.firebase.internal/EncodedObjectImpl.raw|{}raw[0]
+        final fun <get-raw>(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // dev.gitlive.firebase.internal/EncodedObjectImpl.raw.<get-raw>|<get-raw>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase.internal/EncodedObjectImpl.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.gitlive.firebase.internal/EncodedObjectImpl.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.gitlive.firebase.internal/EncodedObjectImpl.toString|toString(){}[0]
+}
+
+final fun (dev.gitlive.firebase/DecodeSettings.Builder).dev.gitlive.firebase.internal/buildDecodeSettings(): dev.gitlive.firebase/DecodeSettings // dev.gitlive.firebase.internal/buildDecodeSettings|buildDecodeSettings@dev.gitlive.firebase.DecodeSettings.Builder(){}[0]
+final fun (dev.gitlive.firebase/DecodeSettings.Builder).dev.gitlive.firebase.internal/copyFrom(dev.gitlive.firebase/DecodeSettings.Builder) // dev.gitlive.firebase.internal/copyFrom|copyFrom@dev.gitlive.firebase.DecodeSettings.Builder(dev.gitlive.firebase.DecodeSettings.Builder){}[0]
+final fun (dev.gitlive.firebase/EncodeSettings.Builder).dev.gitlive.firebase.internal/buildEncodeSettings(): dev.gitlive.firebase/EncodeSettings // dev.gitlive.firebase.internal/buildEncodeSettings|buildEncodeSettings@dev.gitlive.firebase.EncodeSettings.Builder(){}[0]
+final fun (dev.gitlive.firebase/EncodeSettings.Builder).dev.gitlive.firebase.internal/copyFrom(dev.gitlive.firebase/EncodeSettings.Builder) // dev.gitlive.firebase.internal/copyFrom|copyFrom@dev.gitlive.firebase.EncodeSettings.Builder(dev.gitlive.firebase.EncodeSettings.Builder){}[0]
+final fun (kotlin.collections/Map<*, *>).dev.gitlive.firebase.internal/asEncodedObject(): dev.gitlive.firebase.internal/EncodedObject // dev.gitlive.firebase.internal/asEncodedObject|asEncodedObject@kotlin.collections.Map<*,*>(){}[0]
+final fun (kotlin/Any).dev.gitlive.firebase.internal/asNativeMap(): kotlin.collections/Map<*, *>? // dev.gitlive.firebase.internal/asNativeMap|asNativeMap@kotlin.Any(){}[0]
+final fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlinx.serialization/DeserializationStrategy<#A>, kotlin/Any?): #A // dev.gitlive.firebase.internal/decode|decode(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Any?){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlinx.serialization/DeserializationStrategy<#A>, kotlin/Any?, dev.gitlive.firebase/DecodeSettings): #A // dev.gitlive.firebase.internal/decode|decode(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Any?;dev.gitlive.firebase.DecodeSettings){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/encode(kotlinx.serialization/SerializationStrategy<#A>, #A, dev.gitlive.firebase/EncodeSettings): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(kotlinx.serialization.SerializationStrategy<0:0>;0:0;dev.gitlive.firebase.EncodeSettings){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/encode(kotlinx.serialization/SerializationStrategy<#A>, #A, kotlin/Boolean): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Boolean){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any> dev.gitlive.firebase.internal/encodeAsObject(kotlinx.serialization/SerializationStrategy<#A>, #A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...): dev.gitlive.firebase.internal/EncodedObject // dev.gitlive.firebase.internal/encodeAsObject|encodeAsObject(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any>}[0]
+final inline fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlinx.serialization/DeserializationStrategy<#A>, kotlin/Any?, kotlin/Function1<dev.gitlive.firebase/DecodeSettings.Builder, kotlin/Unit>): #A // dev.gitlive.firebase.internal/decode|decode(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Any?;kotlin.Function1<dev.gitlive.firebase.DecodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/encode(kotlinx.serialization/SerializationStrategy<#A>, #A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit>): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> dev.gitlive.firebase.internal/reencodeTransformation(kotlinx.serialization/KSerializer<#A>, kotlin/Any?, kotlin/Function1<dev.gitlive.firebase/EncodeDecodeSettingsBuilder, kotlin/Unit> = ..., kotlin/Function1<#A, #A>): kotlin/Any? // dev.gitlive.firebase.internal/reencodeTransformation|reencodeTransformation(kotlinx.serialization.KSerializer<0:0>;kotlin.Any?;kotlin.Function1<dev.gitlive.firebase.EncodeDecodeSettingsBuilder,kotlin.Unit>;kotlin.Function1<0:0,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any> (#A).dev.gitlive.firebase.internal/firebaseSerializer(): kotlinx.serialization/SerializationStrategy<#A> // dev.gitlive.firebase.internal/firebaseSerializer|firebaseSerializer@0:0(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> dev.gitlive.firebase.internal/encodeAsObject(#A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...): dev.gitlive.firebase.internal/EncodedObject // dev.gitlive.firebase.internal/encodeAsObject|encodeAsObject(0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlin/Any?): #A // dev.gitlive.firebase.internal/decode|decode(kotlin.Any?){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlin/Any?, dev.gitlive.firebase/DecodeSettings): #A // dev.gitlive.firebase.internal/decode|decode(kotlin.Any?;dev.gitlive.firebase.DecodeSettings){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/decode(kotlin/Any?, kotlin/Function1<dev.gitlive.firebase/DecodeSettings.Builder, kotlin/Unit>): #A // dev.gitlive.firebase.internal/decode|decode(kotlin.Any?;kotlin.Function1<dev.gitlive.firebase.DecodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/encode(#A, dev.gitlive.firebase/EncodeSettings): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(0:0;dev.gitlive.firebase.EncodeSettings){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/encode(#A, kotlin/Boolean): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(0:0;kotlin.Boolean){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/encode(#A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...): kotlin/Any? // dev.gitlive.firebase.internal/encode|encode(0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> dev.gitlive.firebase.internal/reencodeTransformation(kotlin/Any?, kotlin/Function1<dev.gitlive.firebase/EncodeDecodeSettingsBuilder, kotlin/Unit> = ..., kotlin/Function1<#A, #A>): kotlin/Any? // dev.gitlive.firebase.internal/reencodeTransformation|reencodeTransformation(kotlin.Any?;kotlin.Function1<dev.gitlive.firebase.EncodeDecodeSettingsBuilder,kotlin.Unit>;kotlin.Function1<0:0,0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [apple]
+final val dev.gitlive.firebase.internal/ios // dev.gitlive.firebase.internal/ios|@dev.gitlive.firebase.internal.EncodedObject{}ios[0]
+    final fun (dev.gitlive.firebase.internal/EncodedObject).<get-ios>(): kotlin.collections/Map<kotlin/Any?, *> // dev.gitlive.firebase.internal/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.internal.EncodedObject(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.internal/js // dev.gitlive.firebase.internal/js|@dev.gitlive.firebase.internal.EncodedObject{}js[0]
+    // Targets: [js]
+    final fun (dev.gitlive.firebase.internal/EncodedObject).<get-js>(): kotlin.js/Json // dev.gitlive.firebase.internal/js.<get-js>|<get-js>@dev.gitlive.firebase.internal.EncodedObject(){}[0]
+
+    // Targets: [wasmJs]
+    final fun (dev.gitlive.firebase.internal/EncodedObject).<get-js>(): kotlin.js/JsAny // dev.gitlive.firebase.internal/js.<get-js>|<get-js>@dev.gitlive.firebase.internal.EncodedObject(){}[0]
+
+// Targets: [wasmJs]
+final val dev.gitlive.firebase.internal/map // dev.gitlive.firebase.internal/map|@dev.gitlive.firebase.internal.EncodedObject{}map[0]
+    final fun (dev.gitlive.firebase.internal/EncodedObject).<get-map>(): kotlin.collections/Map<kotlin/String, kotlin/Any?> // dev.gitlive.firebase.internal/map.<get-map>|<get-map>@dev.gitlive.firebase.internal.EncodedObject(){}[0]
