@@ -41,7 +41,7 @@ private fun probeKeychain() {
         // The Security framework's key constants, as their string values.
         val query = mutableMapOf<Any?, Any?>("class" to "genp", "acct" to "notes-probe", "svce" to "notes-probe", "v_Data" to data)
         if (dataProtection) query["nleg"] = true
-        val dictionary = platform.CoreFoundation.CFBridgingRetain(query) as platform.CoreFoundation.CFDictionaryRef
+        val dictionary = platform.Foundation.CFBridgingRetain(query) as platform.CoreFoundation.CFDictionaryRef
         platform.Security.SecItemDelete(dictionary)
         val status = platform.Security.SecItemAdd(dictionary, null)
         platform.CoreFoundation.CFRelease(dictionary)
