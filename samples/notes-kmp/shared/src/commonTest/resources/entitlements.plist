@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>application-identifier</key>
-	<string>{PERSONAL_ID}.bundle.id</string>
+	<string>{PERSONAL_ID}.dev.gitlive.notes.test</string>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>{PERSONAL_ID}.bundle.id</string>
+		<string>{PERSONAL_ID}.dev.gitlive.notes.test</string>
 	</array>
 </dict>
 </plist>
