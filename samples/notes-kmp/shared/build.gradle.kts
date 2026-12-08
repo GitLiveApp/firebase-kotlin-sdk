@@ -29,7 +29,7 @@ kotlin {
         @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
         instrumentedTestVariant.sourceSetTree.set(KotlinSourceSetTree.test)
     }
-    jvm()
+    jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } } // the same bytecode level as the Android target
     // The web targets are tested in a headless browser: the Firebase JS SDK needs IndexedDB, which Node does not have.
     js(IR) {
         browser { testTask { useKarma { useChromeHeadless() } } }

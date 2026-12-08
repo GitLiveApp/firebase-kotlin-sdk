@@ -40,7 +40,7 @@ class MainActivityTest {
         }
     }
 
-    /** Polls the activity's status or notes text until [predicate] holds, for up to two minutes. */
+    /** Polls the activity's status or notes text until [predicate] holds, failing the test if two minutes pass first. */
     private fun ActivityScenario<MainActivity>.awaitText(which: String, predicate: (String) -> Boolean): String {
         val deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(2)
         var last = ""
@@ -53,7 +53,7 @@ class MainActivityTest {
             if (predicate(last)) return last
             Thread.sleep(500)
         }
-        return last
+        throw AssertionError("the $which text did not change as expected within two minutes, last seen: $last")
     }
 
     private inline fun <reified V : View> MainActivity.view(noinline matches: (V) -> Boolean = { true }): V = views<V>().first(matches)

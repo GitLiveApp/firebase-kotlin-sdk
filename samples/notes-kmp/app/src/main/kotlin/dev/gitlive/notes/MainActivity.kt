@@ -92,6 +92,10 @@ class MainActivity : Activity() {
         val limit = settings.maxNoteLength.toInt().takeIf { it > 0 } ?: Int.MAX_VALUE // 0 until the settings have loaded
         val text = input.text.toString().trim().take(limit)
         if (text.isEmpty()) return
+        if (session.user == null) { // the note would land under an anonymous placeholder instead of the user's collection
+            status.text = "Still signing in, try again in a moment"
+            return
+        }
         input.text.clear()
         scope.launch {
             try {
