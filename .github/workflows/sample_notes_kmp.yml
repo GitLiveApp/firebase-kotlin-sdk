@@ -1,0 +1,113 @@
+# Runs the ported Firebase Notes sample (samples/notes-kmp) against the Firebase emulators on every platform the shared
+# module targets: the Android app and shared flow on a Gradle managed emulator, the shared flow on an iOS simulator, in
+# headless Chrome for JS and Wasm, and on the JVM. It runs on pull requests that touch the sample, and by hand.
+name: Sample Notes KMP
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'samples/notes-kmp/**'
+      - '.github/workflows/sample_notes_kmp.yml'
+      - '.github/actions/sample_emulators/**'
+
+concurrency:
+  group: sample-notes-kmp-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android emulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ./.github/actions/sample_emulators
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Run the shared flow and the app on the emulator
+        working-directory: samples/notes-kmp
+        run: >
+          ./gradlew :shared:gradleManagedDeviceDebugAndroidTest :app:gradleManagedDeviceDebugAndroidTest
+          --continue --no-parallel --max-workers=1
+          -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
+          -Pandroid.experimental.testOptions.managedDevices.emulator.showKernelLogging=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-reports
+          path: |
+            samples/notes-kmp/**/build/reports/androidTests/
+            samples/notes-kmp/**/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+
+  ios:
+    name: iOS simulator
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.4.1'
+      - name: Boot an iOS simulator
+        run: |
+          set -euo pipefail
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devices = json.load(sys.stdin)['devices']
+          for runtime, entries in devices.items():
+              if 'iOS' in runtime and entries:
+                  print(entries[0]['udid']); break
+          else:
+              sys.exit('No available iOS simulator')
+          ")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+      - uses: ./.github/actions/sample_emulators
+      - name: Run the shared flow on the simulator
+        working-directory: samples/notes-kmp
+        run: ./gradlew :shared:iosSimulatorArm64Test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-reports
+          path: samples/notes-kmp/shared/build/reports/tests/iosSimulatorArm64Test/
+          if-no-files-found: ignore
+
+  web:
+    name: Headless Chrome (JS and Wasm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/sample_emulators
+      - name: Run the shared flow in the browser
+        working-directory: samples/notes-kmp
+        run: ./gradlew :shared:jsBrowserTest :shared:wasmJsBrowserTest --continue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-reports
+          path: |
+            samples/notes-kmp/shared/build/reports/tests/jsBrowserTest/
+            samples/notes-kmp/shared/build/reports/tests/wasmJsBrowserTest/
+          if-no-files-found: ignore
+
+  jvm:
+    name: JVM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/sample_emulators
+      - name: Run the shared flow on the JVM
+        working-directory: samples/notes-kmp
+        run: ./gradlew :shared:jvmTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jvm-reports
+          path: samples/notes-kmp/shared/build/reports/tests/jvmTest/
+          if-no-files-found: ignore

@@ -1,0 +1,35 @@
+name: 'Sample emulators'
+description: 'Sets up the JDK, Node and Gradle, and starts the Firebase emulators the Notes sample talks to'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up JDK
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+    - name: Set up Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+    - name: Gradle cache
+      uses: gradle/actions/setup-gradle@v4
+    - name: Firebase emulator cache
+      uses: actions/cache@v5
+      with:
+        path: ~/.cache/firebase/emulators
+        key: firebase-emulators-${{ runner.os }}-${{ hashFiles('test/firebase.json') }}
+        restore-keys: |
+          firebase-emulators-${{ runner.os }}-
+    - name: Install Firebase tools
+      shell: bash
+      run: npm install -g firebase-tools wait-on
+    - name: Install the test functions
+      shell: bash
+      run: npm install --prefix test/functions
+    - name: Start the Firebase emulators
+      shell: bash
+      run: |
+        firebase emulators:start --config=./test/firebase.json --project fir-kotlin-sdk --only auth,firestore,storage,functions > emulators.log 2>&1 &
+        wait-on -t 180000 tcp:127.0.0.1:9099 tcp:127.0.0.1:8080 tcp:127.0.0.1:9199 tcp:127.0.0.1:5001

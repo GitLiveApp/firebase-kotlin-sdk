@@ -1,0 +1,5 @@
+<resources>
+    <!-- The Crashlytics SDK refuses to start without the build id the Crashlytics Gradle plugin writes into an app; a test
+         app has no such plugin, so give it one (as the Firebase Kotlin SDK's own Crashlytics tests do). -->
+    <string name="com.crashlytics.android.build_id">1</string>
+</resources>
