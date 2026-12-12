@@ -221,12 +221,20 @@ public actual open class DatabaseReference internal constructor(override val js:
         // The JS SDK aborts when the update returns `undefined`, which Kotlin/Wasm cannot produce: a marker object stands for it
         // and a JS function (see aborting) turns it into `undefined` without the result passing through Kotlin again.
         val abort = jsObject()
+        // As on Android, an exception from doTransaction aborts the transaction and is reported to onComplete. Letting it escape
+        // into the JS SDK would leave the transaction queued, so later transactions at this location would never run.
+        var thrown: Throwable? = null
         val transaction = try {
             jsRunTransaction(
                 js,
                 transactionUpdate = aborting({ current ->
                     // The result's MutableData is the node to commit, priority included (a child's data replaces the location's, as on Android).
-                    val result = handler.doTransaction(MutableData(current, key))
+                    val result = try {
+                        handler.doTransaction(MutableData(current, key))
+                    } catch (e: Throwable) {
+                        thrown = e
+                        Transaction.abort()
+                    }
                     if (result.isSuccess) result.resultData!!.jsNode else abort
                 }, abort),
                 options = json("applyLocally" to fireLocalEvents),
@@ -237,7 +245,12 @@ public actual open class DatabaseReference internal constructor(override val js:
         }
         transaction.then(
             onFulfilled = { result ->
-                handler.onComplete(null, result.committed, DataSnapshot(result.snapshot, jsDatabase))
+                val error = thrown
+                if (error != null) {
+                    handler.onComplete(DatabaseError.fromException(error), false, null)
+                } else {
+                    handler.onComplete(null, result.committed, DataSnapshot(result.snapshot, jsDatabase))
+                }
                 null
             },
             onRejected = { error ->

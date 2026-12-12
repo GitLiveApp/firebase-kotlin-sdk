@@ -212,12 +212,20 @@ public actual open class DatabaseReference internal constructor(override val js:
     }
 
     public actual fun runTransaction(handler: Transaction.Handler, fireLocalEvents: Boolean) {
+        // As on Android, an exception from doTransaction aborts the transaction and is reported to onComplete. Letting it escape
+        // into the JS SDK would leave the transaction queued, so later transactions at this location would never run.
+        var thrown: Throwable? = null
         val transaction = try {
             jsRunTransaction<Any?>(
                 js,
                 transactionUpdate = { current ->
                     // The result's MutableData is the node to commit, priority included (a child's data replaces the location's, as on Android).
-                    val result = handler.doTransaction(MutableData(current, key))
+                    val result = try {
+                        handler.doTransaction(MutableData(current, key))
+                    } catch (e: Throwable) {
+                        thrown = e
+                        Transaction.abort()
+                    }
                     if (result.isSuccess) result.resultData!!.jsNode else undefined
                 },
                 options = json("applyLocally" to fireLocalEvents),
@@ -227,7 +235,14 @@ public actual open class DatabaseReference internal constructor(override val js:
             return
         }
         transaction.then(
-            { result -> handler.onComplete(null, result.committed, DataSnapshot(result.snapshot, jsDatabase)) },
+            { result ->
+                val error = thrown
+                if (error != null) {
+                    handler.onComplete(DatabaseError.fromException(error), false, null)
+                } else {
+                    handler.onComplete(null, result.committed, DataSnapshot(result.snapshot, jsDatabase))
+                }
+            },
             { error -> handler.onComplete(error.toDatabaseError(), false, null) },
         )
     }
