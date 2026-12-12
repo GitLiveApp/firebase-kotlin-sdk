@@ -255,6 +255,45 @@ class AndroidSdkSourceCompatTest {
     }
 
     @Test
+    fun testTransactionHandlerException() = runTest {
+        ensureConnected()
+        val reference = database.getReference("test/compatTransactionException")
+        reference.setData(1).await()
+
+        // As on Android, an exception from doTransaction aborts the transaction and is reported to onComplete
+        val failed = CompletableDeferred<Pair<DatabaseError?, Boolean>>()
+        reference.runTransaction(
+            object : Transaction.Handler {
+                override fun doTransaction(currentData: MutableData): Transaction.Result = throw IllegalStateException("handler failed")
+
+                override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                    failed.complete(error to committed)
+                }
+            },
+        )
+        val (error, committed) = failed.await()
+        assertNotNull(error)
+        assertFalse(committed)
+
+        // The failed transaction does not block later ones at the same location
+        val completed = CompletableDeferred<Boolean>()
+        reference.runTransaction(
+            object : Transaction.Handler {
+                override fun doTransaction(currentData: MutableData): Transaction.Result {
+                    currentData.setData(2)
+                    return Transaction.success(currentData)
+                }
+
+                override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                    if (error != null) completed.completeExceptionally(error.toException()) else completed.complete(committed)
+                }
+            },
+        )
+        assertTrue(completed.await())
+        assertEquals(2L, (reference.get().await().value as Number).toLong())
+    }
+
+    @Test
     fun testCustomClasses() = runTest {
         ensureConnected()
         val reference = database.getReference("test/compatClasses")
