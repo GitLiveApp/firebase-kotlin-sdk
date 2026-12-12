@@ -321,6 +321,7 @@ final class dev.gitlive.firebase.database/DatabaseReference : dev.gitlive.fireba
     final suspend fun <#A1: kotlin/Any?> runTransaction(kotlinx.serialization/KSerializer<#A1>, kotlin/Function1<dev.gitlive.firebase/EncodeDecodeSettingsBuilder, kotlin/Unit> = ..., kotlin/Function1<#A1, #A1>): dev.gitlive.firebase.database/DataSnapshot // dev.gitlive.firebase.database/DatabaseReference.runTransaction|runTransaction(kotlinx.serialization.KSerializer<0:0>;kotlin.Function1<dev.gitlive.firebase.EncodeDecodeSettingsBuilder,kotlin.Unit>;kotlin.Function1<0:0,0:0>){0§<kotlin.Any?>}[0]
     final suspend fun <#A1: kotlin/Any?> setValue(kotlinx.serialization/SerializationStrategy<#A1>, #A1, kotlin/Boolean) // dev.gitlive.firebase.database/DatabaseReference.setValue|setValue(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Boolean){0§<kotlin.Any?>}[0]
     final suspend fun removeValue() // dev.gitlive.firebase.database/DatabaseReference.removeValue|removeValue(){}[0]
+    final suspend fun runTransaction(kotlin/Function2<dev.gitlive.firebase.database/Transaction, dev.gitlive.firebase.database/MutableData, dev.gitlive.firebase.database/Transaction.Result>): dev.gitlive.firebase.database/DataSnapshot? // dev.gitlive.firebase.database/DatabaseReference.runTransaction|runTransaction(kotlin.Function2<dev.gitlive.firebase.database.Transaction,dev.gitlive.firebase.database.MutableData,dev.gitlive.firebase.database.Transaction.Result>){}[0]
     final suspend fun setValueEncoded(kotlin/Any?) // dev.gitlive.firebase.database/DatabaseReference.setValueEncoded|setValueEncoded(kotlin.Any?){}[0]
     final suspend fun updateChildren(kotlin.collections/Map<kotlin/String, kotlin/Any?>, kotlin/Boolean) // dev.gitlive.firebase.database/DatabaseReference.updateChildren|updateChildren(kotlin.collections.Map<kotlin.String,kotlin.Any?>;kotlin.Boolean){}[0]
     final suspend fun updateEncodedChildren(dev.gitlive.firebase.internal/EncodedObject) // dev.gitlive.firebase.database/DatabaseReference.updateEncodedChildren|updateEncodedChildren(dev.gitlive.firebase.internal.EncodedObject){}[0]
@@ -346,6 +347,27 @@ final class dev.gitlive.firebase.database/FirebaseDatabase { // dev.gitlive.fire
     final fun setPersistenceEnabled(kotlin/Boolean) // dev.gitlive.firebase.database/FirebaseDatabase.setPersistenceEnabled|setPersistenceEnabled(kotlin.Boolean){}[0]
     final fun toString(): kotlin/String // dev.gitlive.firebase.database/FirebaseDatabase.toString|toString(){}[0]
     final fun useEmulator(kotlin/String, kotlin/Int) // dev.gitlive.firebase.database/FirebaseDatabase.useEmulator|useEmulator(kotlin.String;kotlin.Int){}[0]
+}
+
+final class dev.gitlive.firebase.database/MutableData { // dev.gitlive.firebase.database/MutableData|null[0]
+    final val children // dev.gitlive.firebase.database/MutableData.children|{}children[0]
+        final fun <get-children>(): kotlin.collections/Iterable<dev.gitlive.firebase.database/MutableData> // dev.gitlive.firebase.database/MutableData.children.<get-children>|<get-children>(){}[0]
+    final val compat // dev.gitlive.firebase.database/MutableData.compat|{}compat[0]
+        final fun <get-compat>(): com.google.firebase.database/MutableData // dev.gitlive.firebase.database/MutableData.compat.<get-compat>|<get-compat>(){}[0]
+    final val hasChildren // dev.gitlive.firebase.database/MutableData.hasChildren|{}hasChildren[0]
+        final fun <get-hasChildren>(): kotlin/Boolean // dev.gitlive.firebase.database/MutableData.hasChildren.<get-hasChildren>|<get-hasChildren>(){}[0]
+    final val key // dev.gitlive.firebase.database/MutableData.key|{}key[0]
+        final fun <get-key>(): kotlin/String? // dev.gitlive.firebase.database/MutableData.key.<get-key>|<get-key>(){}[0]
+    final val nativeValue // dev.gitlive.firebase.database/MutableData.nativeValue|{}nativeValue[0]
+        final fun <get-nativeValue>(): kotlin/Any? // dev.gitlive.firebase.database/MutableData.nativeValue.<get-nativeValue>|<get-nativeValue>(){}[0]
+    final val value // dev.gitlive.firebase.database/MutableData.value|{}value[0]
+        final fun <get-value>(): kotlin/Any? // dev.gitlive.firebase.database/MutableData.value.<get-value>|<get-value>(){}[0]
+
+    final fun child(kotlin/String): dev.gitlive.firebase.database/MutableData // dev.gitlive.firebase.database/MutableData.child|child(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase.database/MutableData.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.gitlive.firebase.database/MutableData.hashCode|hashCode(){}[0]
+    final fun setEncodedValue(kotlin/Any?) // dev.gitlive.firebase.database/MutableData.setEncodedValue|setEncodedValue(kotlin.Any?){}[0]
+    final fun toString(): kotlin/String // dev.gitlive.firebase.database/MutableData.toString|toString(){}[0]
 }
 
 final class dev.gitlive.firebase.database/OnDisconnect { // dev.gitlive.firebase.database/OnDisconnect|null[0]
@@ -375,6 +397,25 @@ final class dev.gitlive.firebase.database/ServerValue { // dev.gitlive.firebase.
 
         final fun increment(kotlin/Double): dev.gitlive.firebase.database/ServerValue // dev.gitlive.firebase.database/ServerValue.Companion.increment|increment(kotlin.Double){}[0]
         final fun serializer(): kotlinx.serialization/KSerializer<dev.gitlive.firebase.database/ServerValue> // dev.gitlive.firebase.database/ServerValue.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.gitlive.firebase.database/Transaction { // dev.gitlive.firebase.database/Transaction|null[0]
+    final fun abort(): dev.gitlive.firebase.database/Transaction.Result // dev.gitlive.firebase.database/Transaction.abort|abort(){}[0]
+    final fun success(dev.gitlive.firebase.database/MutableData): dev.gitlive.firebase.database/Transaction.Result // dev.gitlive.firebase.database/Transaction.success|success(dev.gitlive.firebase.database.MutableData){}[0]
+
+    sealed class Result { // dev.gitlive.firebase.database/Transaction.Result|null[0]
+        final class Success : dev.gitlive.firebase.database/Transaction.Result { // dev.gitlive.firebase.database/Transaction.Result.Success|null[0]
+            final val data // dev.gitlive.firebase.database/Transaction.Result.Success.data|{}data[0]
+                final fun <get-data>(): dev.gitlive.firebase.database/MutableData // dev.gitlive.firebase.database/Transaction.Result.Success.data.<get-data>|<get-data>(){}[0]
+
+            final fun component1(): dev.gitlive.firebase.database/MutableData // dev.gitlive.firebase.database/Transaction.Result.Success.component1|component1(){}[0]
+            final fun equals(kotlin/Any?): kotlin/Boolean // dev.gitlive.firebase.database/Transaction.Result.Success.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // dev.gitlive.firebase.database/Transaction.Result.Success.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // dev.gitlive.firebase.database/Transaction.Result.Success.toString|toString(){}[0]
+        }
+
+        final object Abort : dev.gitlive.firebase.database/Transaction.Result // dev.gitlive.firebase.database/Transaction.Result.Abort|null[0]
     }
 }
 
@@ -610,6 +651,8 @@ final fun (com.google.firebase/Firebase).com.google.firebase.database/database(k
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(dev.gitlive.firebase/FirebaseApp): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(dev.gitlive.firebase/FirebaseApp, kotlin/String): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(dev.gitlive.firebase.FirebaseApp;kotlin.String){}[0]
 final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.database/database(kotlin/String): dev.gitlive.firebase.database/FirebaseDatabase // dev.gitlive.firebase.database/database|database@dev.gitlive.firebase.Firebase(kotlin.String){}[0]
+final inline fun <#A: kotlin/Any?> (dev.gitlive.firebase.database/MutableData).dev.gitlive.firebase.database/setValue(kotlinx.serialization/SerializationStrategy<#A>, #A, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...) // dev.gitlive.firebase.database/setValue|setValue@dev.gitlive.firebase.database.MutableData(kotlinx.serialization.SerializationStrategy<0:0>;0:0;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (dev.gitlive.firebase.database/MutableData).dev.gitlive.firebase.database/value(kotlinx.serialization/DeserializationStrategy<#A>, kotlin/Function1<dev.gitlive.firebase/DecodeSettings.Builder, kotlin/Unit> = ...): #A // dev.gitlive.firebase.database/value|value@dev.gitlive.firebase.database.MutableData(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.Function1<dev.gitlive.firebase.DecodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DataSnapshot).com.google.firebase.database/getValue(): #A? // com.google.firebase.database/getValue|getValue@com.google.firebase.database.DataSnapshot(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DataSnapshot).com.google.firebase.serialization/getValue(): #A? // com.google.firebase.serialization/getValue|getValue@com.google.firebase.database.DataSnapshot(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/DatabaseReference).com.google.firebase.serialization/setData(#A): com.google.android.gms.tasks/Task<kotlin/Nothing?> // com.google.firebase.serialization/setData|setData@com.google.firebase.database.DatabaseReference(0:0){0§<kotlin.Any?>}[0]
@@ -628,6 +671,8 @@ final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/OnDisco
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/OnDisconnect).com.google.firebase.serialization/setData(#A, kotlin/String?, com.google.firebase.database/DatabaseReference.CompletionListener?) // com.google.firebase.serialization/setData|setData@com.google.firebase.database.OnDisconnect(0:0;kotlin.String?;com.google.firebase.database.DatabaseReference.CompletionListener?){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/Query).com.google.firebase.database/values(): kotlinx.coroutines.flow/Flow<#A?> // com.google.firebase.database/values|values@com.google.firebase.database.Query(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> (com.google.firebase.database/Query).com.google.firebase.serialization/values(): kotlinx.coroutines.flow/Flow<#A?> // com.google.firebase.serialization/values|values@com.google.firebase.database.Query(){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (dev.gitlive.firebase.database/MutableData).dev.gitlive.firebase.database/setValue(#A?, kotlin/Function1<dev.gitlive.firebase/EncodeSettings.Builder, kotlin/Unit> = ...) // dev.gitlive.firebase.database/setValue|setValue@dev.gitlive.firebase.database.MutableData(0:0?;kotlin.Function1<dev.gitlive.firebase.EncodeSettings.Builder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (dev.gitlive.firebase.database/MutableData).dev.gitlive.firebase.database/value(): #A // dev.gitlive.firebase.database/value|value@dev.gitlive.firebase.database.MutableData(){0§<kotlin.Any?>}[0]
 final inline fun <#A: reified kotlin/Any?> com.google.firebase.serialization/plain(#A): kotlin/Any? // com.google.firebase.serialization/plain|plain(0:0){0§<kotlin.Any?>}[0]
 
 // Targets: [apple]
