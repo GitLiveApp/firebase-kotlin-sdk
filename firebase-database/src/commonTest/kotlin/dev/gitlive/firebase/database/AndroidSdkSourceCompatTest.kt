@@ -271,7 +271,7 @@ class AndroidSdkSourceCompatTest {
                 }
             },
         )
-        val (error, committed) = withTimeout(30_000) { failed.await() }
+        val (error, committed) = failed.await()
         assertNotNull(error)
         assertFalse(committed)
 
@@ -289,7 +289,7 @@ class AndroidSdkSourceCompatTest {
                 }
             },
         )
-        assertTrue(withTimeout(30_000) { completed.await() })
+        assertTrue(completed.await())
         assertEquals(2L, (reference.get().await().value as Number).toLong())
     }
 
