@@ -47,6 +47,7 @@ import kotlinx.cinterop.value
 import platform.Foundation.NSDate
 import platform.Foundation.NSError
 import platform.Foundation.NSString
+import platform.Foundation.NSRecursiveLock
 import platform.Foundation.NSURL
 import platform.Foundation.NSURLComponents
 import platform.Foundation.NSURLQueryItem
@@ -54,6 +55,9 @@ import platform.Foundation.timeIntervalSince1970
 
 /** @property ios The underlying Firebase iOS SDK object. */
 public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
+    // The instance is shared, and listeners are added and removed from whatever thread a collector runs on (#978), so
+    // the maps are only touched under this lock. It is recursive because a listener may add or remove listeners.
+    private val listenersLock = NSRecursiveLock()
     private val authStateListeners = mutableMapOf<AuthStateListener, FIRAuthStateDidChangeListenerHandle>()
     private val idTokenListeners = mutableMapOf<IdTokenListener, FIRIDTokenDidChangeListenerHandle>()
 
@@ -102,19 +106,23 @@ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
     public actual fun isSignInWithEmailLink(link: String): Boolean = ios.isSignInWithEmailLink(link)
 
     public actual fun addAuthStateListener(listener: AuthStateListener) {
-        authStateListeners.getOrPut(listener) { ios.addAuthStateDidChangeListener { _, _ -> listener.onAuthStateChanged(this) } }
+        listenersLock.withLock {
+            authStateListeners.getOrPut(listener) { ios.addAuthStateDidChangeListener { _, _ -> listener.onAuthStateChanged(this) } }
+        }
     }
 
     public actual fun removeAuthStateListener(listener: AuthStateListener) {
-        authStateListeners.remove(listener)?.let { ios.removeAuthStateDidChangeListener(it) }
+        listenersLock.withLock { authStateListeners.remove(listener) }?.let { ios.removeAuthStateDidChangeListener(it) }
     }
 
     public actual fun addIdTokenListener(listener: IdTokenListener) {
-        idTokenListeners.getOrPut(listener) { ios.addIDTokenDidChangeListener { _, _ -> listener.onIdTokenChanged(this) } }
+        listenersLock.withLock {
+            idTokenListeners.getOrPut(listener) { ios.addIDTokenDidChangeListener { _, _ -> listener.onIdTokenChanged(this) } }
+        }
     }
 
     public actual fun removeIdTokenListener(listener: IdTokenListener) {
-        idTokenListeners.remove(listener)?.let { ios.removeIDTokenDidChangeListener(it) }
+        listenersLock.withLock { idTokenListeners.remove(listener) }?.let { ios.removeIDTokenDidChangeListener(it) }
     }
 
     public actual fun applyActionCode(code: String): Task<Nothing?> = write(this) { ios.applyActionCode(code, it) }
@@ -194,6 +202,7 @@ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
     override fun toString(): String = "FirebaseAuth(app=${app.name})"
 
     public actual companion object {
+        private val instancesLock = NSRecursiveLock()
         private val instances = mutableMapOf<FIRAuth, FirebaseAuth>()
 
         public actual fun getInstance(): FirebaseAuth = wrap(FIRAuth.auth())
@@ -201,7 +210,7 @@ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
         public actual fun getInstance(app: FirebaseApp): FirebaseAuth = wrap(FIRAuth.authWithApp(app.ios as objcnames.classes.FIRApp))
 
         /** The instance of the iOS SDK's [auth]. */
-        internal fun wrap(auth: FIRAuth): FirebaseAuth = instances.getOrPut(auth) { FirebaseAuth(auth) }
+        internal fun wrap(auth: FIRAuth): FirebaseAuth = instancesLock.withLock { instances.getOrPut(auth) { FirebaseAuth(auth) } }
     }
 }
 
@@ -505,3 +514,13 @@ private fun queryItems(url: String): Map<String, String> = NSURLComponents(strin
     ?.mapNotNull { item -> item.value?.let { item.name to it } }
     ?.toMap()
     .orEmpty()
+
+/** Runs [block] holding this lock. */
+private inline fun <T> NSRecursiveLock.withLock(block: () -> T): T {
+    lock()
+    try {
+        return block()
+    } finally {
+        unlock()
+    }
+}

@@ -169,7 +169,9 @@ internal open class FirebaseCompositeDecoder(
     }
 }
 
-private fun decodeString(value: Any?) = value.toString()
+// A missing value (a property absent from the data) fails instead of becoming the text "null"; a nullable property never
+// gets here, as decodeNotNullMark decodes it as null.
+private fun decodeString(value: Any?) = value?.toString() ?: throw SerializationException("Expected a string but the value is missing")
 
 private fun decodeDouble(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toDouble()
