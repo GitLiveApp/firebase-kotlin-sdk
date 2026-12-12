@@ -300,10 +300,11 @@ class FirebaseDatabaseTest {
     @Test
     fun testTransactionThrowsDatabaseException() = runTest {
         ensureDatabaseConnected()
+        // The rules only allow a number here, so writing an object fails the transaction
         val ref = database.reference("FirebaseRealtimeDatabaseTest/lastActivity")
-        ref.setValue(1)
+        ref.removeValue()
         assertFailsWith<DatabaseException> {
-            ref.runTransaction(DatabaseTest.serializer()) { it.copy(likes = it.likes + 1) }
+            ref.runTransaction(DatabaseTest.serializer().nullable) { DatabaseTest("title", 1) }
         }
     }
 
