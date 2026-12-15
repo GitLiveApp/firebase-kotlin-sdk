@@ -6,102 +6,141 @@ package com.google.firebase.crashlytics
 
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.TaskCompletionSource
-import com.google.firebase.FirebaseApp
 import dev.gitlive.firebase.UnsupportedOnJs
+import dev.gitlive.firebase.crashlytics.externals.getCrashlytics
+import dev.gitlive.firebase.crashlytics.externals.recordError
+import kotlin.js.json
+import dev.gitlive.firebase.crashlytics.externals.Crashlytics as JsCrashlytics
+import dev.gitlive.firebase.crashlytics.externals.log as jsLog
 
 /**
- * Crashlytics has no JS SDK, so on JS and Wasm this is a no-op: recorded exceptions and log messages are written to the
- * console and dropped, custom keys and the user ID are dropped, there are never unsent reports or a previous crash, and
- * the collection flag is kept in memory. Every member carries [UnsupportedOnJs], as the firebase-java-sdk stand-in does
- * the same on the JVM.
+ * The JS SDK sends each error and log as it is recorded and has no custom keys, user ID or collection setting of its
+ * own, so this class keeps them: the custom keys and the user ID (as the `user.id` attribute) are attached to every
+ * error and log it sends, uncaught errors included, which it reports itself (the SDK's own listeners are off).
+ *
+ * @property js The underlying Firebase JS SDK object.
  */
-public actual class FirebaseCrashlytics private constructor() {
-
+public actual class FirebaseCrashlytics internal constructor(public val js: JsCrashlytics) {
+    private val customKeys = mutableMapOf<String, Any>()
     private var collectionEnabled = true
 
-    /** A task completed with false: nothing is reported, so nothing is ever unsent. */
-    @UnsupportedOnJs
+    init {
+        reportUncaughtErrors { error -> if (collectionEnabled) recordError(js, error, attributes(emptyMap())) }
+    }
+
+    /** Completes with `false`: the JS SDK sends every report as it is recorded and keeps none on the device. */
     public actual fun checkForUnsentReports(): Task<Boolean> = TaskCompletionSource<Boolean>().apply { setResult(false) }.task
 
-    @UnsupportedOnJs
-    public actual fun deleteUnsentReports(): Unit = Unit
+    /** Does nothing: the JS SDK keeps no reports on the device. */
+    public actual fun deleteUnsentReports() {}
 
-    /** Always false: no crash is recorded. */
+    /** Returns `false`: the JS SDK does not track previous runs. */
     @UnsupportedOnJs
     public actual fun didCrashOnPreviousExecution(): Boolean = false
 
-    /** The value set with [setCrashlyticsCollectionEnabled], true by default; nothing is collected either way. */
-    @UnsupportedOnJs
     public actual val isCrashlyticsCollectionEnabled: Boolean get() = collectionEnabled
 
-    /** Written to the console, as there is no report to attach it to. */
-    @UnsupportedOnJs
+    /** Sends [message] as a log entry of the current session, with the custom keys and the user ID. */
     public actual fun log(message: String) {
-        println("Crashlytics log: $message")
+        if (collectionEnabled) jsLog(js, message, attributes(emptyMap()))
     }
 
-    /** Written to the console, as there is no report to send. */
-    @UnsupportedOnJs
     public actual fun recordException(throwable: Throwable) {
-        println("Crashlytics recorded exception: ${throwable.stackTraceToString()}")
+        recordException(throwable, emptyMap())
     }
 
-    @UnsupportedOnJs
-    public actual fun recordException(throwable: Throwable, keysAndValues: CustomKeysAndValues): Unit = recordException(throwable)
+    public actual fun recordException(throwable: Throwable, keysAndValues: CustomKeysAndValues) {
+        recordException(throwable, keysAndValues.keysAndValues)
+    }
 
-    @UnsupportedOnJs
-    public actual fun sendUnsentReports(): Unit = Unit
+    private fun recordException(throwable: Throwable, eventKeys: Map<String, Any>) {
+        if (collectionEnabled) recordError(js, throwable.toJsError(), attributes(eventKeys))
+    }
 
+    /** Does nothing: the JS SDK keeps no reports on the device; with collection disabled they are dropped. */
     @UnsupportedOnJs
+    public actual fun sendUnsentReports() {}
+
+    /**
+     * Enables or disables collection. The JS SDK has no such setting, so with collection disabled this class drops
+     * every error and log instead of keeping them on the device.
+     */
     public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean) {
         collectionEnabled = enabled
     }
 
-    /** Null restores the default, which is enabled. */
-    @UnsupportedOnJs
+    /** Like the `Boolean` overload, where `null` clears the setting: collection is then enabled, the JS SDK's default. */
     public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean?) {
         collectionEnabled = enabled ?: true
     }
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: Boolean): Unit = Unit
+    public actual fun setCustomKey(key: String, value: Boolean) {
+        customKeys[key] = value
+    }
+    public actual fun setCustomKey(key: String, value: Double) {
+        customKeys[key] = value
+    }
+    public actual fun setCustomKey(key: String, value: Float) {
+        customKeys[key] = value
+    }
+    public actual fun setCustomKey(key: String, value: Int) {
+        customKeys[key] = value
+    }
+    public actual fun setCustomKey(key: String, value: Long) {
+        customKeys[key] = value
+    }
+    public actual fun setCustomKey(key: String, value: String) {
+        customKeys[key] = value
+    }
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: Double): Unit = Unit
+    public actual fun setCustomKeys(keysAndValues: CustomKeysAndValues) {
+        customKeys += keysAndValues.keysAndValues
+    }
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: Float): Unit = Unit
+    public actual fun setUserId(identifier: String) {
+        customKeys[USER_ID] = identifier
+    }
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: Int): Unit = Unit
+    // A Kotlin Long is not a JS number, so it is sent as a Double.
+    private fun attributes(eventKeys: Map<String, Any>) = json(*(customKeys + eventKeys).map { (key, value) -> key to if (value is Long) value.toDouble() else value }.toTypedArray())
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: Long): Unit = Unit
+    override fun equals(other: Any?): Boolean = other is FirebaseCrashlytics && other.js == js
 
-    @UnsupportedOnJs
-    public actual fun setCustomKey(key: String, value: String): Unit = Unit
-
-    @UnsupportedOnJs
-    public actual fun setCustomKeys(keysAndValues: CustomKeysAndValues): Unit = Unit
-
-    @UnsupportedOnJs
-    public actual fun setUserId(identifier: String): Unit = Unit
+    override fun hashCode(): Int = js.hashCode()
 
     override fun toString(): String = "FirebaseCrashlytics"
 
     public actual companion object {
-        private val instance = FirebaseCrashlytics()
+        private var instance: FirebaseCrashlytics? = null
 
-        /** The no-op singleton; like the Android SDK, it needs the default [FirebaseApp] to be initialized. */
-        @UnsupportedOnJs
+        /** The Crashlytics instance of the default app, which keeps the custom keys and user ID between calls. */
         public actual fun getInstance(): FirebaseCrashlytics {
-            FirebaseApp.getInstance()
-            return instance
+            val js = getCrashlytics(options = json("captureUnhandledErrors" to false))
+            return instance?.takeIf { it.js == js } ?: FirebaseCrashlytics(js).also { instance = it }
         }
     }
 }
 
-/** Custom keys and values, held in memory like the Apple implementation; nothing reads them on JS. */
+// The OpenTelemetry semantic convention for the user ID.
+private const val USER_ID = "user.id"
+
+/** The throwable as a JS `Error` with its class name, message and Kotlin stack trace, causes included. */
+private fun Throwable.toJsError(): dynamic {
+    val error: dynamic = js("new Error()")
+    error.name = this::class.simpleName ?: "Throwable"
+    error.message = message ?: ""
+    error.stack = stackTraceToString()
+    return error
+}
+
+/** Hands the page's uncaught errors and unhandled promise rejections to [report]; does nothing outside a browser. */
+private fun reportUncaughtErrors(report: (Any?) -> Unit) {
+    val window: dynamic = js("typeof window === 'undefined' ? null : window") ?: return
+    window.addEventListener("error", { event: dynamic -> report(event.error ?: event.message) })
+    window.addEventListener("unhandledrejection", { event: dynamic -> report(event.reason) })
+}
+
+/** The keys and their values as Kotlin types, converted to JS values when a report is sent. */
 public actual class CustomKeysAndValues internal constructor(internal val keysAndValues: Map<String, Any>) {
 
     override fun toString(): String = "CustomKeysAndValues($keysAndValues)"
