@@ -30,6 +30,8 @@ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.
     final fun checkForUnsentReports(): com.google.android.gms.tasks/Task<kotlin/Boolean> // com.google.firebase.crashlytics/FirebaseCrashlytics.checkForUnsentReports|checkForUnsentReports(){}[0]
     final fun deleteUnsentReports() // com.google.firebase.crashlytics/FirebaseCrashlytics.deleteUnsentReports|deleteUnsentReports(){}[0]
     final fun didCrashOnPreviousExecution(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.didCrashOnPreviousExecution|didCrashOnPreviousExecution(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
     final fun log(kotlin/String) // com.google.firebase.crashlytics/FirebaseCrashlytics.log|log(kotlin.String){}[0]
     final fun recordException(kotlin/Throwable) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable){}[0]
     final fun recordException(kotlin/Throwable, com.google.firebase.crashlytics/CustomKeysAndValues) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable;com.google.firebase.crashlytics.CustomKeysAndValues){}[0]
@@ -54,11 +56,9 @@ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.
     final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
         final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
 
-    // Targets: [apple]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
-
-    // Targets: [apple]
-    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
+    // Targets: [js, wasmJs]
+    final val js // com.google.firebase.crashlytics/FirebaseCrashlytics.js|{}js[0]
+        final fun <get-js>(): dev.gitlive.firebase.crashlytics.externals/Crashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.js.<get-js>|<get-js>(){}[0]
 }
 
 final class com.google.firebase.crashlytics/KeyValueBuilder { // com.google.firebase.crashlytics/KeyValueBuilder|null[0]
@@ -112,3 +112,37 @@ final fun (dev.gitlive.firebase/Firebase).dev.gitlive.firebase.crashlytics/crash
 // Targets: [apple]
 final val dev.gitlive.firebase.crashlytics/ios // dev.gitlive.firebase.crashlytics/ios|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}ios[0]
     final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // dev.gitlive.firebase.crashlytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
+
+// Targets: [js, wasmJs]
+final val dev.gitlive.firebase.crashlytics/js // dev.gitlive.firebase.crashlytics/js|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}js[0]
+    final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-js>(): dev.gitlive.firebase.crashlytics.externals/Crashlytics // dev.gitlive.firebase.crashlytics/js.<get-js>|<get-js>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
+
+// Targets: [js]
+abstract interface dev.gitlive.firebase.crashlytics.externals/Crashlytics { // dev.gitlive.firebase.crashlytics.externals/Crashlytics|null[0]
+    abstract val app // dev.gitlive.firebase.crashlytics.externals/Crashlytics.app|{}app[0]
+        abstract fun <get-app>(): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.crashlytics.externals/Crashlytics.app.<get-app>|<get-app>(){}[0]
+}
+
+// Targets: [js]
+final fun dev.gitlive.firebase.crashlytics.externals/getCrashlytics(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin.js/Json? = ...): dev.gitlive.firebase.crashlytics.externals/Crashlytics // dev.gitlive.firebase.crashlytics.externals/getCrashlytics|getCrashlytics(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.js.Json?){}[0]
+
+// Targets: [js]
+final fun dev.gitlive.firebase.crashlytics.externals/log(dev.gitlive.firebase.crashlytics.externals/Crashlytics, kotlin/String, kotlin.js/Json? = ...) // dev.gitlive.firebase.crashlytics.externals/log|log(dev.gitlive.firebase.crashlytics.externals.Crashlytics;kotlin.String;kotlin.js.Json?){}[0]
+
+// Targets: [js]
+final fun dev.gitlive.firebase.crashlytics.externals/recordError(dev.gitlive.firebase.crashlytics.externals/Crashlytics, kotlin/Any?, kotlin.js/Json? = ...) // dev.gitlive.firebase.crashlytics.externals/recordError|recordError(dev.gitlive.firebase.crashlytics.externals.Crashlytics;kotlin.Any?;kotlin.js.Json?){}[0]
+
+// Targets: [wasmJs]
+abstract interface dev.gitlive.firebase.crashlytics.externals/Crashlytics : kotlin.js/JsAny { // dev.gitlive.firebase.crashlytics.externals/Crashlytics|null[0]
+    abstract val app // dev.gitlive.firebase.crashlytics.externals/Crashlytics.app|{}app[0]
+        abstract fun <get-app>(): dev.gitlive.firebase.externals/FirebaseApp // dev.gitlive.firebase.crashlytics.externals/Crashlytics.app.<get-app>|<get-app>(){}[0]
+}
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.crashlytics.externals/getCrashlytics(dev.gitlive.firebase.externals/FirebaseApp? = ..., kotlin.js/JsAny? = ...): dev.gitlive.firebase.crashlytics.externals/Crashlytics // dev.gitlive.firebase.crashlytics.externals/getCrashlytics|getCrashlytics(dev.gitlive.firebase.externals.FirebaseApp?;kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.crashlytics.externals/log(dev.gitlive.firebase.crashlytics.externals/Crashlytics, kotlin/String, kotlin.js/JsAny? = ...) // dev.gitlive.firebase.crashlytics.externals/log|log(dev.gitlive.firebase.crashlytics.externals.Crashlytics;kotlin.String;kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun dev.gitlive.firebase.crashlytics.externals/recordError(dev.gitlive.firebase.crashlytics.externals/Crashlytics, kotlin.js/JsAny?, kotlin.js/JsAny? = ...) // dev.gitlive.firebase.crashlytics.externals/recordError|recordError(dev.gitlive.firebase.crashlytics.externals.Crashlytics;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
