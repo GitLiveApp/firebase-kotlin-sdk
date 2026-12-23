@@ -11,6 +11,8 @@ import org.objectweb.asm.ClassVisitor
 import org.objectweb.asm.FieldVisitor
 import org.objectweb.asm.MethodVisitor
 import org.objectweb.asm.Opcodes
+import org.objectweb.asm.commons.ClassRemapper
+import org.objectweb.asm.commons.Remapper
 import java.io.File
 import java.util.zip.ZipFile
 
@@ -415,26 +417,40 @@ private fun verifyShippedReferences(shipped: List<File>, root: File, stubNames: 
                 if (owner !in stubNames || owner in tolerated || "$owner.$shown" in tolerated) return
                 if (!resolves(owner, member)) problems += "$user uses ${owner.replace('/', '.')}.$shown, which the real class does not have"
             }
-            ClassReader(file.readBytes()).accept(
-                object : ClassVisitor(Opcodes.ASM9) {
-                    override fun visitMethod(access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor =
-                        object : MethodVisitor(Opcodes.ASM9) {
-                            override fun visitFieldInsn(opcode: Int, owner: String, fieldName: String, fieldDescriptor: String) =
-                                check(owner, "$fieldName:$fieldDescriptor", fieldName)
+            // Every class the shipped class names, in descriptors, signatures, casts, class constants, annotations and handles
+            // as well as in instructions: a stripped class with no real counterpart (a stand-in's internals) must not be one of them.
+            val referenced = mutableSetOf<String>()
+            val members = object : ClassVisitor(Opcodes.ASM9) {
+                override fun visitMethod(access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor =
+                    object : MethodVisitor(Opcodes.ASM9) {
+                        override fun visitFieldInsn(opcode: Int, owner: String, fieldName: String, fieldDescriptor: String) =
+                            check(owner, "$fieldName:$fieldDescriptor", fieldName)
 
-                            override fun visitMethodInsn(opcode: Int, owner: String, methodName: String, methodDescriptor: String, isInterface: Boolean) =
-                                check(owner, "$methodName$methodDescriptor", "$methodName$methodDescriptor")
-                        }
-                },
+                        override fun visitMethodInsn(opcode: Int, owner: String, methodName: String, methodDescriptor: String, isInterface: Boolean) =
+                            check(owner, "$methodName$methodDescriptor", "$methodName$methodDescriptor")
+                    }
+            }
+            ClassReader(file.readBytes()).accept(
+                ClassRemapper(
+                    members,
+                    object : Remapper() {
+                        override fun map(internalName: String): String = internalName.also { referenced += it }
+                    },
+                ),
                 ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES,
             )
+            for (name in referenced) {
+                if (name in stubNames && name !in tolerated && target(name) == null) {
+                    problems += "$user references ${name.replace('/', '.')}, which the real SDK does not have"
+                }
+            }
         }
     } finally {
         zips.forEach { it.close() }
     }
     if (problems.isNotEmpty()) {
         throw GradleException(
-            "Shipped code uses header stub members that the real Firebase Android SDK classes do not have, so it would fail at runtime " +
+            "Shipped code uses header stub classes or members that the real Firebase Android SDK does not have, so it would fail at runtime " +
                 "(reach static SDK members through a member the real class has, see the rules above stripHeaderStubs):\n" +
                 problems.joinToString("\n") { "  $it" },
         )
