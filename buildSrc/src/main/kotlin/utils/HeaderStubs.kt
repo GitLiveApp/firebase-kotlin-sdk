@@ -404,7 +404,9 @@ private fun verifyShippedReferences(shipped: List<File>, root: File, stubNames: 
     fun resolves(owner: String, member: String, seen: MutableSet<String> = mutableSetOf()): Boolean {
         if (!seen.add(owner)) return false
         val real = target(owner) ?: return false
-        return member in real.members || (listOfNotNull(real.superName) + real.interfaces).any { resolves(it, member, seen) }
+        if (member in real.members) return true
+        // Constructors are not inherited: a missing one must not resolve to a supertype's (java.lang.Object.<init>()V)
+        return !member.startsWith("<init>") && (listOfNotNull(real.superName) + real.interfaces).any { resolves(it, member, seen) }
     }
     try {
         for (file in shipped) {
