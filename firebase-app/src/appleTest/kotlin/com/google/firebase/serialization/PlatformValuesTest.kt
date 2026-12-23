@@ -6,6 +6,7 @@ package com.google.firebase.serialization
 
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.serialization.Serializable
+import platform.Foundation.NSDecimalNumber
 import platform.Foundation.NSJSONSerialization
 import platform.Foundation.NSNull
 import platform.Foundation.NSString
@@ -55,6 +56,25 @@ class PlatformValuesTest {
         assertEquals(true, firestore.decodeFromPlainValue<Boolean>(parse("true")))
         val reused = functions.convertToPlainValue(mapOf("on" to true, "nested" to (stored as Map<*, *>)["nested"]))
         assertEquals("{\"nested\":{\"flags\":[true,null]},\"on\":true}", json(reused))
+    }
+
+    // The iOS SDK can return a number the server sent with many digits as an NSDecimalNumber, which Kotlin/Native does
+    // not map to a Kotlin number.
+    @Test
+    fun readsDecimalNumbersAsNumbers() {
+        val stored = mapOf(
+            "int" to NSDecimalNumber("42"),
+            "long" to NSDecimalNumber("9007199254740993"),
+            "double" to NSDecimalNumber("0.029661016538739204"),
+            "float" to NSDecimalNumber("1.5"),
+        )
+        assertEquals(Numbers(42, 9_007_199_254_740_993, 0.029661016538739204, 1.5f), database.decodeFromPlainValue<Numbers>(stored))
+        assertEquals(Numbers(42, 9_007_199_254_740_993, 0.029661016538739204, 1.5f), firestore.decodeFromPlainValue<Numbers>(stored))
+        assertEquals(0.029661016538739204, database.decodeFromPlainValue<Double>(NSDecimalNumber("0.029661016538739204")))
+        assertEquals(
+            mapOf("int" to 42L, "long" to 9_007_199_254_740_993L, "double" to 0.029661016538739204, "float" to 1.5),
+            database.decodeFromPlainValue<Map<String, Any?>>(stored),
+        )
     }
 
     @OptIn(BetaInteropApi::class)

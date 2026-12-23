@@ -14,6 +14,7 @@ import platform.CoreFoundation.kCFBooleanFalse
 import platform.CoreFoundation.kCFBooleanTrue
 import platform.Foundation.CFBridgingRetain
 import platform.Foundation.NSArray
+import platform.Foundation.NSDecimalNumber
 import platform.Foundation.NSMutableArray
 import platform.Foundation.NSMutableDictionary
 import platform.Foundation.NSNull
@@ -31,7 +32,18 @@ import platform.Foundation.arrayWithObject
 // through [PlainMap.of] is written to the same way. A Boolean that is the whole plain value, with no collection to hold
 // it, stays a Kotlin Boolean and reaches the SDK as Kotlin/Native's number.
 
-internal actual fun platformLeaf(value: Any): Any? = if (value is NSNull) null else value
+internal actual fun platformLeaf(value: Any): Any? = when (value) {
+    is NSNull -> null
+    is NSDecimalNumber -> value.toKotlinNumber()
+    else -> value
+}
+
+/**
+ * An `NSDecimalNumber`, which the iOS SDK can return for a number the server sent with many digits, and which Kotlin/Native
+ * does not map to a Kotlin number as it does a plain `NSNumber`: a [Long] for a whole number, as the Android SDK reads one,
+ * otherwise a [Double]. It is read from its decimal text, as `doubleValue` is not correctly rounded.
+ */
+private fun NSDecimalNumber.toKotlinNumber(): Number = stringValue.let { it.toLongOrNull() ?: it.toDouble() }
 
 internal actual fun toPlatformLeaf(value: Any?): Any? = value
 

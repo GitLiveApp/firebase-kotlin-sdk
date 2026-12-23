@@ -15,6 +15,7 @@ import com.google.firebase.analytics.analytics
 import com.google.firebase.analytics.logEvent
 import com.google.firebase.analytics.setConsent
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseException
 import com.google.firebase.initialize
 import dev.gitlive.firebase.UnsupportedOnJs
 import dev.gitlive.firebase.apps
@@ -23,6 +24,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -92,7 +94,9 @@ class AndroidSdkSourceCompatTest {
             analyticsStorage = FirebaseAnalytics.ConsentStatus.GRANTED
             adPersonalization = FirebaseAnalytics.ConsentStatus.DENIED
         }
-        analytics.getSessionId().await()
+        // A session ID needs the analytics service running: the iOS SDK reports "Analytics uninitialized" in a test bundle
+        // set up with placeholder options, which reaches Kotlin as a FirebaseException, as on Android
+        runCatching { analytics.getSessionId().await() }.exceptionOrNull()?.let { assertIs<FirebaseException>(it, it.toString()) }
         analytics.resetAnalyticsData()
     }
 

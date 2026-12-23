@@ -9,6 +9,7 @@ import dev.gitlive.firebase.nativeListOf
 import dev.gitlive.firebase.nativeMapOf
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.nullable
@@ -528,4 +529,14 @@ class EncodersTest {
         assertNull(nullableEncoded)
         assertNull(decode<T?>(nullableEncoded))
     }
+
+    // #971: a non-nullable property missing from the data fails to decode instead of reading as "null"
+    @Test
+    fun decodeMissingNonNullablePropertyFails() {
+        assertFailsWith<SerializationException> { decode(RequiredStrings.serializer(), nativeMapOf("name" to "a")) }
+        assertEquals(RequiredStrings("a", "b", null), decode(RequiredStrings.serializer(), nativeMapOf("name" to "a", "email" to "b")))
+    }
 }
+
+@Serializable
+data class RequiredStrings(val name: String, val email: String, val phone: String?)

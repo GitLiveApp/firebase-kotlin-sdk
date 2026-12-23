@@ -35,6 +35,12 @@ internal fun <T> decode(strategy: DeserializationStrategy<T>, value: Any?, decod
 internal expect fun FirebaseDecoderImpl.structureDecoder(descriptor: SerialDescriptor, polymorphicIsNested: Boolean): CompositeDecoder
 internal expect fun getPolymorphicType(value: Any?, discriminator: String): String
 
+/**
+ * A number the platform SDK returned as a type Kotlin does not see as a [Number] (on Apple an `NSDecimalNumber`) as a
+ * Kotlin number; any other value as it is.
+ */
+internal expect fun platformNumber(value: Any?): Any?
+
 @PublishedApi
 internal class FirebaseDecoderImpl(val value: Any?, internal val settings: DecodeSettings) : FirebaseDecoder {
 
@@ -163,52 +169,54 @@ internal open class FirebaseCompositeDecoder(
     }
 }
 
-private fun decodeString(value: Any?) = value.toString()
+// A missing value (a property absent from the data) fails instead of becoming the text "null"; a nullable property never
+// gets here, as decodeNotNullMark decodes it as null.
+private fun decodeString(value: Any?) = value?.toString() ?: throw SerializationException("Expected a string but the value is missing")
 
-private fun decodeDouble(value: Any?) = when (value) {
+private fun decodeDouble(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toDouble()
     is String -> value.toDouble()
     else -> throw SerializationException("Expected $value to be double")
 }
 
-private fun decodeLong(value: Any?) = when (value) {
+private fun decodeLong(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toLong()
     is String -> value.toLong()
     else -> throw SerializationException("Expected $value to be long")
 }
 
-private fun decodeByte(value: Any?) = when (value) {
+private fun decodeByte(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toByte()
     is String -> value.toByte()
     else -> throw SerializationException("Expected $value to be byte")
 }
 
-private fun decodeFloat(value: Any?) = when (value) {
+private fun decodeFloat(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toFloat()
     is String -> value.toFloat()
     else -> throw SerializationException("Expected $value to be float")
 }
 
-private fun decodeInt(value: Any?) = when (value) {
+private fun decodeInt(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toInt()
     is String -> value.toInt()
     else -> throw SerializationException("Expected $value to be int")
 }
 
-private fun decodeShort(value: Any?) = when (value) {
+private fun decodeShort(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toShort()
     is String -> value.toShort()
     else -> throw SerializationException("Expected $value to be short")
 }
 
-private fun decodeBoolean(value: Any?) = when (value) {
+private fun decodeBoolean(value: Any?) = when (val value = platformNumber(value)) {
     is Boolean -> value
     is Number -> value.toInt() != 0
     is String -> value.toBoolean()
     else -> throw SerializationException("Expected $value to be boolean")
 }
 
-private fun decodeChar(value: Any?) = when (value) {
+private fun decodeChar(value: Any?) = when (val value = platformNumber(value)) {
     is Number -> value.toInt().toChar()
     is String -> value[0]
     else -> throw SerializationException("Expected $value to be char")

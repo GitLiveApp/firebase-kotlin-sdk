@@ -205,14 +205,25 @@ public actual open class DatabaseReference internal constructor(override val ios
     }
 
     public actual fun runTransaction(handler: Transaction.Handler, fireLocalEvents: Boolean) {
+        // As on Android, an exception from doTransaction aborts the transaction and is reported to onComplete
+        // (a Kotlin exception must not unwind through the Objective-C block).
+        var thrown: Throwable? = null
         ios.runTransactionBlock(
             block = { data ->
                 // The result's MutableData is the node to commit (a child's data replaces the location's, as on Android).
-                val result = handler.doTransaction(MutableData(data!!))
+                val result = try {
+                    handler.doTransaction(MutableData(data!!))
+                } catch (e: Throwable) {
+                    thrown = e
+                    Transaction.abort()
+                }
                 if (result.isSuccess) FIRTransactionResult.successWithValue(result.resultData!!.ios) else FIRTransactionResult.abort()
             },
             andCompletionBlock = { error, committed, snapshot ->
-                handler.onComplete(error?.toDatabaseError(), committed, snapshot?.let { DataSnapshot(it) })
+                when (val exception = thrown) {
+                    null -> handler.onComplete(error?.toDatabaseError(), committed, snapshot?.let { DataSnapshot(it) })
+                    else -> handler.onComplete(DatabaseError.fromException(exception), false, null)
+                }
             },
             withLocalEvents = fireLocalEvents,
         )

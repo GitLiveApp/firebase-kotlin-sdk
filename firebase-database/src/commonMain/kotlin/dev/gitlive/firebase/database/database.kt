@@ -5,9 +5,9 @@
 package dev.gitlive.firebase.database
 
 import com.google.firebase.database.Logger
-import com.google.firebase.database.Transaction
 import com.google.firebase.database.childEvents
 import com.google.firebase.database.snapshots
+import com.google.firebase.database.transactionAbort
 import com.google.firebase.database.transactionSuccess
 import dev.gitlive.firebase.DecodeSettings
 import dev.gitlive.firebase.EncodeDecodeSettingsBuilder
@@ -39,6 +39,7 @@ import com.google.firebase.database.FirebaseDatabase as CompatFirebaseDatabase
 import com.google.firebase.database.MutableData as CompatMutableData
 import com.google.firebase.database.OnDisconnect as CompatOnDisconnect
 import com.google.firebase.database.Query as CompatQuery
+import com.google.firebase.database.Transaction as CompatTransaction
 
 /**
  * The entry point for accessing a Firebase Database. You can get an instance by calling [Firebase.database]. To access a location in the database and read or write data, use [FirebaseDatabase.reference].
@@ -477,8 +478,8 @@ public class DatabaseReference internal constructor(override val compat: CompatD
     public suspend fun <T> runTransaction(strategy: KSerializer<T>, buildSettings: EncodeDecodeSettingsBuilder.() -> Unit = {}, transactionUpdate: (currentData: T) -> T): DataSnapshot {
         val deferred = CompletableDeferred<DataSnapshot>()
         compat.runTransaction(
-            object : Transaction.Handler {
-                override fun doTransaction(currentData: CompatMutableData): Transaction.Result {
+            object : CompatTransaction.Handler {
+                override fun doTransaction(currentData: CompatMutableData): CompatTransaction.Result {
                     val valueToReencode = currentData.nativeValue
                     // Value may be null initially, so only reencode if this is allowed
                     if (strategy.descriptor.isNullable || valueToReencode != null) {
@@ -492,6 +493,50 @@ public class DatabaseReference internal constructor(override val compat: CompatD
                         deferred.completeExceptionally(error.toException())
                     } else {
                         deferred.complete(DataSnapshot(currentData!!))
+                    }
+                }
+            },
+        )
+        return deferred.await()
+    }
+
+    /**
+     * Run a transaction on the data at this location using [MutableData], which can read and write
+     * the data of any child location without serializing the whole tree.
+     *
+     * ```
+     * val snapshot = postRef.runTransaction { currentData ->
+     *     val post = currentData.value<Post?>()
+     *         ?: return@runTransaction success(currentData)
+     *     currentData.setValue(post.copy(starCount = post.starCount + 1))
+     *     success(currentData)
+     * }
+     * if (snapshot == null) {
+     *     // The transaction was aborted.
+     * }
+     * ```
+     *
+     * @param update A function which will be called, *possibly multiple times*, with the current
+     *     data at this location. It returns [Transaction.success] with the new data, or
+     *     [Transaction.abort] to leave the data unchanged. As it may run repeatedly for the same
+     *     transaction, it should rely only on the data passed in via [MutableData].
+     * @return The committed [DataSnapshot], or null if the transaction was aborted.
+     * @throws DatabaseException if the transaction failed.
+     */
+    public suspend fun runTransaction(update: Transaction.(currentData: MutableData) -> Transaction.Result): DataSnapshot? {
+        val deferred = CompletableDeferred<DataSnapshot?>()
+        compat.runTransaction(
+            object : CompatTransaction.Handler {
+                override fun doTransaction(currentData: CompatMutableData): CompatTransaction.Result = when (val result = Transaction().update(MutableData(currentData))) {
+                    is Transaction.Result.Success -> transactionSuccess(result.data.compat)
+                    Transaction.Result.Abort -> transactionAbort()
+                }
+
+                override fun onComplete(error: CompatDatabaseError?, committed: Boolean, currentData: CompatDataSnapshot?) {
+                    when {
+                        error != null -> deferred.completeExceptionally(error.toException())
+                        committed -> deferred.complete(DataSnapshot(currentData!!))
+                        else -> deferred.complete(null)
                     }
                 }
             },

@@ -8,6 +8,7 @@ import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.descriptors.PolymorphicKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.StructureKind
+import platform.Foundation.NSDecimalNumber
 import kotlin.collections.get
 
 internal actual fun FirebaseDecoderImpl.structureDecoder(descriptor: SerialDescriptor, polymorphicIsNested: Boolean): CompositeDecoder = when (descriptor.kind) {
@@ -37,4 +38,11 @@ private fun FirebaseDecoderImpl.decodeAsMap(isNestedPolymorphic: Boolean): Compo
             map[desc.getElementName(index)]
         }
     }
+}
+
+// The iOS SDK can return a number the server sent with many digits as an NSDecimalNumber, which Kotlin/Native does not map
+// to a Kotlin number as it does a plain NSNumber. It is read from its decimal text, as doubleValue is not correctly rounded.
+internal actual fun platformNumber(value: Any?): Any? = when (value) {
+    is NSDecimalNumber -> value.stringValue.let { it.toLongOrNull() ?: it.toDouble() }
+    else -> value
 }
