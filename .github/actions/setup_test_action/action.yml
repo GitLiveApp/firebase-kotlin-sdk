@@ -47,7 +47,8 @@ runs:
 
     - name: Install Firebase tools
       shell: bash
-      run: npm install -g firebase-tools wait-on
+      # firebase-tools 16 requires Java 25, and these jobs run Java 21: on 16 the emulators exit at start.
+      run: npm install -g firebase-tools@15 wait-on
 
     - name: Install test functions dependencies
       shell: bash
@@ -57,4 +58,5 @@ runs:
       shell: bash
       run: |
         firebase emulators:start --config=./test/firebase.json &
-        wait-on tcp:127.0.0.1:9099 tcp:127.0.0.1:5001 tcp:127.0.0.1:9399
+        # Fails in minutes, not at the job timeout, when the emulators do not start
+        wait-on -t 300000 tcp:127.0.0.1:9099 tcp:127.0.0.1:5001 tcp:127.0.0.1:9399
