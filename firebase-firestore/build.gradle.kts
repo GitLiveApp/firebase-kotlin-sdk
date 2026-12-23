@@ -249,6 +249,8 @@ stripHeaderStubs(
         "com/google/firebase/firestore/Bundles_androidKt.class",
     ),
     keepPackageDirs = listOf("com/google/firebase/serialization"),
+    // The pipeline stand-ins' implementation: only the stub Pipeline, Expression and Stage classes use it (#982).
+    stubOnlyDirs = listOf("dev/gitlive/firebase/firestore/internal/pipeline"),
 )
 
 registerAndroidSourceCompat("firebase-firestore/api.txt")

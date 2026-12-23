@@ -69,6 +69,12 @@ fun Project.stripHeaderStubs(
      * real implementations that are shipped, and only the Android compilations are stubs.
      */
     jvmStubs: Boolean = true,
+    /**
+     * Directories outside [packageDirs] (e.g. `dev/gitlive/firebase/firestore/internal/pipeline`) whose classes only the
+     * stubs use: real code on the other platforms, so stripped with the stubs on Android/JVM without verification. Shipped
+     * code that uses them fails the build, as it would fail at runtime.
+     */
+    stubOnlyDirs: List<String> = emptyList(),
 ) {
     /** Whether the class at [path] is real code to ship: on the JVM also the classes firebase-java-sdk lacks. */
     fun isKept(path: String, jvm: Boolean) =
@@ -88,19 +94,30 @@ fun Project.stripHeaderStubs(
             val stubDirs = packageDirs.map { destination.resolve(it) }.filter { it.exists() }
             val stubs = stubDirs.flatMap { dir -> dir.walkTopDown().filter { it.isFile && it.extension == "class" }.toList() }
                 .filter { !isKept(it.relativeTo(destination).invariantSeparatorsPath, jvm = !android) }
+            val stubOnlyDirsFound = stubOnlyDirs.map { destination.resolve(it) }.filter { it.exists() }
+            val stubOnly = stubOnlyDirsFound.flatMap { dir -> dir.walkTopDown().filter { it.isFile && it.extension == "class" }.toList() }
             val classes = stubs.map { readMembers(it.readBytes()) }
             for (holder in classes) holder.defaultImplsOf?.let { owner -> classes.firstOrNull { it.name == owner }?.applyPropertyDeprecations(holder.propertyDeprecations) }
             val tolerated = if (android) emptySet() else (jvmMissingMembers + jvmMissingMembersFile.entries()).toSet()
             verifyHeaderStubs(classes, references.files.filter { it.isFile }, tolerated)
+            val stripped = (stubs + stubOnly).toSet()
+            val shipped = destination.walkTopDown().filter { it.isFile && it.extension == "class" && it !in stripped }.toList()
+            val strippedNames = classes.map { it.name }.toSet() + stubOnly.map { it.relativeTo(destination).invariantSeparatorsPath.removeSuffix(".class") }
+            verifyShippedReferences(shipped, destination, strippedNames, references.files.filter { it.isFile }, tolerated)
             dump.get().asFile.also { it.parentFile.mkdirs() }.writeText(dumpStubs(classes))
-            stubs.forEach { it.delete() }
-            stubDirs.forEach { dir -> dir.walkBottomUp().filter { it.isDirectory && it.listFiles().isNullOrEmpty() }.forEach { it.delete() } }
+            stripped.forEach { it.delete() }
+            (stubDirs + stubOnlyDirsFound).forEach { dir -> dir.walkBottomUp().filter { it.isDirectory && it.listFiles().isNullOrEmpty() }.forEach { it.delete() } }
             logger.info("Removed header stubs ${packageDirs} from $destination")
         }
     }
     tasks.withType(Jar::class.java).configureEach {
         if (!jvmStubs && name.startsWith("jvm")) return@configureEach
-        exclude { element -> !element.isDirectory && packageDirs.any { element.path.startsWith("$it/") } && !isKept(element.path, jvm = name.startsWith("jvm")) }
+        exclude { element ->
+            !element.isDirectory && (
+                (packageDirs.any { element.path.startsWith("$it/") } && !isKept(element.path, jvm = name.startsWith("jvm"))) ||
+                    stubOnlyDirs.any { element.path.startsWith("$it/") }
+                )
+        }
     }
 }
 
@@ -334,6 +351,91 @@ private fun verifyHeaderStubs(stubs: List<ClassMembers>, referenceJars: List<Fil
     }
     if (problems.isNotEmpty()) {
         throw GradleException("Header stubs do not match the real Firebase Android SDK classes:\n" + problems.joinToString("\n") { "  $it" })
+    }
+}
+
+/** A class of a reference jar as the JVM links against it: every non-private member, synthetic ones included. */
+private class LinkTarget(val name: String, val superName: String?, val interfaces: List<String>, val members: Set<String>)
+
+private fun readLinkTarget(bytes: ByteArray): LinkTarget {
+    var name = ""
+    var superName: String? = null
+    var interfaces = emptyList<String>()
+    val members = mutableSetOf<String>()
+    ClassReader(bytes).accept(
+        object : ClassVisitor(Opcodes.ASM9) {
+            override fun visit(version: Int, access: Int, className: String, signature: String?, superClass: String?, superInterfaces: Array<out String>?) {
+                name = className
+                superName = superClass
+                interfaces = superInterfaces?.toList().orEmpty()
+            }
+
+            override fun visitMethod(access: Int, methodName: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor? {
+                if (access and Opcodes.ACC_PRIVATE == 0) members += "$methodName$descriptor"
+                return null
+            }
+
+            override fun visitField(access: Int, fieldName: String, descriptor: String, signature: String?, value: Any?): FieldVisitor? {
+                if (access and Opcodes.ACC_PRIVATE == 0) members += "$fieldName:$descriptor"
+                return null
+            }
+        },
+        ClassReader.SKIP_CODE or ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES,
+    )
+    return LinkTarget(name, superName, interfaces, members)
+}
+
+/**
+ * Checks that the code this module ships links against the real SDK once the stubs are gone: every field and method it
+ * references on a stub class must exist on the real class (or a supertype). [verifyHeaderStubs] checks the stubs' public
+ * API, but shipped code compiled against a stub can also reach what the real class lacks, such as a stub's `Companion`
+ * object (a Kotlin call to a companion member goes through it even when the member is `@JvmStatic`), an `internal`
+ * member, or a default-arguments constructor; that fails only at runtime in an app, or in its R8 build.
+ */
+private fun verifyShippedReferences(shipped: List<File>, root: File, stubNames: Set<String>, referenceJars: List<File>, tolerated: Set<String>) {
+    val problems = sortedSetOf<String>()
+    val zips = referenceJars.map { ZipFile(it) }
+    val cache = mutableMapOf<String, LinkTarget?>()
+    fun target(name: String): LinkTarget? = cache.getOrPut(name) {
+        zips.firstNotNullOfOrNull { zip -> zip.getEntry("$name.class")?.let { zip.getInputStream(it).use { s -> readLinkTarget(s.readBytes()) } } }
+            ?: if (name.startsWith("java/")) ClassLoader.getPlatformClassLoader().getResourceAsStream("$name.class")?.use { readLinkTarget(it.readBytes()) } else null
+    }
+
+    fun resolves(owner: String, member: String, seen: MutableSet<String> = mutableSetOf()): Boolean {
+        if (!seen.add(owner)) return false
+        val real = target(owner) ?: return false
+        return member in real.members || (listOfNotNull(real.superName) + real.interfaces).any { resolves(it, member, seen) }
+    }
+    try {
+        for (file in shipped) {
+            val user = file.relativeTo(root).invariantSeparatorsPath.removeSuffix(".class")
+            fun check(owner: String, member: String, shown: String) {
+                if (owner !in stubNames || owner in tolerated || "$owner.$shown" in tolerated) return
+                if (!resolves(owner, member)) problems += "$user uses ${owner.replace('/', '.')}.$shown, which the real class does not have"
+            }
+            ClassReader(file.readBytes()).accept(
+                object : ClassVisitor(Opcodes.ASM9) {
+                    override fun visitMethod(access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor =
+                        object : MethodVisitor(Opcodes.ASM9) {
+                            override fun visitFieldInsn(opcode: Int, owner: String, fieldName: String, fieldDescriptor: String) =
+                                check(owner, "$fieldName:$fieldDescriptor", fieldName)
+
+                            override fun visitMethodInsn(opcode: Int, owner: String, methodName: String, methodDescriptor: String, isInterface: Boolean) =
+                                check(owner, "$methodName$methodDescriptor", "$methodName$methodDescriptor")
+                        }
+                },
+                ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES,
+            )
+        }
+    } finally {
+        zips.forEach { it.close() }
+    }
+    if (problems.isNotEmpty()) {
+        throw GradleException(
+            "Shipped code uses header stub members that the real Firebase Android SDK classes do not have, so it would fail at runtime " +
+                "(reach static SDK members through a member the real class has, see the rules above stripHeaderStubs):\n" +
+                problems.joinToString("\n") { "  $it" },
+        )
     }
 }
 
