@@ -8,7 +8,9 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.objectweb.asm.AnnotationVisitor
 import org.objectweb.asm.ClassReader
 import org.objectweb.asm.ClassVisitor
+import org.objectweb.asm.ConstantDynamic
 import org.objectweb.asm.FieldVisitor
+import org.objectweb.asm.Handle
 import org.objectweb.asm.MethodVisitor
 import org.objectweb.asm.Opcodes
 import org.objectweb.asm.commons.ClassRemapper
@@ -420,6 +422,21 @@ private fun verifyShippedReferences(shipped: List<File>, root: File, stubNames: 
             // Every class the shipped class names, in descriptors, signatures, casts, class constants, annotations and handles
             // as well as in instructions: a stripped class with no real counterpart (a stand-in's internals) must not be one of them.
             val referenced = mutableSetOf<String>()
+            // A method handle names its member as an instruction does: in a lambda or function reference (invokedynamic) and in a
+            // MethodHandle constant, possibly the only reference to that member.
+            fun checkConstant(value: Any?) {
+                when (value) {
+                    is Handle -> if (value.tag <= Opcodes.H_PUTSTATIC) {
+                        check(value.owner, "${value.name}:${value.desc}", value.name)
+                    } else {
+                        check(value.owner, "${value.name}${value.desc}", "${value.name}${value.desc}")
+                    }
+                    is ConstantDynamic -> {
+                        checkConstant(value.bootstrapMethod)
+                        repeat(value.bootstrapMethodArgumentCount) { checkConstant(value.getBootstrapMethodArgument(it)) }
+                    }
+                }
+            }
             val members = object : ClassVisitor(Opcodes.ASM9) {
                 override fun visitMethod(access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?): MethodVisitor =
                     object : MethodVisitor(Opcodes.ASM9) {
@@ -428,6 +445,13 @@ private fun verifyShippedReferences(shipped: List<File>, root: File, stubNames: 
 
                         override fun visitMethodInsn(opcode: Int, owner: String, methodName: String, methodDescriptor: String, isInterface: Boolean) =
                             check(owner, "$methodName$methodDescriptor", "$methodName$methodDescriptor")
+
+                        override fun visitInvokeDynamicInsn(indyName: String, indyDescriptor: String, bootstrap: Handle, vararg bootstrapArguments: Any?) {
+                            checkConstant(bootstrap)
+                            bootstrapArguments.forEach(::checkConstant)
+                        }
+
+                        override fun visitLdcInsn(value: Any?) = checkConstant(value)
                     }
             }
             ClassReader(file.readBytes()).accept(
