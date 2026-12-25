@@ -117,6 +117,7 @@ expose Obj-C via an `*Internal` module):
 |-----------------------|----------------------------------------|
 | FirebaseCore          | `FirebaseCore`                         |
 | FirebaseAnalytics     | `FirebaseAnalytics`                    |
+| FirebaseAnalyticsCore | `FirebaseAnalytics`                    |
 | FirebaseAuth          | `FirebaseAuth`, `FirebaseAuthInternal` |
 | FirebaseRemoteConfig  | `FirebaseRemoteConfig`, `FirebaseRemoteConfigInternal` |
 | FirebaseCrashlytics   | `FirebaseCrashlytics`                  |
@@ -127,6 +128,29 @@ expose Obj-C via an `*Internal` module):
 | FirebaseMessaging     | `FirebaseMessaging`                    |
 | FirebasePerformance   | `FirebasePerformance`                  |
 | FirebaseStorage       | `FirebaseStorage`                      |
+
+### Analytics and the advertising identifier (IDFA)
+
+Since 3.1.0, `dev.gitlive:firebase-analytics` links Firebase's `FirebaseAnalyticsCore` product, which
+leaves out IDFA support (`GoogleAppMeasurementCore`). Before 3.1.0 it linked `FirebaseAnalytics`, which
+includes it. The Kotlin API is the same either way. An app that uses the IDFA, for example for ad
+attribution, adds the `FirebaseAnalyticsIdentitySupport` product in its shared module:
+
+```kotlin
+kotlin {
+    swiftPMDependencies {
+        swiftPackage(
+            url = url("https://github.com/firebase/firebase-ios-sdk.git"),
+            version = from("13.1.1"), // keep in step with the SDK's firebase-ios-sdk version
+            products = listOf(product("FirebaseAnalyticsIdentitySupport")),
+        )
+    }
+}
+```
+
+It needs no Clang module import: linking it is enough for it to take effect. As with any
+`FirebaseAnalytics` build, an app that reads the IDFA must request App Tracking Transparency
+permission, which is up to the app.
 
 ## Notes
 

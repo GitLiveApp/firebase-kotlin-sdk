@@ -14,6 +14,7 @@ dependencies {
     implementation(libs.kotlin.gradle.plugin)
     implementation(libs.android.gradle.plugin)
     implementation(libs.asm) // header stub verification (utils/HeaderStubs.kt)
+    implementation(libs.asm.commons) // the class references of shipped code (utils/HeaderStubs.kt)
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
 }

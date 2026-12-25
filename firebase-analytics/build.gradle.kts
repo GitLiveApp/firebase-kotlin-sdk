@@ -108,7 +108,11 @@ kotlin {
             swiftPackage(
                 url = url("https://github.com/firebase/firebase-ios-sdk.git"),
                 version = from(libs.versions.firebase.ios.sdk.get()),
-                products = listOf(product("FirebaseAnalytics")),
+                // The build without IDFA (advertising identifier) support: it links GoogleAppMeasurementCore, where the
+                // FirebaseAnalytics product links GoogleAppMeasurement. Consumers can add a product but not remove an
+                // inherited one, so an app that wants IDFA support adds FirebaseAnalyticsIdentitySupport itself (#980,
+                // documentation/ios-firebase-linking.md).
+                products = listOf(product("FirebaseAnalyticsCore")),
                 importedClangModules = listOf("FirebaseAnalytics"),
             )
         }

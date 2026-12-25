@@ -297,7 +297,7 @@ Tests live in `commonTest` (shared) and platform-specific test source sets. A Fi
 firebase emulators:start
 ```
 
-The Firestore emulator runs in the Enterprise edition (`test/firebase.json`), which the pipeline tests need; use firebase-tools 15.14 or newer.
+The Firestore emulator runs in the Enterprise edition (`test/firebase.json`), which the pipeline tests need; use firebase-tools 15.14 or a later 15.x (firebase-tools 16 requires Java 25, and CI runs Java 21).
 
 Run tests per platform:
 
