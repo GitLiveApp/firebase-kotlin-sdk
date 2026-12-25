@@ -131,14 +131,13 @@ available in common code
 |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
 | Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
 | &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    23 |   0.7% |         0.8% |
 | Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
 | Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
 | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
 | Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
 
-The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
-custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
+The 23 `@UnsupportedOnJs` members are the Crashlytics `didCrashOnPreviousExecution` and `sendUnsentReports`, the analytics session timeout, session ID and data reset, the auth custom domain, the
 database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions
 and auto-init flag, the `URL`- and `String`-taking `newHttpMetric` on perf, and the storage download retry time and
 file-path uploads and downloads; they compile in common code and carry an opt-in warning until the caller accepts that they
@@ -208,6 +207,24 @@ the SDK does have, and a few things look different from Android in the Crashlyti
 - **Uncaught exceptions.** This SDK does not install a Kotlin uncaught exception hook. An uncaught Kotlin exception
   terminates the app through the Kotlin runtime, and Crashlytics reports that as a native crash with the runtime's
   termination frames rather than the Kotlin stack trace; a crash reporter such as CrashKiOS fills that gap.
+
+#### Crashlytics on the web
+
+On JS and Wasm, Crashlytics binds to the Firebase JS SDK's `firebase/crashlytics`, which is in public preview, so
+[enable Crashlytics for your web app](https://firebase.google.com/docs/crashlytics/web/get-started) in the Firebase console first.
+The JS SDK sends each error and log as it is recorded. It has no custom keys, user ID or collection setting of its own,
+so this SDK keeps them and differs from Android in a few ways:
+
+- **Custom keys and user ID.** They are attached as attributes to every error and log sent after they are set. The user
+  ID is sent as `user.id`. Uncaught errors and unhandled promise rejections are reported by this SDK too (the JS SDK's own
+  listeners are off), so they carry the keys as well. They are reported from the first `Firebase.crashlytics` call on.
+- **Logs.** `log` sends each message right away as a log entry of the current session, rather than keeping it for the
+  next report.
+- **Exceptions.** `recordException` sends the exception's class name, message and Kotlin stack trace, causes included.
+- **Collection.** With `setCrashlyticsCollectionEnabled(false)` nothing is sent and nothing is kept, so
+  `sendUnsentReports` has nothing to send. `didCrashOnPreviousExecution` is always `false`. Both are `@UnsupportedOnJs`.
+- **App version.** Reports carry the app version as `unset`, unless your build overwrites the JS SDK's
+  `AUTO_CONSTANTS.appVersion` (`@firebase/crashlytics/dist/auto-constants`).
 
 ## Kotlin-first design
 
