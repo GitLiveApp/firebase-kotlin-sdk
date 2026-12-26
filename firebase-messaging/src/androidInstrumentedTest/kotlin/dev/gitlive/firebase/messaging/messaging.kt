@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.messaging
 
 import androidx.test.platform.app.InstrumentationRegistry

@@ -3,6 +3,7 @@
  */
 
 // The facade name of the former androidMain file, kept for binary compatibility.
+@file:Suppress("DEPRECATION")
 @file:JvmName("android")
 @file:JvmMultifileClass
 
@@ -18,10 +19,12 @@ import com.google.firebase.auth.auth as compatAuth
 // methods on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseAuth] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.auth", "com.google.firebase.auth.auth"))
 public val Firebase.auth: FirebaseAuth
     get() = FirebaseAuth(com.google.firebase.Firebase.compatAuth)
 
 /** Returns the [FirebaseAuth] instance of a given [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.auth(app.compat)", "com.google.firebase.auth.auth"))
 public fun Firebase.auth(app: FirebaseApp): FirebaseAuth = FirebaseAuth(com.google.firebase.Firebase.compatAuth(app.compat))
 
 /** The error code of the platform SDK, e.g. `ERROR_INVALID_EMAIL`. */

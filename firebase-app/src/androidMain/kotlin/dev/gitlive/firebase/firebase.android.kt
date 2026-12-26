@@ -2,6 +2,7 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
 @file:JvmName("FirebaseKt")
 @file:JvmMultifileClass
 
@@ -24,8 +25,6 @@ public actual fun Firebase.initialize(context: Any?, options: FirebaseOptions): 
 public actual fun Firebase.initialize(context: Any?, options: FirebaseOptions, name: String): FirebaseApp = FirebaseApp(com.google.firebase.Firebase.initialize(context as Context, options.toCompat(), name))
 
 public actual fun Firebase.apps(context: Any?): List<FirebaseApp> = FirebaseAppStatics.getApps(context as Context).map { FirebaseApp(it) }
-
-internal actual suspend fun CompatFirebaseApp.deleteAwaiting(): Unit = delete()
 
 internal actual fun FirebaseOptions.toCompat(): CompatFirebaseOptions = toCompatBuilder().build()
 

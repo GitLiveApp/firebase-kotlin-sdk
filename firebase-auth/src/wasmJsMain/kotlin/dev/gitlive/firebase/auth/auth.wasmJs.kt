@@ -2,7 +2,7 @@
  * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
-@file:Suppress("UNCHECKED_CAST_TO_EXTERNAL_INTERFACE")
+@file:Suppress("UNCHECKED_CAST_TO_EXTERNAL_INTERFACE", "DEPRECATION")
 
 package dev.gitlive.firebase.auth
 

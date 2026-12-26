@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.installations
 
 import dev.gitlive.firebase.installations.externals.Installations

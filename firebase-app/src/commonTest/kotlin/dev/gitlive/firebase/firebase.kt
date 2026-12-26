@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase
 
 import kotlin.test.Test

@@ -3,6 +3,7 @@
  */
 
 // Kept in its own file so the JVM facade stays CommonKt, as published before the com.google.firebase layer.
+@file:Suppress("DEPRECATION")
 @file:JvmMultifileClass
 @file:JvmName("CommonKt")
 
@@ -13,5 +14,6 @@ import kotlin.jvm.JvmName
 
 /** Returns options of default FirebaseApp */
 @Suppress("UnusedReceiverParameter")
+@Deprecated(ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.options", "com.google.firebase.options"))
 public val Firebase.options: FirebaseOptions
     get() = Firebase.app.options

@@ -2,6 +2,8 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.firestore
 
 import dev.gitlive.firebase.DecodeSettings
@@ -43,6 +45,7 @@ import com.google.firebase.firestore.Transaction as CompatTransaction
 import com.google.firebase.firestore.WriteBatch as CompatWriteBatch
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.FirebaseFirestore] this wraps. */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.firestore.FirebaseFirestore"))
 public class FirebaseFirestore internal constructor(public val compat: CompatFirebaseFirestore) {
 
     public companion object {}
@@ -149,6 +152,7 @@ public expect fun firestoreSettings(settings: FirebaseFirestoreSettings? = null,
 internal expect fun FirebaseFirestoreSettings.applyTo(firestore: CompatFirebaseFirestore)
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.Transaction] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.Transaction"))
 public data class Transaction internal constructor(public val compat: CompatTransaction) {
 
     public companion object {}
@@ -261,6 +265,7 @@ public data class Transaction internal constructor(public val compat: CompatTran
 }
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.Query] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.Query"))
 public open class Query internal constructor(public open val compat: CompatQuery) {
 
     public companion object {}
@@ -430,6 +435,7 @@ public fun Query.where(path: FieldPath, inArray: List<Any>? = null, arrayContain
 }
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.WriteBatch] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.WriteBatch"))
 public data class WriteBatch internal constructor(public val compat: CompatWriteBatch) {
 
     public companion object {}
@@ -550,6 +556,7 @@ internal typealias NativeDocumentReferenceType = CompatDocumentReference
  * A class representing a Firebase DocumentReference.
  * @property compat The Android-SDK-shaped [com.google.firebase.firestore.DocumentReference] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.DocumentReference"))
 @Serializable(with = DocumentReferenceSerializer::class)
 public data class DocumentReference internal constructor(public val compat: CompatDocumentReference) {
 
@@ -721,6 +728,7 @@ public data class DocumentReference internal constructor(public val compat: Comp
 }
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.CollectionReference] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.CollectionReference"))
 public data class CollectionReference internal constructor(override val compat: CompatCollectionReference) : Query(compat) {
 
     public companion object {}
@@ -765,6 +773,7 @@ public typealias Direction = com.google.firebase.firestore.Query.Direction
 public typealias ChangeType = com.google.firebase.firestore.DocumentChange.Type
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.QuerySnapshot] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.QuerySnapshot"))
 public class QuerySnapshot(public val compat: CompatQuerySnapshot) {
     public val documents: List<DocumentSnapshot> get() = compat.documents.map { DocumentSnapshot(it) }
     public val documentChanges: List<DocumentChange> get() = compat.documentChanges.map { DocumentChange(it) }
@@ -792,6 +801,7 @@ public class DocumentChange(public val compat: CompatDocumentChange) {
 }
 
 /** @property compat The Android-SDK-shaped [com.google.firebase.firestore.DocumentSnapshot] this wraps. */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.firestore.DocumentSnapshot"))
 public data class DocumentSnapshot internal constructor(public val compat: CompatDocumentSnapshot) {
 
     public companion object {}

@@ -2,6 +2,8 @@
  * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.analytics
 
 import kotlinx.coroutines.tasks.await
@@ -16,6 +18,7 @@ import com.google.firebase.analytics.FirebaseAnalytics as CompatFirebaseAnalytic
  * Firebase Analytics for the app it was obtained from.
  * @property compat The Android-SDK-shaped [com.google.firebase.analytics.FirebaseAnalytics] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.analytics.FirebaseAnalytics"))
 public class FirebaseAnalytics internal constructor(public val compat: CompatFirebaseAnalytics) {
     public fun logEvent(name: String, parameters: Map<String, Any>? = null) {
         compat.logEvent(name, parameters?.toBundle())

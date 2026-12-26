@@ -3,6 +3,7 @@
  */
 
 // The facade name of the former androidMain file, kept for binary compatibility.
+@file:Suppress("DEPRECATION")
 @file:JvmName("PerformanceKt")
 @file:JvmMultifileClass
 
@@ -22,10 +23,12 @@ import com.google.firebase.perf.performanceOf as compatPerformanceOf
 // static method on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebasePerformance] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.performance", "com.google.firebase.perf.performance"))
 public val Firebase.performance: FirebasePerformance
     get() = FirebasePerformance(com.google.firebase.Firebase.compatPerformance)
 
 /** Returns the [FirebasePerformance] instance of the given [FirebaseApp] (the Android SDK keeps one per app). */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.")
 public fun Firebase.performance(app: FirebaseApp): FirebasePerformance = FirebasePerformance(compatPerformanceOf(app.compat))
 
 /**
@@ -33,6 +36,7 @@ public fun Firebase.performance(app: FirebaseApp): FirebasePerformance = Firebas
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.perf.FirebasePerformance] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.perf.FirebasePerformance"))
 public class FirebasePerformance internal constructor(public val compat: CompatFirebasePerformance) {
     /**
      * Creates a Trace object with given name.

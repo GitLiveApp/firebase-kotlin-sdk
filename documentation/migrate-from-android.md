@@ -386,6 +386,46 @@ Run the shared module's tests on the other targets to confirm the migrated code 
 - Storage's `putFile` and `getFile` fail on JS and Wasm, where the SDK has no file operations; use `putBytes`, `getBytes`
   or `getDownloadUrl` there, or the `dev.gitlive` wrapper's `putFile` with a browser `File`.
 
+## Migrating from the dev.gitlive API
+
+The `dev.gitlive.firebase` API is deprecated in 3.x and removed in 4.0 (see the
+[README](../README.md#the-devgitlive-api-is-deprecated)). Code written against it moves to the `com.google.firebase` API the
+same way Android code moves here: the deprecated entry points carry a quick fix, and the compiler then points at the rest.
+
+| `dev.gitlive.firebase` | `com.google.firebase` |
+|------------------------|-----------------------|
+| `Firebase.initialize(context, options)`, `Firebase.apps(context)` | `Firebase.initialize(context, options)`, `FirebaseApp.getApps(context)`, with an `android.content.Context` (`Context()` on the platforms that have none) |
+| `dev.gitlive.firebase.FirebaseOptions(applicationId = ..., ...)` | `com.google.firebase.FirebaseOptions(applicationId = ..., ...)`, the same named values |
+| `Firebase.app`, `Firebase.app(name)`, `Firebase.options` | the same names in `com.google.firebase` |
+| `app.delete()` (suspending) | `app.deleteApp().await()` |
+| `Firebase.firestore`, `Firebase.auth`, ..., `Firebase.x(app)` | `com.google.firebase.Firebase.firestore`, ..., `Firebase.x(app.compat)`, then `Firebase.x(app)` once `app` is a `com.google.firebase.FirebaseApp` |
+| suspending members, e.g. `document.get()` | the `Task` members with `await()` from `kotlinx.coroutines.tasks`, e.g. `document.get().await()` |
+| `Flow` members, e.g. `document.snapshots` | `snapshots()` / `dataObjects<T>()` (Firestore), `snapshots` / `values<T>()` (Realtime Database) |
+| `document.set(data)`, `set(data, merge = true)`, `update(data)` | `setData(data)`, `setData(data, SetOptions.merge())`, `updateData(data)` from `com.google.firebase.serialization` |
+| `snapshot.data<T>()`, `snapshot.get<T>("field")` | `snapshot.toObject<T>()`, `snapshot.getField<T>("field")` |
+| `ref.setValue(value)`, `snapshot.value<T>()` (Realtime Database) | `ref.setData(value)`, `snapshot.getValue<T>()` |
+| `function(data)`, `result.data<T>()` (Functions) | the `invoke(data)` and `data<T>()` extensions in `dev.gitlive.firebase.functions`, which work on the `com.google.firebase.functions` classes and are not deprecated |
+
+Where a member is reached through a wrapper you already hold, `.compat` (or `.android` on Android) gives the
+`com.google.firebase` object it wraps, so a migration can proceed one call site at a time.
+
+The Firestore and Realtime Database data functions encode with `FirebaseFormat`, which follows the Android SDK's mapping rules, rather than with the older
+`dev.gitlive` serializer. For most classes the stored data is the same; check the following before switching code that
+reads documents written by the old API:
+
+- **Value types.** The `dev.gitlive` `Timestamp`, `GeoPoint`, `DocumentReference`, `FieldValue` and Realtime Database
+  `ServerValue` serializers only work with the older serializer. Use the `com.google.firebase` types with `@Contextual`
+  (`@Contextual val createdAt: Timestamp`), and `FieldValue.serverTimestamp()` / `ServerValue.TIMESTAMP` for server values,
+  or `@ServerTimestamp` on a `Timestamp?` property.
+- **`buildSettings`.** `encodeDefaults = false` has no counterpart: `FirebaseFormat` writes every property, as the
+  Android SDK does. A per-call `serializersModule` has none either; sealed hierarchies need no module, and both
+  serializers store the subclass's serial name under `type` (a `@FirebaseClassDiscriminator` that renames it has no
+  counterpart).
+- **Annotations.** `@DocumentId`, `@ServerTimestamp`, `@IgnoreExtraProperties` and `@ThrowOnExtraProperties` from
+  `com.google.firebase.serialization` are honoured by `setData`/`toObject` and ignored by the old API. A class with
+  `@DocumentId` written through the old API has the ID stored as a field, which `toObject` rejects; remove the field
+  (`update(mapOf("id" to FieldValue.delete()))`) before reading such documents with `toObject`.
+
 ## What's next
 
 - New multiplatform code can use the Kotlin-first `dev.gitlive.firebase` API (suspend functions instead of `Task`,

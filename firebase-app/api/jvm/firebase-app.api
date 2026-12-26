@@ -1,3 +1,9 @@
+public final class com/google/firebase/FirebaseInitializeKt {
+	public static final fun FirebaseOptions (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/google/firebase/FirebaseOptions;
+	public static synthetic fun FirebaseOptions$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/google/firebase/FirebaseOptions;
+	public static final fun deleteApp (Lcom/google/firebase/FirebaseApp;)Lcom/google/android/gms/tasks/Task;
+}
+
 public final class com/google/firebase/TimestampInstantKt {
 	public static final fun Timestamp (Lkotlin/time/Instant;)Lcom/google/firebase/Timestamp;
 	public static final fun toKotlinInstant (Lcom/google/firebase/Timestamp;)Lkotlin/time/Instant;

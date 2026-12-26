@@ -20,7 +20,11 @@ public expect class FirebaseApp {
     /** The options this app was configured with. */
     public val options: FirebaseOptions
 
-    /** Deletes this app and frees its resources. A no-op if the app was already deleted. */
+    /**
+     * Deletes this app and frees its resources; a no-op if the app was already deleted. It returns before the deletion
+     * completes on Apple platforms and JS, so common code uses [deleteApp], which returns a `Task`.
+     */
+    @Deprecated("Returns before the app is deleted on Apple platforms and JS; deleteApp() completes once it is.", ReplaceWith("deleteApp()", "com.google.firebase.deleteApp"))
     public fun delete()
 
     /**

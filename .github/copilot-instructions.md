@@ -224,6 +224,16 @@ The SDK has two public API layers per module:
    `firebase-dataconnect/apple` (imported with `localSwiftPackage`). There is no JVM target (the Java SDK has no Data
    Connect). Its `test/dataconnect` project runs in the Data Connect emulator.
 
+The `com.google.firebase` layer is the primary API. The `dev.gitlive` entry points (`Firebase.firestore`, `Firebase.app`,
+`Firebase.initialize`, ...), the wrapper classes that only delegate to a `com.google.firebase` counterpart, and the Firestore and
+Realtime Database wrapper classes that read and write data through the older `dev.gitlive` serializer are deprecated (warning)
+with a `ReplaceWith` naming the counterpart where one exists, spelling the `com.google.firebase.Firebase` object fully
+qualified (both layers have a `Firebase` object), and are removed in 4.0. Files that implement or exercise them carry
+`@file:Suppress("DEPRECATION")`. Members reached through a wrapper instance are not deprecated individually. An Android SDK
+member that behaves differently on another platform is deprecated in common code with a multiplatform replacement
+(`FirebaseApp.delete()` → `deleteApp()`). Multiplatform additions to the `com.google.firebase` layer that the Android SDK lacks
+(`deleteApp()`, `FirebaseOptions(...)`) live in files that are shipped on Android and the JVM (`keepClasses`).
+
 When adding to the `dev.gitlive` layer, keep matching class, function and parameter names from the Android SDK; the
 `com.google.firebase` layer takes the exact Android shape, the `dev.gitlive` layer the Kotlin-idiomatic one.
 

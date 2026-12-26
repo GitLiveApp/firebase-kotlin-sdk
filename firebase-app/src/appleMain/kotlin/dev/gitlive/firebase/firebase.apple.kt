@@ -2,10 +2,11 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase
 
 import swiftPMImport.dev.gitlive.firebase.app.FIRApp
-import kotlinx.coroutines.CompletableDeferred
 import com.google.firebase.Firebase as CompatFirebase
 import com.google.firebase.FirebaseApp as CompatFirebaseApp
 import com.google.firebase.FirebaseOptions as CompatFirebaseOptions
@@ -21,12 +22,6 @@ public actual fun Firebase.initialize(context: Any?, options: FirebaseOptions): 
 public actual fun Firebase.initialize(context: Any?, options: FirebaseOptions, name: String): FirebaseApp = FirebaseApp(CompatFirebase.compatInitialize(context.asContext(), options.toCompat(), name))
 
 public actual fun Firebase.apps(context: Any?): List<FirebaseApp> = CompatFirebaseApp.getApps(context.asContext()).map { FirebaseApp(it) }
-
-internal actual suspend fun CompatFirebaseApp.deleteAwaiting() {
-    val deleted = CompletableDeferred<Unit>()
-    ios.deleteApp { deleted.complete(Unit) }
-    deleted.await()
-}
 
 internal actual fun FirebaseOptions.toCompat(): CompatFirebaseOptions = toCompatBuilder().build()
 

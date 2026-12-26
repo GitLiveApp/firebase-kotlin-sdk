@@ -3,6 +3,7 @@
  */
 
 // The facade name of the former androidMain file, kept for binary compatibility.
+@file:Suppress("DEPRECATION")
 @file:JvmName("databaseAndroid")
 @file:JvmMultifileClass
 

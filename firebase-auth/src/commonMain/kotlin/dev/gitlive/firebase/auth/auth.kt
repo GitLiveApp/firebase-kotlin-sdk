@@ -2,6 +2,8 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.auth
 
 import com.google.firebase.auth.ActionCodeEmailInfo
@@ -24,6 +26,7 @@ import com.google.firebase.auth.GetTokenResult as CompatGetTokenResult
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.auth.FirebaseAuth] this instance wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.auth.FirebaseAuth"))
 public class FirebaseAuth internal constructor(public val compat: CompatFirebaseAuth) {
     /** The signed-in user, or null. */
     public val currentUser: FirebaseUser?

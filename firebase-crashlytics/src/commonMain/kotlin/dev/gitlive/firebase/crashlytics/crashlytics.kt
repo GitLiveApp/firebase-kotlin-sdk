@@ -2,6 +2,7 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
 @file:JvmName("CrashlyticsKt")
 @file:JvmMultifileClass
 // The wrapper delegates to the com.google.firebase.crashlytics layer, which is a no-op on JS and Wasm (there is no
@@ -26,6 +27,7 @@ import com.google.firebase.crashlytics.crashlytics as compatCrashlytics
 // which is a real static method on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseCrashlytics] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.crashlytics", "com.google.firebase.crashlytics.crashlytics"))
 public val Firebase.crashlytics: FirebaseCrashlytics
     get() = FirebaseCrashlytics(CompatFirebase.compatCrashlytics)
 
@@ -33,6 +35,7 @@ public val Firebase.crashlytics: FirebaseCrashlytics
  * Returns the [FirebaseCrashlytics] instance of a given [FirebaseApp]. Crashlytics only reports for the default app on
  * every platform, so this is the same instance as [Firebase.crashlytics].
  */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.crashlytics", "com.google.firebase.crashlytics.crashlytics"))
 @Suppress("UNUSED_PARAMETER")
 public fun Firebase.crashlytics(app: FirebaseApp): FirebaseCrashlytics = crashlytics
 
@@ -50,6 +53,7 @@ public fun Firebase.crashlytics(app: FirebaseApp): FirebaseCrashlytics = crashly
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.crashlytics.FirebaseCrashlytics] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.crashlytics.FirebaseCrashlytics"))
 public class FirebaseCrashlytics internal constructor(public val compat: CompatFirebaseCrashlytics) {
 
     /**

@@ -2,6 +2,7 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
 @file:JvmName("FirebaseKt")
 @file:JvmMultifileClass
 
@@ -11,6 +12,8 @@ import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 
 import com.google.firebase.app
+import com.google.firebase.deleteApp
+import kotlinx.coroutines.tasks.await
 import com.google.firebase.FirebaseApp as CompatFirebaseApp
 import com.google.firebase.FirebaseOptions as CompatFirebaseOptions
 
@@ -38,6 +41,7 @@ public object Firebase
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.FirebaseApp] this app wraps.
  */
+@Deprecated(WRAPPER_DEPRECATED, ReplaceWith("com.google.firebase.FirebaseApp"))
 public class FirebaseApp internal constructor(public val compat: CompatFirebaseApp) {
     /** Returns the unique name of this app. */
     public val name: String get() = compat.name
@@ -51,7 +55,9 @@ public class FirebaseApp internal constructor(public val compat: CompatFirebaseA
      *
      * A no-op if delete was called before.
      */
-    public suspend fun delete(): Unit = compat.deleteAwaiting()
+    public suspend fun delete() {
+        compat.deleteApp().await()
+    }
 
     override fun equals(other: Any?): Boolean = other is FirebaseApp && other.compat == compat
 
@@ -61,25 +67,35 @@ public class FirebaseApp internal constructor(public val compat: CompatFirebaseA
 }
 
 /** Returns the default firebase app instance. */
+@Deprecated(ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.app", "com.google.firebase.app"))
 public val Firebase.app: FirebaseApp
     get() = FirebaseApp(com.google.firebase.Firebase.app)
 
 /** Returns a named firebase app instance. */
+@Deprecated(ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.app(name)", "com.google.firebase.app"))
 public fun Firebase.app(name: String): FirebaseApp = FirebaseApp(com.google.firebase.Firebase.app(name))
 
 /** Returns all firebase app instances. */
+@Deprecated(CONTEXT_ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.FirebaseApp.getApps(context)"))
 public expect fun Firebase.apps(context: Any? = null): List<FirebaseApp>
 
 /** Initializes and returns a FirebaseApp. */
+@Deprecated(CONTEXT_ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.initialize(context)", "com.google.firebase.initialize"))
 public expect fun Firebase.initialize(context: Any? = null): FirebaseApp?
 
 /** Initializes and returns a FirebaseApp. */
+@Deprecated(CONTEXT_ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.initialize(context, options)", "com.google.firebase.initialize"))
 public expect fun Firebase.initialize(context: Any? = null, options: FirebaseOptions): FirebaseApp
 
 /** Initializes and returns a FirebaseApp. */
+@Deprecated(CONTEXT_ENTRY_POINT_DEPRECATED, ReplaceWith("com.google.firebase.Firebase.initialize(context, options, name)", "com.google.firebase.initialize"))
 public expect fun Firebase.initialize(context: Any? = null, options: FirebaseOptions, name: String): FirebaseApp
 
 /** Configurable Firebase options. */
+@Deprecated(
+    "Use com.google.firebase.FirebaseOptions, created from the same named values by the com.google.firebase.FirebaseOptions(...) function.",
+    ReplaceWith("com.google.firebase.FirebaseOptions"),
+)
 public data class FirebaseOptions(
     /** The Google App ID that is used to uniquely identify an instance of an app. */
     val applicationId: String,
@@ -134,9 +150,6 @@ public typealias FirebaseTooManyRequestsException = com.google.firebase.Firebase
  * Exception that gets thrown when an operation on Firebase fails.
  */
 public typealias FirebaseApiNotAvailableException = com.google.firebase.FirebaseApiNotAvailableException
-
-/** Deletes the app, waiting for the platform SDK to finish where it reports completion asynchronously. */
-internal expect suspend fun CompatFirebaseApp.deleteAwaiting()
 
 /** Converts to the Android-SDK-shaped options (platform specific because JS also carries [FirebaseOptions.authDomain]). */
 internal expect fun FirebaseOptions.toCompat(): CompatFirebaseOptions

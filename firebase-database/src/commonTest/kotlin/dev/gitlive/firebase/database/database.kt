@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.database
 
 import dev.gitlive.firebase.Firebase

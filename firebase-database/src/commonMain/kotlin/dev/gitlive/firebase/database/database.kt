@@ -2,6 +2,8 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.database
 
 import com.google.firebase.database.Logger
@@ -46,6 +48,7 @@ import com.google.firebase.database.Transaction as CompatTransaction
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.FirebaseDatabase] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.database.FirebaseDatabase"))
 public class FirebaseDatabase internal constructor(public val compat: CompatFirebaseDatabase) {
     /**
      * Gets a DatabaseReference for the provided path.
@@ -214,6 +217,7 @@ public data class ChildEvent internal constructor(
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.Query] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.database.Query"))
 public open class Query internal constructor(public open val compat: CompatQuery) {
     /** The data at this location and every change to it; the flow fails if the listener is cancelled. */
     public val valueEvents: Flow<DataSnapshot> get() = compat.snapshots.map { DataSnapshot(it) }
@@ -367,6 +371,7 @@ public open class Query internal constructor(public open val compat: CompatQuery
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.DatabaseReference] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.database.DatabaseReference"))
 public class DatabaseReference internal constructor(override val compat: CompatDatabaseReference) : Query(compat) {
     /**
      * @return The last token in the location pointed to by this reference or null if this reference
@@ -555,6 +560,7 @@ public class DatabaseReference internal constructor(override val compat: CompatD
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.DataSnapshot] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.database.DataSnapshot"))
 public class DataSnapshot internal constructor(public val compat: CompatDataSnapshot) {
     /**
      * Returns true if the snapshot contains a non-null value.
@@ -649,6 +655,7 @@ public typealias DatabaseException = com.google.firebase.database.DatabaseExcept
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.OnDisconnect] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.database.OnDisconnect"))
 public class OnDisconnect internal constructor(public val compat: CompatOnDisconnect, internal val reference: DatabaseReference) {
     /**
      * Remove the value at this location when the client disconnects

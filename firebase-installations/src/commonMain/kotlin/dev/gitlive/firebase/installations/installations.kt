@@ -1,3 +1,4 @@
+@file:Suppress("DEPRECATION")
 @file:JvmName("InstallationsKt")
 @file:JvmMultifileClass
 
@@ -16,10 +17,12 @@ import com.google.firebase.installations.installations as compatInstallations
 // which are real static methods on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseInstallations] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.installations", "com.google.firebase.installations.installations"))
 public val Firebase.installations: FirebaseInstallations
     get() = FirebaseInstallations(com.google.firebase.Firebase.compatInstallations)
 
 /** Returns the [FirebaseInstallations] instance of a given [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.installations(app.compat)", "com.google.firebase.installations.installations"))
 public fun Firebase.installations(app: FirebaseApp): FirebaseInstallations = FirebaseInstallations(com.google.firebase.Firebase.compatInstallations(app.compat))
 
 /**
@@ -32,6 +35,7 @@ public fun Firebase.installations(app: FirebaseApp): FirebaseInstallations = Fir
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.installations.FirebaseInstallations] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.installations.FirebaseInstallations"))
 public class FirebaseInstallations internal constructor(public val compat: CompatFirebaseInstallations) {
     /**
      * Call to delete this Firebase app installation from the Firebase backend. This call may cause

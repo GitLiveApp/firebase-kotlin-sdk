@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.database
 
 actual val emulatorHost: String = "127.0.0.1" // in JS tests connection is refused if we use localhost

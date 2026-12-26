@@ -224,7 +224,7 @@ stripHeaderStubs(
         dependencies + files(android.bootClasspath)
     }),
     jvmReferenceJars = files({ configurations.findByName("jvmCompileClasspath")?.files ?: files() }),
-    keepClasses = listOf("com/google/firebase/TimestampInstantKt.class"),
+    keepClasses = listOf("com/google/firebase/FirebaseInitializeKt.class", "com/google/firebase/FirebaseOptionsBuilderKt.class", "com/google/firebase/TimestampInstantKt.class"),
     // FirebaseFormat, the multiplatform counterpart of the Android SDK's (internal) class mappers.
     keepPackageDirs = listOf("com/google/firebase/serialization"),
 )

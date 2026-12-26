@@ -3,6 +3,7 @@
  */
 
 // The facade name of the former androidMain file, kept for binary compatibility.
+@file:Suppress("DEPRECATION")
 @file:JvmName("databaseAndroid")
 @file:JvmMultifileClass
 
@@ -18,14 +19,18 @@ import com.google.firebase.database.database as compatDatabase
 // real static methods on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseDatabase] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.database", "com.google.firebase.database.database"))
 public val Firebase.database: FirebaseDatabase
     get() = FirebaseDatabase(com.google.firebase.Firebase.compatDatabase)
 
 /** Returns the [FirebaseDatabase] instance for the specified [url]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.database(url)", "com.google.firebase.database.database"))
 public fun Firebase.database(url: String): FirebaseDatabase = FirebaseDatabase(com.google.firebase.Firebase.compatDatabase(url))
 
 /** Returns the [FirebaseDatabase] instance of the given [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.database(app.compat)", "com.google.firebase.database.database"))
 public fun Firebase.database(app: FirebaseApp): FirebaseDatabase = FirebaseDatabase(com.google.firebase.Firebase.compatDatabase(app.compat))
 
 /** Returns the [FirebaseDatabase] instance of the given [FirebaseApp] and [url]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.database(app.compat, url)", "com.google.firebase.database.database"))
 public fun Firebase.database(app: FirebaseApp, url: String): FirebaseDatabase = FirebaseDatabase(com.google.firebase.Firebase.compatDatabase(app.compat, url))

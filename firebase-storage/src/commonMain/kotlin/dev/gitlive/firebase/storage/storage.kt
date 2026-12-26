@@ -2,6 +2,8 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.storage
 
 import com.google.android.gms.tasks.OnCanceledListener
@@ -28,6 +30,7 @@ import com.google.firebase.storage.StorageReference as CompatStorageReference
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.storage.FirebaseStorage] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.storage.FirebaseStorage"))
 public class FirebaseStorage internal constructor(public val compat: CompatFirebaseStorage) {
     /** The maximum time to retry operations other than uploads and downloads. */
     public val maxOperationRetryTime: Duration get() = compat.maxOperationRetryTimeMillis.milliseconds

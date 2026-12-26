@@ -1,4 +1,4 @@
-@file:Suppress("UnusedReceiverParameter")
+@file:Suppress("UnusedReceiverParameter", "DEPRECATION")
 
 package dev.gitlive.firebase.analytics
 

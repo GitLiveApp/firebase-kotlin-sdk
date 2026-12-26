@@ -75,25 +75,27 @@ public actual class FirebaseApp internal constructor(public val js: JsFirebaseAp
 }
 
 /** @property authDomain The auth domain (JS only). */
-public actual class FirebaseOptions internal constructor(
-    public actual val apiKey: String,
-    public actual val applicationId: String,
-    public actual val databaseUrl: String?,
-    public actual val gcmSenderId: String?,
-    public actual val projectId: String?,
-    public actual val storageBucket: String?,
-    public actual val gaTrackingId: String?,
-    public val authDomain: String?,
-) {
+// Built from a Builder rather than from eight strings, which would clash with the FirebaseOptions(...) function.
+public actual class FirebaseOptions internal constructor(builder: Builder) {
+    public actual val apiKey: String = requireNotNull(builder.apiKey) { "ApiKey must be set." }
+    public actual val applicationId: String = requireNotNull(builder.applicationId) { "ApplicationId must be set." }
+    public actual val databaseUrl: String? = builder.databaseUrl
+    public actual val gcmSenderId: String? = builder.gcmSenderId
+    public actual val projectId: String? = builder.projectId
+    public actual val storageBucket: String? = builder.storageBucket
+    public actual val gaTrackingId: String? = builder.gaTrackingId
+    public val authDomain: String? = builder.authDomain
+
     internal constructor(js: JsFirebaseOptions) : this(
-        apiKey = js.apiKey,
-        applicationId = js.appId,
-        databaseUrl = js.databaseURL,
-        gcmSenderId = js.messagingSenderId,
-        projectId = js.projectId,
-        storageBucket = js.storageBucket,
-        gaTrackingId = js.gaTrackingId,
-        authDomain = js.authDomain,
+        Builder()
+            .setApiKey(js.apiKey)
+            .setApplicationId(js.appId)
+            .setDatabaseUrl(js.databaseURL)
+            .setGcmSenderId(js.messagingSenderId)
+            .setProjectId(js.projectId)
+            .setStorageBucket(js.storageBucket)
+            .setGaTrackingId(js.gaTrackingId)
+            .setAuthDomain(js.authDomain),
     )
 
     internal fun toJson(): JsAny {
@@ -114,14 +116,14 @@ public actual class FirebaseOptions internal constructor(
     override fun toString(): String = "FirebaseOptions(applicationId=$applicationId, projectId=$projectId)"
 
     public actual class Builder actual constructor() {
-        private var apiKey: String? = null
-        private var applicationId: String? = null
-        private var databaseUrl: String? = null
-        private var gcmSenderId: String? = null
-        private var projectId: String? = null
-        private var storageBucket: String? = null
-        private var gaTrackingId: String? = null
-        private var authDomain: String? = null
+        internal var apiKey: String? = null
+        internal var applicationId: String? = null
+        internal var databaseUrl: String? = null
+        internal var gcmSenderId: String? = null
+        internal var projectId: String? = null
+        internal var storageBucket: String? = null
+        internal var gaTrackingId: String? = null
+        internal var authDomain: String? = null
 
         public actual constructor(options: FirebaseOptions) : this() {
             apiKey = options.apiKey
@@ -149,16 +151,7 @@ public actual class FirebaseOptions internal constructor(
         /** Sets the auth domain (JS only). */
         public fun setAuthDomain(authDomain: String?): Builder = apply { this.authDomain = authDomain }
 
-        public actual fun build(): FirebaseOptions = FirebaseOptions(
-            apiKey = requireNotNull(apiKey) { "ApiKey must be set." },
-            applicationId = requireNotNull(applicationId) { "ApplicationId must be set." },
-            databaseUrl = databaseUrl,
-            gcmSenderId = gcmSenderId,
-            projectId = projectId,
-            storageBucket = storageBucket,
-            gaTrackingId = gaTrackingId,
-            authDomain = authDomain,
-        )
+        public actual fun build(): FirebaseOptions = FirebaseOptions(this)
     }
 
     public actual companion object {

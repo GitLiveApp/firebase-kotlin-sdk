@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.storage
 
 import com.google.firebase.storage.toCompat

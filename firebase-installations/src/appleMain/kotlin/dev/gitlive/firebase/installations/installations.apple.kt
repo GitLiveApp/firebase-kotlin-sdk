@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.installations
 
 import swiftPMImport.dev.gitlive.firebase.installations.FIRInstallations

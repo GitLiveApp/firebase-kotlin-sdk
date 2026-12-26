@@ -103,3 +103,12 @@ internal const val KCLASS_JAVA_JVM_ONLY =
     "KClass.java and javaClass are JVM-only: they produce a java.lang.Class, which only the Firebase Android SDK's reflective members take; " +
         "the reified reads in com.google.firebase.serialization (toObject<T>(), toObjects<T>(), getField<T>(), getValue<T>()) map a @Serializable class " +
         "with kotlinx.serialization on every platform"
+
+internal const val WRAPPER_DEPRECATED =
+    "The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead."
+
+internal const val ENTRY_POINT_DEPRECATED =
+    "Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead."
+
+internal const val CONTEXT_ENTRY_POINT_DEPRECATED =
+    "Use the com.google.firebase API, which is usable from common code. It takes an android.content.Context: the app's on Android, and on the other platforms a placeholder Context() created by platform code."

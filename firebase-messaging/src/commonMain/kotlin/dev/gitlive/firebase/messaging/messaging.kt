@@ -3,6 +3,7 @@
  */
 
 // The facade name of the former androidMain file, kept for binary compatibility.
+@file:Suppress("DEPRECATION")
 @file:JvmName("android")
 @file:JvmMultifileClass
 
@@ -19,6 +20,7 @@ import com.google.firebase.messaging.messaging as compatMessaging
 // static method on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseMessaging] instance of the default app. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.messaging", "com.google.firebase.messaging.messaging"))
 public val Firebase.messaging: FirebaseMessaging
     get() = FirebaseMessaging(com.google.firebase.Firebase.compatMessaging)
 
@@ -27,6 +29,7 @@ public val Firebase.messaging: FirebaseMessaging
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.messaging.FirebaseMessaging] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.messaging.FirebaseMessaging"))
 public class FirebaseMessaging internal constructor(public val compat: CompatFirebaseMessaging) {
     /** Subscribes to [topic]; throws on JS ([NotImplementedError]) and the JVM ([UnsupportedOperationException]), whose SDKs have no topics. */
     public fun subscribeToTopic(topic: String) {

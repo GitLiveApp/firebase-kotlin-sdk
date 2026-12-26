@@ -2,6 +2,8 @@
  * Copyright (c) 2020 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.remoteconfig
 
 import dev.gitlive.firebase.Firebase
@@ -20,10 +22,12 @@ import com.google.firebase.remoteconfig.remoteConfig as compatRemoteConfig
 // which are real static methods on every platform, rather than the companion object of the header stub.
 
 /** Returns the [FirebaseRemoteConfig] instance of the default [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.remoteConfig", "com.google.firebase.remoteconfig.remoteConfig"))
 public val Firebase.remoteConfig: FirebaseRemoteConfig
     get() = FirebaseRemoteConfig(com.google.firebase.Firebase.compatRemoteConfig)
 
 /** Returns the [FirebaseRemoteConfig] instance of a given [FirebaseApp]. */
+@Deprecated("Returns the dev.gitlive wrapper of the com.google.firebase API, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.Firebase.remoteConfig(app.compat)", "com.google.firebase.remoteconfig.remoteConfig"))
 public fun Firebase.remoteConfig(app: FirebaseApp): FirebaseRemoteConfig = FirebaseRemoteConfig(com.google.firebase.Firebase.compatRemoteConfig(app.compat))
 
 /**
@@ -31,6 +35,7 @@ public fun Firebase.remoteConfig(app: FirebaseApp): FirebaseRemoteConfig = Fireb
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.remoteconfig.FirebaseRemoteConfig] this wraps.
  */
+@Deprecated("The dev.gitlive wrapper only delegates to its com.google.firebase counterpart, which is usable from common code; use that instead.", ReplaceWith("com.google.firebase.remoteconfig.FirebaseRemoteConfig"))
 public class FirebaseRemoteConfig internal constructor(public val compat: CompatFirebaseRemoteConfig) {
     /** Returns a map of Firebase Remote Config key value pairs. */
     public val all: Map<String, FirebaseRemoteConfigValue>

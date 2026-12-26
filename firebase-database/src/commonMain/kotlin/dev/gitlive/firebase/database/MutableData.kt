@@ -2,6 +2,8 @@
  * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
  */
 
+@file:Suppress("DEPRECATION")
+
 package dev.gitlive.firebase.database
 
 import dev.gitlive.firebase.DecodeSettings
@@ -18,6 +20,7 @@ import com.google.firebase.database.MutableData as CompatMutableData
  *
  * @property compat The Android-SDK-shaped [com.google.firebase.database.MutableData] this wraps.
  */
+@Deprecated("The dev.gitlive data API encodes with the older dev.gitlive serializer; use the com.google.firebase API with the com.google.firebase.serialization functions (setData, updateData, toObject, getValue, ...) instead.", ReplaceWith("com.google.firebase.database.MutableData"))
 public class MutableData internal constructor(public val compat: CompatMutableData) {
     /**
      * @return The key name of this location, or null if it is the top-most location.
